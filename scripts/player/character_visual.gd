@@ -200,7 +200,7 @@ func _build_base_character() -> void:
 
 func _build_hair(style: String, color: Color) -> void:
     if is_instance_valid(_hair_root):
-        _hair_root.queue_free()
+        _hair_root.free()
 
     _hair_root = Node3D.new()
     _hair_root.name = "Hair"
@@ -263,7 +263,7 @@ func _add_hair_lock(color: Color, side: float) -> void:
 
 func _build_accessory(accessory: String, hair_color: Color, clothing_color: Color) -> void:
     if is_instance_valid(_accessory_root):
-        _accessory_root.queue_free()
+        _accessory_root.free()
 
     _accessory_root = Node3D.new()
     _accessory_root.name = "Accessory"
@@ -299,7 +299,7 @@ func _build_accessory(accessory: String, hair_color: Color, clothing_color: Colo
 func _apply_outfit_style(style: String, bottom_color: Color, top_color: Color) -> void:
     var old_overlay := get_node_or_null("OutfitOverlay")
     if old_overlay != null:
-        old_overlay.queue_free()
+        old_overlay.free()
 
     var overlay := Node3D.new()
     overlay.name = "OutfitOverlay"
