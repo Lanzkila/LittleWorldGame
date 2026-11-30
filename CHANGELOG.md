@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Fail Android validation on Godot script errors and smoke test animal rigs** ([15151fe](https://github.com/Lanzkila/LittleWorldGame/commit/15151fe31bed46de2e6144d9e70b5e479f7d5781)) — By **Lanz Magick**
+  - ✏️ Updated: fastlane/Fastfile
+
 - **Fix Godot parser errors revealed by dev13 validation** ([6fa1c09](https://github.com/Lanzkila/LittleWorldGame/commit/6fa1c098bfe3cd196de7874a7d5ab61ccd707b7d)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
@@ -50,9 +53,6 @@
 
 - **Credit Quaternius animated animal models and CC0 source** ([1974331](https://github.com/Lanzkila/LittleWorldGame/commit/19743315b73d15080d864caeadc096eefa28959d)) — By **Lanz Magick**
   - ✏️ Updated: docs/ASSET_CREDITS.md
-
-- **Use rigged animated GLB animals for dog fox and deer** ([2318507](https://github.com/Lanzkila/LittleWorldGame/commit/23185074223fb36e3567e143977257700c6a6985)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/animals/animal_agent.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
