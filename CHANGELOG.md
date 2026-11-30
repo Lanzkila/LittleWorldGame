@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **docs(android): update compatible Ruby build version** ([66fe513](https://github.com/Lanzkila/LittleWorldGame/commit/66fe5133c31b3113c0c1fcec4eb1526e4673e126)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ANDROID_BUILD.md
+
+- **fix(ci): use Ruby patch available on Ubuntu 26.04 runners** ([0e9cab2](https://github.com/Lanzkila/LittleWorldGame/commit/0e9cab281bd26bea77197844a30ed77b87808ff0)) — By **Lanz Magick**
+  - ✏️ Updated: .ruby-version
+
 - **fix(ci): install Android SDK packages as separate arguments** ([a5c674d](https://github.com/Lanzkila/LittleWorldGame/commit/a5c674d98248d24fc9270a415276b6765d4c0630)) — By **Lanz Magick**
   - ✏️ Updated: .github/workflows/android.yml
 
@@ -47,12 +53,6 @@
 
 - **test: add Android workflow input checks** ([f57abaa](https://github.com/Lanzkila/LittleWorldGame/commit/f57abaa594ba270e845e8ba7608d5d919a711183)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
-
-- **docs: explain Android release workflow inputs** ([2087cf9](https://github.com/Lanzkila/LittleWorldGame/commit/2087cf9830e8baf6a4d6dffe8e50398bc5b84c05)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **docs: record Android workflow dispatch options** ([ce7d55f](https://github.com/Lanzkila/LittleWorldGame/commit/ce7d55f11b8dcc347fe7e441c390e3708f3001d0)) — By **Lanz Magick**
-  - ✏️ Updated: release notes/0.1.0-dev.11.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
