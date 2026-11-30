@@ -2,20 +2,31 @@ require "shellwords"
 
 default_platform(:android)
 
+PROJECT_ROOT = File.expand_path("..", __dir__)
+VERSION_SCRIPT = File.join(PROJECT_ROOT, "scripts", "build", "version.rb")
+
+def version_command(option)
+  "ruby #{Shellwords.escape(VERSION_SCRIPT)} #{option}"
+end
+
+def godot_project_command(arguments)
+  "godot #{arguments} --path #{Shellwords.escape(PROJECT_ROOT)}"
+end
+
 platform :android do
   desc "Validate the version source and import/parse the Godot project"
   lane :validate do
-    sh("ruby scripts/build/version.rb --check")
-    sh("godot --headless --editor --path . --quit")
+    sh(version_command("--check"))
+    sh(godot_project_command("--headless --editor --quit"))
   end
 
   desc "Build a signed Android APK with the configured Godot export preset"
   lane :build do
-    version = sh("ruby scripts/build/version.rb --print").strip
-    apk_path = "build/android/LittleWorld-#{version}.apk"
+    version = sh(version_command("--print")).strip
+    apk_path = File.join(PROJECT_ROOT, "build", "android", "LittleWorld-#{version}.apk")
 
-    sh("mkdir -p build/android")
-    sh("godot --headless --path . --export-release Android #{Shellwords.escape(apk_path)}")
+    sh("mkdir -p #{Shellwords.escape(File.dirname(apk_path))}")
+    sh(godot_project_command("--headless --export-release Android #{Shellwords.escape(apk_path)}"))
 
     UI.user_error!("Godot did not produce #{apk_path}") unless File.file?(apk_path) && File.size(apk_path).positive?
     UI.success("Built #{apk_path}")
@@ -23,8 +34,8 @@ platform :android do
 
   desc "Verify APK package identity, version and release signature"
   lane :verify do
-    version = sh("ruby scripts/build/version.rb --print").strip
-    apk_path = "build/android/LittleWorld-#{version}.apk"
+    version = sh(version_command("--print")).strip
+    apk_path = File.join(PROJECT_ROOT, "build", "android", "LittleWorld-#{version}.apk")
     sdk_root = ENV["ANDROID_HOME"] || ENV["ANDROID_SDK_ROOT"]
     UI.user_error!("ANDROID_HOME/ANDROID_SDK_ROOT is not configured") if sdk_root.to_s.empty?
 
