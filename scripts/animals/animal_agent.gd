@@ -109,7 +109,7 @@ func _build_animated_animal_model() -> bool:
 
     _animal_animation_player = _find_animation_player(model_instance)
     if _animal_animation_player != null:
-        _play_animal_animation(["Idle", "Idle_2", "Idle_Headlow", "Idle_2_HeadLow"])
+        _play_animal_animation(["AnimalArmature|Idle", "AnimalArmature|Idle_2", "AnimalArmature|Idle_Headlow", "AnimalArmature|Idle_2_HeadLow"])
     else:
         push_warning("Animated animal has no AnimationPlayer: " + model_path)
 
@@ -148,7 +148,7 @@ func _set_animal_moving(is_moving: bool) -> void:
     if _animal_animation_player == null:
         return
     if is_moving:
-        _play_animal_animation(["Walk", "Gallop"])
+        _play_animal_animation(["AnimalArmature|Walk", "AnimalArmature|Gallop"])
     else:
         _play_animal_animation(["Idle", "Idle_2", "Idle_Headlow", "Idle_2_HeadLow"])
 
