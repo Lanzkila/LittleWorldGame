@@ -77,7 +77,7 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Close and relaunch the game and confirm the character appearance and name persist.
 - [ ] Open an older save and confirm migration retains wallet, inventory and world fields.
 
-## Rigged animated animal models — dev.13
+## Legacy Quaternius animal model check — dev.13 (superseded by dev.18)
 - [x] Confirm the pinned Deer.glb, Fox.glb and ShibaInu.glb files download and pass Git blob hash verification in Actions run [46450166373](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46450166373).
 - [x] Confirm Godot 4.7.2 imports all three GLB models without missing skeleton, mesh, material or animation resources in Actions run [46450166373](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46450166373).
 - [x] Run `scripts/tests/animal_asset_smoke_test.gd` headlessly; deer, fox and Shiba Inu each exposed an AnimationPlayer with clips.
@@ -90,6 +90,21 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Confirm animation transitions do not jitter, slide excessively or rotate the wrong way when changing direction.
 - [ ] Confirm animal interaction areas, nameplates, adoption, feeding and discovery continue to work with the GLB hierarchy.
 - [ ] Compare model silhouette and camera readability against the remaining procedural animals; record the remaining visual mismatch for the next art pass.
+
+## Gobkit rigged characters and animals — dev.18
+
+- [ ] Confirm the Gobkit download script fetches the two NPC and six animal GLBs, validates their binary GLB headers and records SHA-256 checksums.
+- [ ] Confirm Godot 4.7.2 imports FarmOwner, FarmHand, Corgi, Doe, Fox, Hare, Chick and Squirrel without missing mesh, skeleton, material or animation resources.
+- [ ] Run the expanded model smoke test and confirm every imported model exposes an AnimationPlayer with both idle and walk clips.
+- [ ] Confirm Mira and Kai display the imported humanoid models and retain their existing names, dialogue, quests, interaction prompts and collision areas.
+- [ ] Confirm the dog, deer, fox, rabbit, chicken and squirrel display their imported GLBs at a sensible size and on the ground.
+- [ ] Confirm animals play idle while waiting and transition to walk while wandering or following the player.
+- [ ] Confirm the six replacements keep adoption, rename, care, farm feeding, wildlife discovery, rewards and save restoration.
+- [ ] Confirm the fallback procedural visuals still load when a model or required animation clip is unavailable.
+- [ ] Confirm all bundled models load offline after the Android APK has been installed.
+- [ ] Inspect model scale, forward-facing direction, animation transitions, touch interaction and frame pacing on an actual Android device.
+
+The dev.18 source maps six existing animal species to Gobkit rigged models and replaces the two NPC placeholder visuals. Cat, butterfly and the player character remain procedural; the player is intentionally unchanged so the current Character Creator is not broken.
 
 ## Animal System
 - [ ] Confirm the cat, dog and rabbit appear as adoptable companions.
@@ -155,7 +170,7 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Load a dev.8/schema-5 save and confirm prior character, wallet, animal, garden, inventory and Store progress remains after schema-6 migration.
 
 ## Known prototype limitations
-NPCs use rounded procedural first-pass avatars and simple idle motion; they are not yet final rigged character models. Fox, deer and Shiba Inu use rigged Quaternius GLB assets with runtime idle/locomotion selection; cat, rabbit, chicken, squirrel and butterfly remain procedural first-pass models. The models and clips pass headless asset checks, but their visual scale, facing, animation transitions and performance still need physical-device verification. Dialogue is short and linear; there are no schedules, voice acting or relationship systems. Quests are one-time local objectives, not daily challenges. Achievement and quest feedback is text-based. The new stylized environment still needs a clean Godot import, visual play-through and Android performance testing.
+Mira and Kai now use rigged Gobkit GLB character models; dog, deer, fox, rabbit, chicken and squirrel use rigged Gobkit animal GLBs with runtime idle/walk selection. Cat, butterfly and the customizable player avatar remain on their procedural implementations. The new imports and clip names must pass dev.18 headless smoke tests; visual scale, facing, animation transitions and performance still need physical-device verification. Dialogue is short and linear; there are no schedules, voice acting or relationship systems. Quests are one-time local objectives, not daily challenges. Achievement and quest feedback is text-based. The new stylized environment still needs a clean Godot import, visual play-through and Android performance testing.
 
 
 ## Collection tiers — dev.10
