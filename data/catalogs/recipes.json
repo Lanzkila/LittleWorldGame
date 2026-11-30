@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "id": "veggie_basket",
+      "name": "Veggie Basket",
+      "category": "crafting",
+      "ingredients": {
+        "carrot": 2,
+        "tomato": 2
+      },
+      "output_id": "veggie_basket",
+      "output_quantity": 1,
+      "description": "A little basket filled with fresh garden vegetables."
+    }
+  ]
+}
