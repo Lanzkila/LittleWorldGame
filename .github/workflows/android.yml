@@ -27,6 +27,8 @@ on:
       - main
     paths:
       - ".github/triggers/android-build.trigger"
+      - ".github/triggers/release.trigger"
+      - ".github/triggers/prerelease.trigger"
 
 permissions:
   contents: write
@@ -167,7 +169,38 @@ jobs:
 
             PUBLISH_RELEASE="$INPUT_PUBLISH_RELEASE"
           else
-            # Trigger-file pushes publish automatically and follow version.kt.
+            CHANGED_FILES="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
+            STABLE_TRIGGER=false
+            PRERELEASE_TRIGGER=false
+            GENERIC_TRIGGER=false
+
+            grep -Fxq ".github/triggers/release.trigger" <<< "$CHANGED_FILES" && STABLE_TRIGGER=true || true
+            grep -Fxq ".github/triggers/prerelease.trigger" <<< "$CHANGED_FILES" && PRERELEASE_TRIGGER=true || true
+            grep -Fxq ".github/triggers/android-build.trigger" <<< "$CHANGED_FILES" && GENERIC_TRIGGER=true || true
+
+            if [[ "$STABLE_TRIGGER" == "true" && "$PRERELEASE_TRIGGER" == "true" ]]; then
+              echo "::error::Stable and Pre-release trigger files cannot be changed in the same push."
+              exit 1
+            fi
+
+            if [[ "$STABLE_TRIGGER" == "true" ]]; then
+              SELECTED_PRERELEASE=false
+            elif [[ "$PRERELEASE_TRIGGER" == "true" ]]; then
+              SELECTED_PRERELEASE=true
+            elif [[ "$GENERIC_TRIGGER" == "true" ]]; then
+              SELECTED_PRERELEASE="$SOURCE_PRERELEASE"
+            else
+              echo "::error::No recognized Android build trigger file was changed."
+              exit 1
+            fi
+
+            if [[ "$SELECTED_PRERELEASE" != "$SOURCE_PRERELEASE" ]]; then
+              echo "::error::The changed trigger file does not match builtsrc/version.kt."
+              echo "::error::Stable trigger requires CHANNEL = stable and BUILD = 0; Pre-release trigger requires CHANNEL = dev, beta or rc."
+              exit 1
+            fi
+
+            # Trigger-file pushes publish automatically after validation.
             PUBLISH_RELEASE=true
           fi
 
