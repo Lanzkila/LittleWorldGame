@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Document animated animal model direction and remaining fauna placeholders** ([2135b2f](https://github.com/Lanzkila/LittleWorldGame/commit/2135b2f23a94af6bc04de54efe154cdc8b2781e3)) — By **Lanz Magick**
+  - ✏️ Updated: docs/GAME_DESIGN.md
+
 - **Document animal GLB asset fetch in Android workflow** ([a02b775](https://github.com/Lanzkila/LittleWorldGame/commit/a02b77592156794fe99e33ecc42eaadbaa2984cd)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
 
@@ -50,9 +53,6 @@
 
 - **Track stylized environment art and remaining character work** ([3bbcfd4](https://github.com/Lanzkila/LittleWorldGame/commit/3bbcfd41cf4216eda982f75c07fdd7d0eaf74202)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
-
-- **Set cozy stylized 3D art direction and model quality bar** ([ed03583](https://github.com/Lanzkila/LittleWorldGame/commit/ed0358338b94b516ee67617d6558f93e3b2b3e00)) — By **Lanz Magick**
-  - ✏️ Updated: docs/GAME_DESIGN.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
