@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **chore(version): sync Godot project to dev17** ([5646522](https://github.com/Lanzkila/LittleWorldGame/commit/5646522b2e2b4f6cc6ccf71c4c45870a6982ee5a)) — By **Lanz Magick**
+  - ✏️ Updated: project.godot
+
 - **chore(version): bump Little World to 0.1.0-dev.17** ([a3941a6](https://github.com/Lanzkila/LittleWorldGame/commit/a3941a61f062ae2bf5ce2abe452db5d7ab9f760c)) — By **Lanz Magick**
   - ✏️ Updated: builtsrc/version.kt
 
@@ -50,9 +53,6 @@
 
 - **test(world): run performance smoke test through real scene startup** ([a92a682](https://github.com/Lanzkila/LittleWorldGame/commit/a92a682270b4ae5240ae7115a2af5ed545e835af)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
-
-- **docs(roadmap): track dev16 mobile rendering optimization** ([2005aef](https://github.com/Lanzkila/LittleWorldGame/commit/2005aefb1f3dca53ad0b141e4e381aa424423358)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ROADMAP.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
