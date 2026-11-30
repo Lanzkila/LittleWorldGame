@@ -5,8 +5,10 @@ signal wallet_changed(coin: int, diamond: int)
 const SAVE_PATH: String = "user://little_world_save.json"
 const PLANTS_CATALOG_PATH: String = "res://data/catalogs/plants.json"
 const RECIPES_CATALOG_PATH: String = "res://data/catalogs/recipes.json"
+const ITEMS_CATALOG_PATH: String = "res://data/catalogs/items.json"
+const STORE_CATALOG_PATH: String = "res://data/catalogs/store.json"
 const DEFAULT_DATA: Dictionary = {
-    "schema_version": 4,
+    "schema_version": 5,
     "profile": {"display_name": "Island Friend"},
     "character": {
         "display_name": "Island Friend",
@@ -22,6 +24,7 @@ const DEFAULT_DATA: Dictionary = {
     "inventory": {
         "wardrobe": ["starter_field_outfit"],
         "animals": [],
+        "tools": ["watering_can"],
         "seeds": ["carrot_seed", "tomato_seed", "strawberry_seed", "sunflower_seed", "daisy_seed"],
         "seed_counts": {
             "carrot_seed": 2,
@@ -76,6 +79,8 @@ const MAX_COMPANIONS: int = 12
 var data: Dictionary = {}
 var _plant_definitions: Dictionary = {}
 var _recipe_definitions: Dictionary = {}
+var _item_definitions: Dictionary = {}
+var _store_items: Array[Dictionary] = []
 
 func _ready() -> void:
     _load_catalogs()
@@ -85,6 +90,8 @@ func _ready() -> void:
 func _load_catalogs() -> void:
     _plant_definitions.clear()
     _recipe_definitions.clear()
+    _item_definitions.clear()
+    _store_items.clear()
 
     var plants_catalog := _read_json_catalog(PLANTS_CATALOG_PATH)
     var plants: Variant = plants_catalog.get("plants", [])
@@ -103,6 +110,22 @@ func _load_catalogs() -> void:
                 var recipe_id := str(value.get("id", ""))
                 if not recipe_id.is_empty():
                     _recipe_definitions[recipe_id] = value.duplicate(true)
+
+    var items_catalog := _read_json_catalog(ITEMS_CATALOG_PATH)
+    var items: Variant = items_catalog.get("items", [])
+    if items is Array:
+        for value in items:
+            if value is Dictionary:
+                var item_id := str(value.get("id", ""))
+                if not item_id.is_empty():
+                    _item_definitions[item_id] = value.duplicate(true)
+
+    var store_catalog := _read_json_catalog(STORE_CATALOG_PATH)
+    var store_items: Variant = store_catalog.get("items", [])
+    if store_items is Array:
+        for value in store_items:
+            if value is Dictionary and not str(value.get("id", "")).is_empty():
+                _store_items.append(value.duplicate(true))
 
 func _read_json_catalog(path: String) -> Dictionary:
     if not FileAccess.file_exists(path):
@@ -137,7 +160,7 @@ func load_game() -> void:
 
     var previous_schema := int(data.get("schema_version", 0))
     _ensure_required_sections()
-    if previous_schema < 4:
+    if previous_schema < 5:
         save_game()
     wallet_changed.emit(get_coin(), get_diamond())
 
@@ -179,7 +202,7 @@ func _ensure_required_sections() -> void:
     if not (inventory_value is Dictionary):
         data["inventory"] = DEFAULT_DATA["inventory"].duplicate(true)
     var inventory: Dictionary = data["inventory"]
-    for key in ["wardrobe", "animals", "seeds", "furniture"]:
+    for key in ["wardrobe", "animals", "seeds", "furniture", "tools"]:
         if not (inventory.get(key, []) is Array):
             inventory[key] = DEFAULT_DATA["inventory"][key].duplicate(true)
     for key in ["seed_counts", "produce", "crafted"]:
@@ -224,7 +247,7 @@ func _ensure_required_sections() -> void:
         selected_seed = _first_available_seed_id()
     garden["selected_seed"] = selected_seed
     data["garden"] = garden
-    data["schema_version"] = 4
+    data["schema_version"] = 5
 
 func get_character_appearance() -> Dictionary:
     var character: Dictionary = data.get("character", {})
@@ -377,7 +400,11 @@ func discover_animal(species_id: String) -> bool:
     discovered.append(species_id)
     animal_data["discovered_species"] = discovered
     data["animal_data"] = animal_data
+    var wallet: Dictionary = data.get("wallet", {})
+    wallet["diamond"] = int(wallet.get("diamond", 0)) + 1
+    data["wallet"] = wallet
     save_game()
+    wallet_changed.emit(get_coin(), get_diamond())
     return true
 
 func get_discovered_animals() -> Array:
@@ -551,7 +578,12 @@ func harvest_garden_plot(plot_id: String) -> int:
     plots[plot_id] = {"crop_id": "", "water_count": 0}
     garden["plots"] = plots
     data["garden"] = garden
+    var wallet: Dictionary = data.get("wallet", {})
+    var coin_reward := amount * 2
+    wallet["coin"] = int(wallet.get("coin", 0)) + coin_reward
+    data["wallet"] = wallet
     save_game()
+    wallet_changed.emit(get_coin(), get_diamond())
     return amount
 
 func get_recipe_definition(recipe_id: String) -> Dictionary:
@@ -596,6 +628,161 @@ func craft_item(recipe_id: String) -> bool:
     inventory["crafted"] = crafted
     data["inventory"] = inventory
     save_game()
+    return true
+
+
+func get_item_definition(item_id: String) -> Dictionary:
+    var definition: Dictionary = _item_definitions.get(item_id, {})
+    return definition.duplicate(true)
+
+func get_store_items(category_filter: String = "All") -> Array:
+    var results: Array = []
+    for item in _store_items:
+        if category_filter != "All" and str(item.get("category", "")) != category_filter:
+            continue
+        results.append(item.duplicate(true))
+    return results
+
+func get_store_item(item_id: String) -> Dictionary:
+    for item in _store_items:
+        if str(item.get("id", "")) == item_id:
+            return item.duplicate(true)
+    return {}
+
+func get_store_categories() -> Array:
+    var categories: Array = ["All"]
+    for item in _store_items:
+        var category := str(item.get("category", ""))
+        if not category.is_empty() and not categories.has(category):
+            categories.append(category)
+    return categories
+
+func get_inventory_categories() -> Array:
+    return ["All", "Wardrobe", "Furniture", "Tools", "Seeds", "Produce", "Crafted", "Supplies", "Animals"]
+
+func _get_inventory_item_count(item_id: String, count_source: String) -> int:
+    var inventory: Dictionary = data.get("inventory", {})
+    match count_source:
+        "wardrobe", "furniture", "tools":
+            var owned: Array = inventory.get(count_source, [])
+            return 1 if owned.has(item_id) else 0
+        "seed_counts", "produce", "crafted":
+            var counts: Dictionary = inventory.get(count_source, {})
+            return max(0, int(counts.get(item_id, 0)))
+        "supplies":
+            var supplies: Dictionary = data.get("supplies", {})
+            return max(0, int(supplies.get(item_id, 0)))
+        _:
+            return 0
+
+func is_inventory_item_owned(item_id: String) -> bool:
+    var definition := get_item_definition(item_id)
+    if definition.is_empty():
+        return false
+    var source := str(definition.get("count_source", ""))
+    return _get_inventory_item_count(item_id, source) > 0 and not bool(definition.get("stackable", false))
+
+func get_inventory_items(category_filter: String = "All") -> Array:
+    var results: Array = []
+    for item_id in _item_definitions:
+        var definition: Dictionary = _item_definitions[item_id]
+        var category := str(definition.get("category", ""))
+        if category_filter != "All" and category != category_filter:
+            continue
+        var quantity := _get_inventory_item_count(
+            str(item_id),
+            str(definition.get("count_source", ""))
+        )
+        if quantity <= 0:
+            continue
+        var item_view := definition.duplicate(true)
+        item_view["quantity"] = quantity
+        results.append(item_view)
+
+    if category_filter == "All" or category_filter == "Animals":
+        for companion in get_companions():
+            var companion_view: Dictionary = {
+                "id": str(companion.get("id", "")),
+                "name": str(companion.get("name", "Companion")),
+                "category": "Animals",
+                "description": str(companion.get("species_id", "Animal")).capitalize() + " companion",
+                "color": "#9AC6A0",
+                "quantity": 1
+            }
+            results.append(companion_view)
+        for species_id in get_discovered_animals():
+            var wildlife_view: Dictionary = {
+                "id": "wildlife_" + str(species_id),
+                "name": str(species_id).capitalize(),
+                "category": "Animals",
+                "description": "Wildlife discovered on the island.",
+                "color": "#83B6A0",
+                "quantity": 1
+            }
+            results.append(wildlife_view)
+    return results
+
+func can_afford_store_item(item_id: String) -> bool:
+    var item := get_store_item(item_id)
+    if item.is_empty():
+        return false
+    var currency := str(item.get("currency", ""))
+    var price := int(item.get("price", -1))
+    if price < 0 or (currency != "coin" and currency != "diamond"):
+        return false
+    if currency == "coin":
+        return get_coin() >= price
+    return get_diamond() >= price
+
+func purchase_store_item(item_id: String) -> bool:
+    var store_item := get_store_item(item_id)
+    if store_item.is_empty():
+        return false
+
+    var target_item_id := str(store_item.get("item_id", ""))
+    var definition := get_item_definition(target_item_id)
+    if target_item_id.is_empty() or definition.is_empty():
+        return false
+
+    var category := str(definition.get("category", ""))
+    var count_source := str(definition.get("count_source", ""))
+    var stackable := bool(store_item.get("stackable", definition.get("stackable", false)))
+    var quantity := max(1, int(store_item.get("quantity", 1)))
+    if not stackable and _get_inventory_item_count(target_item_id, count_source) > 0:
+        return false
+
+    var currency := str(store_item.get("currency", ""))
+    var price := int(store_item.get("price", -1))
+    if price < 0 or (currency != "coin" and currency != "diamond"):
+        return false
+    if not can_afford_store_item(item_id):
+        return false
+
+    var inventory: Dictionary = data.get("inventory", {})
+    match count_source:
+        "wardrobe", "furniture", "tools":
+            var owned: Array = inventory.get(count_source, [])
+            if owned.has(target_item_id):
+                return false
+            owned.append(target_item_id)
+            inventory[count_source] = owned
+        "seed_counts":
+            var seed_counts: Dictionary = inventory.get("seed_counts", {})
+            seed_counts[target_item_id] = int(seed_counts.get(target_item_id, 0)) + quantity
+            inventory["seed_counts"] = seed_counts
+        "supplies":
+            var supplies: Dictionary = data.get("supplies", {})
+            supplies[target_item_id] = int(supplies.get(target_item_id, 0)) + quantity
+            data["supplies"] = supplies
+        _:
+            return false
+
+    var wallet: Dictionary = data.get("wallet", {})
+    wallet[currency] = int(wallet.get(currency, 0)) - price
+    data["wallet"] = wallet
+    data["inventory"] = inventory
+    save_game()
+    wallet_changed.emit(get_coin(), get_diamond())
     return true
 
 func save_game() -> void:
