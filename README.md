@@ -21,7 +21,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 3. Import this repository by selecting its `project.godot` file and let Godot finish importing the models.
 4. Press **F6** to run the current scene, or **F5** to run the project.
 
-On launch, Little World opens its illustrated Press to Play screen. Continue to the main menu to choose New Game, Continue, Settings or Exit; New Game confirms before replacing an existing save. The first island now has a stylized grass-and-sand shoreline, textured trees, flowered bushes, ferns, flowers, rocks, mushrooms and a stepping-stone path around the starter cottage and four garden plots. Water, daylight and the distant locked island have also received a first visual pass. Mira and Kai use rounded procedural character meshes with subtle idle movement. The player, residents and animals still need final rigged models and full animation sets; this is an art foundation, not a claim that every model is final.
+On launch, Little World opens its illustrated Press to Play screen. Continue to the main menu to choose New Game, Continue, Settings or Exit; New Game confirms before replacing an existing save. The first island now has a stylized grass-and-sand shoreline, textured trees, flowered bushes, ferns, flowers, rocks, mushrooms and a stepping-stone path around the starter cottage and four garden plots. Water, daylight and the distant locked island have also received a first visual pass. Mira and Kai use rounded procedural character meshes with subtle idle movement. Fox, deer and Shiba Inu now use rigged animated animal GLB models; cat, rabbit, chicken, squirrel and butterfly remain temporary procedural models. The player and residents still need final rigged humanoid models and full animation sets; this is an art foundation, not a claim that every model is final.
 
 ## Prototype controls
 
@@ -43,6 +43,7 @@ On launch, Little World opens its illustrated Press to Play screen. Continue to 
 - `assets/branding/` — Little World logo and title-screen artwork.
 - `assets/external/` — downloaded CC0 art cache (Git-ignored and recreated by the asset fetch script).
 - `scripts/assets/fetch_quaternius_nature.sh` — pinned, hash-verified environment art download.
+- `scripts/assets/fetch_quaternius_animals.sh` — pinned, hash-verified GLB animal art download.
 - `docs/ASSET_CREDITS.md` — creator, source and license notes for third-party art.
 - `scenes/` — Godot scenes, including the launch intro and main menu.
 - `scripts/` — gameplay and UI scripts.
