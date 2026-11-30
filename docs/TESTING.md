@@ -150,7 +150,13 @@ These are manual Godot/runtime checks. They are not marked complete by editing c
 
 - [ ] Run `ruby scripts/build/version.rb --check` and confirm the Kotlin version source matches `project.godot`, `export_presets.cfg` and README.
 - [ ] Run `bundle exec fastlane android validate` and confirm Godot imports the project without parser or resource errors.
-- [ ] Run the GitHub Actions workflow **Little World Android Build** with both signing secrets configured.
+- [ ] Open **Actions → Little World Android Build → Run workflow** and confirm the form shows Publish Release, Release Channel and optional Run Title.
+- [ ] Confirm selecting Pre-release works with `CHANNEL = "dev"`, `"beta"` or `"rc"`; confirm selecting Stable requires `CHANNEL = "stable"` and `BUILD = 0`.
+- [ ] Confirm a channel mismatch stops before keystore preparation or APK export.
+- [ ] Run once with Publish Release disabled; confirm the signed APK still uploads as an Actions artifact and no GitHub Release is created/updated.
+- [ ] Confirm Run Title changes only the Actions run-list title.
+- [ ] Run the GitHub Actions workflow with both signing secrets configured.
+- [ ] Confirm push-triggered builds follow `version.kt` and publish the matching channel automatically.
 - [ ] Confirm the workflow discovers the private-key alias from the supplied keystore and creates a signed APK without requiring additional signing secrets.
 - [ ] Confirm the APK package is `com.lanzkila.littleworld` and its version matches `builtsrc/version.kt`.
 - [ ] Confirm `apksigner verify` succeeds and the SHA-256 checksum matches the downloaded artifact.
