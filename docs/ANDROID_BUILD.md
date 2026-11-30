@@ -111,7 +111,7 @@ The Fastlane lanes validate version/release notes, import the Godot project, bui
 - Godot: 4.7.2 stable, with the matching Android export templates.
 - JDK: 17.
 - Android SDK: Platform 36, Build Tools 36.1.0, NDK 29.0.14206865 and CMake 3.22.1.
-- Ruby: 3.4.7.
+- Ruby: 3.4.13 (pinned in `.ruby-version` and available on the current Ubuntu 26.04 Actions runner).
 - Fastlane: 2.242.0, pinned in `Gemfile`.
 
 The repository contains the workflow configuration, but a successful Actions run, APK signature check and physical-device test must still be completed before treating Android release preparation as validated.
