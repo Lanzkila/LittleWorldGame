@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **feat(npc): give Mira and Kai distinct island-life outfits** ([5cc419e](https://github.com/Lanzkila/LittleWorldGame/commit/5cc419edf7c7ee82c1230e9bf46c2b95d824350a)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/npc_agent.gd
+
 - **feat(character): add layered clothing details and footwear trim** ([d8ebc98](https://github.com/Lanzkila/LittleWorldGame/commit/d8ebc98c5f1c1ab152f5ccc346e0ad597b275937)) — By **Lanz Magick**
   - ✏️ Updated: scripts/player/character_visual.gd
 
@@ -50,9 +53,6 @@
 
 - **perf(world): cache terrain ring vertices and keep batched scenery stable** ([ef64859](https://github.com/Lanzkila/LittleWorldGame/commit/ef6485955ca2221b4381f1f7ccb7582d987dbac9)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
-
-- **test(android): run gameplay world performance smoke test** ([38387c9](https://github.com/Lanzkila/LittleWorldGame/commit/38387c92a0d5683c9d176d14e47515978b42dea0)) — By **Lanz Magick**
-  - ✏️ Updated: fastlane/Fastfile
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
