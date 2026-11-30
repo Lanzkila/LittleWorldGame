@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "order": [
+    "common",
+    "uncommon",
+    "rare",
+    "epic",
+    "legendary",
+    "mythic"
+  ],
+  "tiers": [
+    {
+      "id": "common",
+      "name": "Common",
+      "rank": 1,
+      "color": "#AEB7C2",
+      "description": "Everyday items and familiar species."
+    },
+    {
+      "id": "uncommon",
+      "name": "Uncommon",
+      "rank": 2,
+      "color": "#66B77A",
+      "description": "A little less common to find."
+    },
+    {
+      "id": "rare",
+      "name": "Rare",
+      "rank": 3,
+      "color": "#4D9BE6",
+      "description": "Distinctive finds and crops."
+    },
+    {
+      "id": "epic",
+      "name": "Epic",
+      "rank": 4,
+      "color": "#A66BE0",
+      "description": "Special collection entries."
+    },
+    {
+      "id": "legendary",
+      "name": "Legendary",
+      "rank": 5,
+      "color": "#D8A637",
+      "description": "Exceptional future and collection entries."
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic",
+      "rank": 6,
+      "color": "#E26BA8",
+      "description": "The highest tier, reserved for extraordinary entries."
+    }
+  ]
+}
