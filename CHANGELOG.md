@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Add rigged animated animal integration test coverage** ([14d61ab](https://github.com/Lanzkila/LittleWorldGame/commit/14d61ab8ac0fdcdb3481bfb980e19590bf051876)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
 - **Document animated animal model direction and remaining fauna placeholders** ([2135b2f](https://github.com/Lanzkila/LittleWorldGame/commit/2135b2f23a94af6bc04de54efe154cdc8b2781e3)) — By **Lanz Magick**
   - ✏️ Updated: docs/GAME_DESIGN.md
 
@@ -50,9 +53,6 @@
 
 - **Add stylized 3D world and Android dev12 test coverage** ([1068729](https://github.com/Lanzkila/LittleWorldGame/commit/1068729d54f4d97cee358ce15720893db5c8487d)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
-
-- **Track stylized environment art and remaining character work** ([3bbcfd4](https://github.com/Lanzkila/LittleWorldGame/commit/3bbcfd41cf4216eda982f75c07fdd7d0eaf74202)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ROADMAP.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
