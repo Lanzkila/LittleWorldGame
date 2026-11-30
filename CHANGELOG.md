@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Record dev13 animated animals and verified artifact status** ([90f9dae](https://github.com/Lanzkila/LittleWorldGame/commit/90f9dae1daac7b85b148e57ad99c10311991a1d7)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
 - **Record dev13 rigged animal imports and full script compilation** ([beb594c](https://github.com/Lanzkila/LittleWorldGame/commit/beb594c668546c4c686651c807e8f7ca6aec426d)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
 
@@ -50,9 +53,6 @@
 
 - **Add headless smoke test for imported animated animal GLBs** ([4247efd](https://github.com/Lanzkila/LittleWorldGame/commit/4247efd207fb19f5630971928524c6efbeb66d12)) — By **Lanz Magick**
   - ➕ Added: scripts/tests/animal_asset_smoke_test.gd
-
-- **Fail Android validation on Godot script errors and smoke test animal rigs** ([15151fe](https://github.com/Lanzkila/LittleWorldGame/commit/15151fe31bed46de2e6144d9e70b5e479f7d5781)) — By **Lanz Magick**
-  - ✏️ Updated: fastlane/Fastfile
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
