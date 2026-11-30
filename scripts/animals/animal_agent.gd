@@ -74,16 +74,30 @@ func _build_visual() -> void:
             _add_ellipsoid("Body", Vector3(0.0, 0.55, 0.0), Vector3(0.55, 0.4, 0.72), Color(0.65, 0.64, 0.58))
 
     if _is_companion:
-        _nameplate = Label3D.new()
+        add_to_group("adopted_companions")
+        _ensure_nameplate()
+
+func _ensure_nameplate() -> void:
+    if is_instance_valid(_nameplate) or _visual_root == null:
+        return
+    _nameplate = Label3D.new()
+    _nameplate.text = display_name
+    _nameplate.position = Vector3(0.0, 1.75, 0.0)
+    _nameplate.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    _nameplate.fixed_size = true
+    _nameplate.font_size = 24
+    _nameplate.pixel_size = 0.012
+    _nameplate.outline_size = 8
+    _nameplate.outline_modulate = Color(0.08, 0.12, 0.12, 1.0)
+    _visual_root.add_child(_nameplate)
+
+func update_companion_name(companion_id: String, new_name: String) -> void:
+    if companion_id != _companion_id:
+        return
+    display_name = new_name
+    _ensure_nameplate()
+    if _nameplate != null:
         _nameplate.text = display_name
-        _nameplate.position = Vector3(0.0, 1.75, 0.0)
-        _nameplate.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-        _nameplate.fixed_size = true
-        _nameplate.font_size = 24
-        _nameplate.pixel_size = 0.012
-        _nameplate.outline_size = 8
-        _nameplate.outline_modulate = Color(0.08, 0.12, 0.12, 1.0)
-        _visual_root.add_child(_nameplate)
 
 func _build_cat() -> void:
     var fur := Color(0.88, 0.76, 0.59)
@@ -232,8 +246,8 @@ func interact() -> String:
         _is_companion = true
         _companion_id = str(record.get("id", ""))
         display_name = str(record.get("name", display_name))
-        if _nameplate != null:
-            _nameplate.text = display_name
+        add_to_group("adopted_companions")
+        _ensure_nameplate()
         return "You adopted " + display_name + "! Your new friend will follow you around."
 
     if role == "farm":

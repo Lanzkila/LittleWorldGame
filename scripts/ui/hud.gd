@@ -312,7 +312,10 @@ func _show_animals_menu() -> void:
             var save_name_button := Button.new()
             save_name_button.text = "Save"
             save_name_button.pressed.connect(func():
-                SaveManager.rename_companion(companion_id, name_field.text)
+                if SaveManager.rename_companion(companion_id, name_field.text):
+                    for pet in get_tree().get_nodes_in_group("adopted_companions"):
+                        if pet.has_method("update_companion_name"):
+                            pet.update_companion_name(companion_id, name_field.text.strip_edges())
                 _show_animals_menu()
             )
             rename_row.add_child(save_name_button)

@@ -293,9 +293,6 @@ func get_animal_feed_count() -> int:
     var supplies: Dictionary = data.get("supplies", {})
     return int(supplies.get("animal_feed", 0))
 
-func get_character_appearance_placeholder() -> void:
-    pass
-
 func save_game() -> void:
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
