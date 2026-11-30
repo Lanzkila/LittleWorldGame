@@ -11,13 +11,20 @@ const ISLAND_RADIUS: float = 32.0
 const NATURE_ASSET_ROOT: String = "res://assets/external/quaternius/stylized_nature/"
 const NATURE_TREE_MODELS: Array[String] = ["CommonTree_1", "Birch_1", "CherryBlossom_1"]
 
+var _nature_batch_root: Node3D
+var _nature_prototype_root: Node3D
+var _nature_batches: Dictionary = {}
+var _nature_prototypes: Dictionary = {}
+
 func _ready() -> void:
     _create_environment()
     _create_water()
     _create_island_ground()
+    _setup_nature_batching()
     _create_scenery()
     _create_path_to_home()
     _create_starter_garden()
+    _flush_nature_batches()
     _spawn_npcs()
     _add_locked_island_preview()
 
@@ -185,15 +192,15 @@ func _create_environment() -> void:
     sun.light_color = Color(1.0, 0.91, 0.77)
     sun.light_energy = 1.42
     sun.shadow_enabled = true
-    sun.directional_shadow_max_distance = 68.0
+    sun.directional_shadow_max_distance = 38.0
     add_child(sun)
 
 func _create_water() -> void:
     var water := MeshInstance3D.new()
     var water_mesh := PlaneMesh.new()
     water_mesh.size = Vector2(180.0, 180.0)
-    water_mesh.subdivide_width = 96
-    water_mesh.subdivide_depth = 96
+    water_mesh.subdivide_width = 40
+    water_mesh.subdivide_depth = 40
     water.mesh = water_mesh
     water.position.y = -0.25
 
@@ -207,18 +214,16 @@ uniform vec3 foam_color : source_color = vec3(0.70, 0.88, 0.84);
 varying vec2 water_local_position;
 void vertex() {
     water_local_position = VERTEX.xz;
-    float wave_a = sin(VERTEX.x * 0.12 + TIME * 0.48) * 0.055;
-    float wave_b = cos(VERTEX.z * 0.15 - TIME * 0.37) * 0.042;
-    float wave_c = sin((VERTEX.x + VERTEX.z) * 0.22 + TIME * 0.29) * 0.018;
-    VERTEX.y += wave_a + wave_b + wave_c;
+    float wave_a = sin(VERTEX.x * 0.12 + TIME * 0.48) * 0.045;
+    float wave_b = cos(VERTEX.z * 0.15 - TIME * 0.37) * 0.032;
+    VERTEX.y += wave_a + wave_b;
 }
 void fragment() {
-    float broad = sin(UV.x * 18.0 + TIME * 0.18) * cos(UV.y * 15.0 - TIME * 0.15);
-    float fine = sin(UV.x * 78.0 + UV.y * 61.0 + TIME * 0.55) * 0.035;
-    float blend_value = clamp(0.48 + broad * 0.16 + fine, 0.0, 1.0);
+    float ripple = sin(UV.x * 19.0 + TIME * 0.18) * cos(UV.y * 16.0 - TIME * 0.15);
+    float blend_value = clamp(0.48 + ripple * 0.15, 0.0, 1.0);
     vec3 water_color = mix(deep_water, shallow_water, blend_value);
     float shore_distance = abs(length(water_local_position) - 31.7);
-    float shore_foam = (1.0 - smoothstep(0.0, 1.7, shore_distance)) * (0.16 + 0.08 * sin(TIME * 1.1 + UV.x * 45.0));
+    float shore_foam = (1.0 - smoothstep(0.0, 1.6, shore_distance)) * (0.17 + 0.05 * sin(TIME * 0.8 + UV.x * 30.0));
     ALBEDO = mix(water_color, foam_color, shore_foam);
     ROUGHNESS = 0.28;
     METALLIC = 0.035;
@@ -246,7 +251,10 @@ func _create_island_ground() -> void:
 
     var terrain_collision := CollisionShape3D.new()
     terrain_collision.name = "WalkableTerrain"
-    terrain_collision.shape = terrain.mesh.create_trimesh_shape()
+    # Physics uses a deliberately lighter copy of the terrain mesh. Visual detail
+    # stays high, while the static collision surface uses far fewer triangles.
+    var collision_mesh := _build_grass_surface(ISLAND_RADIUS, 14, 56)
+    terrain_collision.shape = collision_mesh.create_trimesh_shape()
     ground_body.add_child(terrain_collision)
 
     var cliff := MeshInstance3D.new()
@@ -259,11 +267,9 @@ func _create_island_ground() -> void:
     ground_body.add_child(cliff)
 
 
-func _build_grass_surface(radius: float) -> ArrayMesh:
+func _build_grass_surface(radius: float, rings: int = 32, segments: int = 128) -> ArrayMesh:
     var surface := SurfaceTool.new()
     surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-    var rings := 36
-    var segments := 144
 
     for ring in range(1, rings + 1):
         var inner_radius := radius * float(ring - 1) / float(rings)
@@ -288,6 +294,7 @@ func _build_grass_surface(radius: float) -> ArrayMesh:
                 _add_colored_vertex(surface, b_inner, _grass_color(inner_radius, radius, angle_b))
                 _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
 
+    surface.index()
     surface.generate_normals()
     return surface.commit()
 
@@ -295,7 +302,7 @@ func _build_grass_surface(radius: float) -> ArrayMesh:
 func _build_island_cliff() -> ArrayMesh:
     var surface := SurfaceTool.new()
     surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-    var segments := 144
+    var segments := 96
     var lower_y := -5.8
 
     for segment in range(segments):
@@ -316,6 +323,7 @@ func _build_island_cliff() -> ArrayMesh:
         _add_colored_vertex(surface, bottom_b, lower_color)
         _add_colored_vertex(surface, bottom_a, lower_color)
 
+    surface.index()
     surface.generate_normals()
     return surface.commit()
 
@@ -476,26 +484,113 @@ func _create_nature_scatter() -> void:
             continue
         _create_nature_prop("Grass_Common_Short", position, grass_random.randf_range(0.75, 1.25), grass_random.randf_range(0.0, TAU))
 
-func _create_nature_prop(model_name: String, origin: Vector3, scale_value: float, yaw: float = 0.0, parent: Node = null) -> Node3D:
-    var scene_path := NATURE_ASSET_ROOT + model_name + ".gltf"
-    var packed_scene := ResourceLoader.load(scene_path) as PackedScene
-    if packed_scene == null:
-        push_warning("Missing stylized nature asset: " + scene_path)
-        return null
+func _setup_nature_batching() -> void:
+    _nature_batch_root = Node3D.new()
+    _nature_batch_root.name = "StaticNatureBatches"
+    add_child(_nature_batch_root)
 
-    var instance := packed_scene.instantiate() as Node3D
-    if instance == null:
-        push_warning("Nature asset is not a Node3D scene: " + scene_path)
-        return null
+    _nature_prototype_root = Node3D.new()
+    _nature_prototype_root.name = "NatureMeshPrototypes"
+    _nature_prototype_root.visible = false
+    _nature_prototype_root.process_mode = Node.PROCESS_MODE_DISABLED
+    add_child(_nature_prototype_root)
 
-    instance.position = origin
-    if parent == null:
-        instance.position.y += _terrain_height(origin.x, origin.z)
-    instance.scale = Vector3.ONE * scale_value
-    instance.rotation.y = yaw
-    var target_parent: Node = self if parent == null else parent
-    target_parent.add_child(instance)
-    return instance
+
+func _queue_nature_prop(model_name: String, origin: Vector3, scale_value: float, yaw: float = 0.0) -> void:
+    if not _nature_batches.has(model_name):
+        var scene_path := NATURE_ASSET_ROOT + model_name + ".gltf"
+        var packed_scene := ResourceLoader.load(scene_path) as PackedScene
+        if packed_scene == null:
+            push_warning("Missing stylized nature asset: " + scene_path)
+            return
+
+        var prototype := packed_scene.instantiate() as Node3D
+        if prototype == null:
+            push_warning("Nature asset is not a Node3D scene: " + scene_path)
+            return
+        _nature_prototype_root.add_child(prototype)
+
+        var entries: Array[Dictionary] = []
+        _collect_nature_meshes(prototype, prototype, entries)
+        if entries.is_empty():
+            push_warning("Nature asset contains no mesh instances: " + scene_path)
+            prototype.queue_free()
+            return
+        _nature_batches[model_name] = entries
+        _nature_prototypes[model_name] = prototype
+
+    origin.y += _terrain_height(origin.x, origin.z)
+    var instance_transform := Transform3D(
+        Basis(Vector3.UP, yaw).scaled(Vector3.ONE * scale_value),
+        origin
+    )
+    var entries: Array = _nature_batches[model_name]
+    for entry_index in entries.size():
+        var entry: Dictionary = entries[entry_index]
+        var transforms: Array = entry["transforms"]
+        var local_transform: Transform3D = entry["local_transform"]
+        transforms.append(instance_transform * local_transform)
+        entry["transforms"] = transforms
+        entries[entry_index] = entry
+    _nature_batches[model_name] = entries
+
+
+func _collect_nature_meshes(prototype: Node3D, current: Node, entries: Array[Dictionary]) -> void:
+    if current is MeshInstance3D:
+        var mesh_instance := current as MeshInstance3D
+        if mesh_instance.mesh != null:
+            var local_transform := prototype.global_transform.affine_inverse() * mesh_instance.global_transform
+            entries.append({
+                "mesh": mesh_instance.mesh,
+                "material_override": mesh_instance.material_override,
+                "local_transform": local_transform,
+                "transforms": []
+            })
+
+    for child in current.get_children():
+        _collect_nature_meshes(prototype, child, entries)
+
+
+func _flush_nature_batches() -> void:
+    var total_instances := 0
+    var total_draw_batches := 0
+    for model_name in _nature_batches:
+        var entries: Array = _nature_batches[model_name]
+        for entry in entries:
+            var transforms: Array = entry["transforms"]
+            if transforms.is_empty():
+                continue
+
+            var multimesh := MultiMesh.new()
+            multimesh.transform_format = MultiMesh.TRANSFORM_3D
+            multimesh.mesh = entry["mesh"] as Mesh
+            multimesh.instance_count = transforms.size()
+            for instance_index in transforms.size():
+                multimesh.set_instance_transform(instance_index, transforms[instance_index])
+
+            var batch := MultiMeshInstance3D.new()
+            batch.name = "%sBatch%d" % [model_name, total_draw_batches]
+            batch.multimesh = multimesh
+            var override_material: Material = entry["material_override"]
+            if override_material != null:
+                batch.material_override = override_material
+            if model_name in ["Grass_Common_Short", "Flower_1_Group", "Mushroom_Common", "Fern_1"]:
+                batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            batch.visibility_range_end = 52.0 if model_name in ["CommonTree_1", "Birch_1", "CherryBlossom_1"] else 38.0
+            _nature_batch_root.add_child(batch)
+
+            total_instances += transforms.size()
+            total_draw_batches += 1
+
+    print("NATURE_BATCH_PASS draw_batches=%d instances=%d" % [total_draw_batches, total_instances])
+    if is_instance_valid(_nature_prototype_root):
+        _nature_prototype_root.queue_free()
+    _nature_prototypes.clear()
+    _nature_batches.clear()
+
+
+func _create_nature_prop(model_name: String, origin: Vector3, scale_value: float, yaw: float = 0.0) -> void:
+    _queue_nature_prop(model_name, origin, scale_value, yaw)
 
 func _create_interactive_sign(origin: Vector3, title: String, details: String) -> void:
     var sign_area := Area3D.new()
@@ -541,7 +636,7 @@ func _create_tree(origin: Vector3, scale_factor: float, tree_index: int = 0) -> 
     add_child(tree_body)
 
     var model_name: String = NATURE_TREE_MODELS[tree_index % NATURE_TREE_MODELS.size()]
-    _create_nature_prop(model_name, Vector3.ZERO, 0.58 * scale_factor, float(tree_index) * 0.73, tree_body)
+    _create_nature_prop(model_name, Vector3(origin.x, 0.0, origin.z), 0.58 * scale_factor, float(tree_index) * 0.73)
 
     var trunk_collision := CollisionShape3D.new()
     var trunk_shape := CylinderShape3D.new()
@@ -557,7 +652,7 @@ func _create_rock(origin: Vector3) -> void:
     rock_body.position = origin
     add_child(rock_body)
 
-    _create_nature_prop("Rock_Medium_1", Vector3(0.0, 0.12, 0.0), 0.72, 0.4, rock_body)
+    _create_nature_prop("Rock_Medium_1", Vector3(origin.x, 0.12, origin.z), 0.72, 0.4)
 
     var rock_collision := CollisionShape3D.new()
     var rock_shape := SphereShape3D.new()
