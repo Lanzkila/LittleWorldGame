@@ -25,7 +25,7 @@ func _ready() -> void:
     if player == null:
         push_error("The player scene could not be instantiated as CharacterBody3D.")
         return
-    player.position = Vector3(0.0, 0.05, 4.0)
+    player.position = Vector3(0.0, _terrain_height(0.0, 4.0) + 0.05, 4.0)
     add_child(player)
     _spawn_animals(player)
 
@@ -76,6 +76,7 @@ func _spawn_npc(
     npc.set("shirt_color", shirt)
     npc.set("hair_color", hair)
     npc.set("skin_color", skin)
+    spawn_position.y = _terrain_height(spawn_position.x, spawn_position.z) + 0.05
     npc.position = spawn_position
     add_child(npc)
 
@@ -142,6 +143,7 @@ func _spawn_animal(
     animal.set("owner_player", player)
     animal.set("wander_radius", habitat_radius)
     animal.set("move_speed", animal_speed)
+    spawn_position.y = _terrain_height(spawn_position.x, spawn_position.z) + (0.72 if animal_id == "butterfly" else 0.05)
     animal.position = spawn_position
 
     if not saved_record.is_empty():
@@ -156,30 +158,42 @@ func _add_locked_island_preview() -> void:
 func _create_environment() -> void:
     var world_environment := WorldEnvironment.new()
     var environment := Environment.new()
-    environment.background_mode = Environment.BG_COLOR
-    environment.background_color = Color(0.61, 0.82, 0.96)
-    environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    environment.ambient_light_color = Color(0.92, 0.94, 1.0)
-    environment.ambient_light_energy = 0.9
+    environment.background_mode = Environment.BG_SKY
+
+    var sky := Sky.new()
+    var sky_material := ProceduralSkyMaterial.new()
+    sky_material.sky_top_color = Color(0.20, 0.48, 0.76)
+    sky_material.sky_horizon_color = Color(0.78, 0.88, 0.94)
+    sky_material.ground_bottom_color = Color(0.19, 0.31, 0.30)
+    sky_material.ground_horizon_color = Color(0.67, 0.79, 0.78)
+    sky.sky_material = sky_material
+    environment.sky = sky
+    environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+    environment.ambient_light_color = Color(0.88, 0.94, 1.0)
+    environment.ambient_light_energy = 0.82
     environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-    environment.tonemap_exposure = 1.05
+    environment.tonemap_exposure = 1.08
     environment.fog_enabled = true
-    environment.fog_light_color = Color(0.70, 0.84, 0.93)
-    environment.fog_density = 0.0008
+    environment.fog_light_color = Color(0.70, 0.84, 0.91)
+    environment.fog_density = 0.00125
+    environment.fog_sun_scatter = 0.18
     world_environment.environment = environment
     add_child(world_environment)
 
     var sun := DirectionalLight3D.new()
     sun.rotation_degrees = Vector3(-48.0, -32.0, 0.0)
-    sun.light_color = Color(1.0, 0.94, 0.82)
-    sun.light_energy = 1.25
+    sun.light_color = Color(1.0, 0.91, 0.77)
+    sun.light_energy = 1.42
     sun.shadow_enabled = true
+    sun.directional_shadow_max_distance = 68.0
     add_child(sun)
 
 func _create_water() -> void:
     var water := MeshInstance3D.new()
     var water_mesh := PlaneMesh.new()
     water_mesh.size = Vector2(180.0, 180.0)
+    water_mesh.subdivide_width = 96
+    water_mesh.subdivide_depth = 96
     water.mesh = water_mesh
     water.position.y = -0.25
 
@@ -187,19 +201,26 @@ func _create_water() -> void:
     water_shader.code = """
 shader_type spatial;
 render_mode specular_schlick_ggx;
-uniform vec3 deep_water : source_color = vec3(0.08, 0.36, 0.55);
-uniform vec3 shallow_water : source_color = vec3(0.22, 0.60, 0.70);
+uniform vec3 deep_water : source_color = vec3(0.035, 0.26, 0.43);
+uniform vec3 shallow_water : source_color = vec3(0.15, 0.52, 0.63);
+uniform vec3 foam_color : source_color = vec3(0.70, 0.88, 0.84);
 void vertex() {
-    float swell = sin(VERTEX.x * 0.16 + TIME * 0.55) * 0.035;
-    swell += cos(VERTEX.z * 0.19 + TIME * 0.43) * 0.025;
-    VERTEX.y += swell;
+    float wave_a = sin(VERTEX.x * 0.12 + TIME * 0.48) * 0.055;
+    float wave_b = cos(VERTEX.z * 0.15 - TIME * 0.37) * 0.042;
+    float wave_c = sin((VERTEX.x + VERTEX.z) * 0.22 + TIME * 0.29) * 0.018;
+    VERTEX.y += wave_a + wave_b + wave_c;
 }
 void fragment() {
-    float ripple = sin(UV.x * 34.0 + TIME * 0.35) * cos(UV.y * 29.0 - TIME * 0.28);
-    float blend_value = 0.48 + ripple * 0.10;
-    ALBEDO = mix(deep_water, shallow_water, blend_value);
-    ROUGHNESS = 0.2;
-    METALLIC = 0.04;
+    float broad = sin(UV.x * 18.0 + TIME * 0.18) * cos(UV.y * 15.0 - TIME * 0.15);
+    float fine = sin(UV.x * 78.0 + UV.y * 61.0 + TIME * 0.55) * 0.035;
+    float blend_value = clamp(0.48 + broad * 0.16 + fine, 0.0, 1.0);
+    vec3 water_color = mix(deep_water, shallow_water, blend_value);
+    float shore_distance = abs(length(VERTEX.xz) - 31.7);
+    float shore_foam = (1.0 - smoothstep(0.0, 1.7, shore_distance)) * (0.16 + 0.08 * sin(TIME * 1.1 + UV.x * 45.0));
+    ALBEDO = mix(water_color, foam_color, shore_foam);
+    ROUGHNESS = 0.28;
+    METALLIC = 0.035;
+    SPECULAR = 0.62;
 }
 """
     var water_material := ShaderMaterial.new()
@@ -209,42 +230,38 @@ void fragment() {
 
 func _create_island_ground() -> void:
     var ground_body := StaticBody3D.new()
-    ground_body.position.y = -0.6
+    ground_body.name = "IslandTerrain"
     add_child(ground_body)
 
-    # Soft sand shoreline and a gently irregular grass surface replace the flat
-    # cylinder-on-cylinder blockout while keeping the established collision floor.
-    var sand := MeshInstance3D.new()
-    var sand_mesh := CylinderMesh.new()
-    sand_mesh.top_radius = ISLAND_RADIUS
-    sand_mesh.bottom_radius = ISLAND_RADIUS * 0.94
-    sand_mesh.height = 1.2
-    sand_mesh.radial_segments = 96
-    sand.mesh = sand_mesh
-    sand.material_override = _make_material(Color(0.88, 0.77, 0.58), 0.98)
-    ground_body.add_child(sand)
+    var terrain := MeshInstance3D.new()
+    terrain.name = "RollingGrassAndBeach"
+    terrain.mesh = _build_grass_surface(ISLAND_RADIUS)
+    var terrain_material := StandardMaterial3D.new()
+    terrain_material.vertex_color_use_as_albedo = true
+    terrain_material.roughness = 1.0
+    terrain.material_override = terrain_material
+    ground_body.add_child(terrain)
 
-    var grass := MeshInstance3D.new()
-    grass.mesh = _build_grass_surface(ISLAND_RADIUS - 3.4)
-    var grass_material := StandardMaterial3D.new()
-    grass_material.vertex_color_use_as_albedo = true
-    grass_material.roughness = 1.0
-    grass.material_override = grass_material
-    grass.position.y = 0.62
-    ground_body.add_child(grass)
+    var terrain_collision := CollisionShape3D.new()
+    terrain_collision.name = "WalkableTerrain"
+    terrain_collision.shape = terrain.mesh.create_trimesh_shape()
+    ground_body.add_child(terrain_collision)
 
-    var collision := CollisionShape3D.new()
-    var cylinder_shape := CylinderShape3D.new()
-    cylinder_shape.radius = ISLAND_RADIUS
-    cylinder_shape.height = 1.2
-    collision.shape = cylinder_shape
-    ground_body.add_child(collision)
+    var cliff := MeshInstance3D.new()
+    cliff.name = "RockyIslandCliff"
+    cliff.mesh = _build_island_cliff()
+    var cliff_material := StandardMaterial3D.new()
+    cliff_material.vertex_color_use_as_albedo = true
+    cliff_material.roughness = 0.98
+    cliff.material_override = cliff_material
+    ground_body.add_child(cliff)
+
 
 func _build_grass_surface(radius: float) -> ArrayMesh:
     var surface := SurfaceTool.new()
     surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-    var rings := 22
-    var segments := 112
+    var rings := 36
+    var segments := 144
 
     for ring in range(1, rings + 1):
         var inner_radius := radius * float(ring - 1) / float(rings)
@@ -258,7 +275,7 @@ func _build_grass_surface(radius: float) -> ArrayMesh:
             var b_outer := _terrain_point(outer_radius, angle_b, radius)
 
             if ring == 1:
-                _add_colored_vertex(surface, Vector3(0.0, 0.0, 0.0), Color(0.39, 0.68, 0.34))
+                _add_colored_vertex(surface, Vector3(0.0, _terrain_height(0.0, 0.0), 0.0), _grass_color(0.0, radius, angle_a))
                 _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
                 _add_colored_vertex(surface, a_outer, _grass_color(outer_radius, radius, angle_a))
             else:
@@ -272,24 +289,69 @@ func _build_grass_surface(radius: float) -> ArrayMesh:
     surface.generate_normals()
     return surface.commit()
 
+
+func _build_island_cliff() -> ArrayMesh:
+    var surface := SurfaceTool.new()
+    surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var segments := 144
+    var lower_y := -5.8
+
+    for segment in range(segments):
+        var angle_a := TAU * float(segment) / float(segments)
+        var angle_b := TAU * float(segment + 1) / float(segments)
+        var top_a := _terrain_point(ISLAND_RADIUS, angle_a, ISLAND_RADIUS)
+        var top_b := _terrain_point(ISLAND_RADIUS, angle_b, ISLAND_RADIUS)
+        var bottom_a := Vector3(top_a.x, lower_y, top_a.z)
+        var bottom_b := Vector3(top_b.x, lower_y, top_b.z)
+        var rock_tone := 0.72 + 0.10 * sin(angle_a * 17.0) + 0.045 * cos(angle_a * 31.0)
+        var upper_color := Color(0.48, 0.40, 0.31) * rock_tone
+        var lower_color := Color(0.22, 0.25, 0.24) * rock_tone
+
+        _add_colored_vertex(surface, top_a, upper_color)
+        _add_colored_vertex(surface, top_b, upper_color)
+        _add_colored_vertex(surface, bottom_a, lower_color)
+        _add_colored_vertex(surface, top_b, upper_color)
+        _add_colored_vertex(surface, bottom_b, lower_color)
+        _add_colored_vertex(surface, bottom_a, lower_color)
+
+    surface.generate_normals()
+    return surface.commit()
+
+
 func _terrain_point(radius_value: float, angle: float, maximum_radius: float) -> Vector3:
-    var edge_shape := 1.0 + sin(angle * 3.0 + 0.7) * 0.012 + cos(angle * 5.0 - 0.3) * 0.009
+    var edge_shape := 1.0 + sin(angle * 3.0 + 0.7) * 0.022 + cos(angle * 5.0 - 0.3) * 0.016 + sin(angle * 9.0) * 0.007
     var distance := radius_value * edge_shape
-    var gentle_roll := sin(angle * 2.0 + radius_value * 0.12) * 0.018
-    gentle_roll += cos(angle * 4.0 - radius_value * 0.08) * 0.012
-    var center_lift := (1.0 - clampf(radius_value / maximum_radius, 0.0, 1.0)) * 0.035
-    return Vector3(cos(angle) * distance, gentle_roll + center_lift, sin(angle) * distance)
+    var x := cos(angle) * distance
+    var z := sin(angle) * distance
+    return Vector3(x, _terrain_height(x, z), z)
+
+
+func _terrain_height(x: float, z: float) -> float:
+    var distance := Vector2(x, z).length()
+    var hill_mask := _smooth_range(13.0, 20.0, distance)
+    var hill_a := 3.8 * exp(-((x + 20.0) * (x + 20.0) + (z + 17.0) * (z + 17.0)) / 76.0)
+    var hill_b := 3.15 * exp(-((x - 19.0) * (x - 19.0) + (z + 18.0) * (z + 18.0)) / 66.0)
+    var hill_c := 3.25 * exp(-((x + 21.0) * (x + 21.0) + (z - 12.0) * (z - 12.0)) / 82.0)
+    var hill_d := 3.65 * exp(-((x - 20.0) * (x - 20.0) + (z - 13.0) * (z - 13.0)) / 70.0)
+    var rolling := sin(x * 0.17 + z * 0.11) * 0.10 + cos(z * 0.19 - x * 0.13) * 0.075
+    var elevation := 0.16 + rolling + (hill_a + hill_b + hill_c + hill_d) * hill_mask
+    var shoreline := _smooth_range(26.0, 31.9, distance)
+    return lerpf(elevation, -0.20, shoreline)
+
+
+func _smooth_range(edge_a: float, edge_b: float, value: float) -> float:
+    var blend := clampf((value - edge_a) / maxf(0.001, edge_b - edge_a), 0.0, 1.0)
+    return blend * blend * (3.0 - 2.0 * blend)
+
 
 func _grass_color(radius_value: float, maximum_radius: float, angle: float) -> Color:
     var distance_ratio := clampf(radius_value / maximum_radius, 0.0, 1.0)
-    var patch := sin(angle * 7.0 + radius_value * 0.8) * 0.035
-    patch += cos(angle * 11.0 - radius_value * 0.55) * 0.022
-    var edge_tint := lerpf(0.0, -0.045, distance_ratio)
-    return Color(
-        clampf(0.37 + patch + edge_tint, 0.0, 1.0),
-        clampf(0.66 + patch + edge_tint, 0.0, 1.0),
-        clampf(0.33 + patch * 0.55, 0.0, 1.0)
-    )
+    var patch := sin(angle * 7.0 + radius_value * 0.8) * 0.028
+    patch += cos(angle * 11.0 - radius_value * 0.55) * 0.018
+    var grass := Color(0.31 + patch, 0.55 + patch, 0.27 + patch * 0.55)
+    var sand := Color(0.83 + patch * 0.35, 0.73 + patch * 0.30, 0.53 + patch * 0.20)
+    var beach_blend := _smooth_range(0.82, 0.995, distance_ratio)
+    return grass.lerp(sand, beach_blend)
 
 func _add_colored_vertex(surface: SurfaceTool, position: Vector3, color: Color) -> void:
     surface.set_color(color)
@@ -305,10 +367,44 @@ func _create_scenery() -> void:
         Vector2(-24.0, 9.0)
     ]
 
+    var occupied_points: Array[Vector2] = tree_positions.duplicate()
     for index in tree_positions.size():
         var point: Vector2 = tree_positions[index]
-        var scale_factor := 0.92 + float(index % 4) * 0.10
-        _create_tree(Vector3(point.x, 0.0, point.y), scale_factor, index)
+        var scale_factor := 1.00 + float(index % 4) * 0.13
+        _create_tree(Vector3(point.x, _terrain_height(point.x, point.y), point.y), scale_factor, index)
+
+    # Build a layered forest ring instead of leaving the playable island as a bare,
+    # circular platform. Keep the starter home, garden and NPC routes open.
+    var forest_random := RandomNumberGenerator.new()
+    forest_random.seed = 907241
+    var extra_trees := 0
+    for attempt in range(96):
+        if extra_trees >= 28:
+            break
+        var angle := forest_random.randf_range(0.0, TAU)
+        var radius := forest_random.randf_range(17.5, 25.8)
+        var candidate := Vector2(cos(angle) * radius, sin(angle) * radius)
+        if candidate.distance_to(Vector2(-8.0, -6.0)) < 7.0:
+            continue
+        if candidate.distance_to(Vector2(0.0, 4.0)) < 5.8:
+            continue
+        if candidate.distance_to(Vector2(9.5, -3.9)) < 6.2:
+            continue
+        if candidate.distance_to(Vector2(15.0, -2.0)) < 4.8:
+            continue
+        if candidate.distance_to(Vector2(2.0, -13.0)) < 4.8:
+            continue
+        var clear_of_other_trees := true
+        for existing_point in occupied_points:
+            if candidate.distance_to(existing_point) < 4.0:
+                clear_of_other_trees = false
+                break
+        if not clear_of_other_trees:
+            continue
+        var tree_scale := forest_random.randf_range(0.82, 1.26)
+        _create_tree(Vector3(candidate.x, _terrain_height(candidate.x, candidate.y), candidate.y), tree_scale, occupied_points.size())
+        occupied_points.append(candidate)
+        extra_trees += 1
 
     var rock_positions: Array[Vector2] = [
         Vector2(-24.0, -5.0), Vector2(-20.0, 20.0), Vector2(24.0, 15.0),
@@ -370,7 +466,7 @@ func _create_nature_scatter() -> void:
 
     var grass_random := RandomNumberGenerator.new()
     grass_random.seed = 481516
-    for index in range(24):
+    for index in range(64):
         var angle := grass_random.randf_range(0.0, TAU)
         var radius := grass_random.randf_range(10.0, 25.0)
         var position := Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
@@ -391,6 +487,8 @@ func _create_nature_prop(model_name: String, origin: Vector3, scale_value: float
         return null
 
     instance.position = origin
+    if parent == null:
+        instance.position.y += _terrain_height(origin.x, origin.z)
     instance.scale = Vector3.ONE * scale_value
     instance.rotation.y = yaw
     var target_parent: Node = self if parent == null else parent
@@ -399,6 +497,7 @@ func _create_nature_prop(model_name: String, origin: Vector3, scale_value: float
 
 func _create_interactive_sign(origin: Vector3, title: String, details: String) -> void:
     var sign_area := Area3D.new()
+    origin.y += _terrain_height(origin.x, origin.z)
     sign_area.position = origin
     sign_area.collision_layer = 1
     sign_area.collision_mask = 1
@@ -435,6 +534,7 @@ func _create_interactive_sign(origin: Vector3, title: String, details: String) -
 
 func _create_tree(origin: Vector3, scale_factor: float, tree_index: int = 0) -> void:
     var tree_body := StaticBody3D.new()
+    origin.y = _terrain_height(origin.x, origin.z)
     tree_body.position = origin
     add_child(tree_body)
 
@@ -451,6 +551,7 @@ func _create_tree(origin: Vector3, scale_factor: float, tree_index: int = 0) -> 
 
 func _create_rock(origin: Vector3) -> void:
     var rock_body := StaticBody3D.new()
+    origin.y = _terrain_height(origin.x, origin.z)
     rock_body.position = origin
     add_child(rock_body)
 
@@ -466,6 +567,7 @@ func _create_rock(origin: Vector3) -> void:
 
 func _create_small_cabin() -> void:
     var cabin_body := StaticBody3D.new()
+    cabin_body.position = Vector3(-8.0, _terrain_height(-8.0, -6.0), -6.0)
     add_child(cabin_body)
 
     var wall_material := _make_material(Color(0.90, 0.78, 0.60), 0.92)
@@ -569,7 +671,7 @@ func _create_path_to_home() -> void:
         var progress := float(index) / 12.0
         var position := Vector3(
             lerpf(0.0, -7.0, progress),
-            0.04,
+            _terrain_height(lerpf(0.0, -7.0, progress), lerpf(4.0, -4.4, progress)) + 0.04,
             lerpf(4.0, -4.4, progress)
         )
         var stone_scale := 0.72 + float(index % 3) * 0.12
@@ -583,7 +685,9 @@ func _create_starter_garden() -> void:
             plot.set_script(GARDEN_PLOT_SCRIPT)
             plot.set("plot_id", "garden_plot_%02d" % plot_number)
             plot.set("plot_name", "Garden Plot %d" % plot_number)
-            plot.position = Vector3(8.0 + float(column) * 3.0, 0.12, -5.0 + float(row) * 2.2)
+            var plot_x := 8.0 + float(column) * 3.0
+            var plot_z := -5.0 + float(row) * 2.2
+            plot.position = Vector3(plot_x, _terrain_height(plot_x, plot_z) + 0.12, plot_z)
             add_child(plot)
             plot_number += 1
 
