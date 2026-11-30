@@ -82,11 +82,18 @@ The order below prioritizes a small, testable offline game before expanding its 
 - [ ] Add character equipment visuals and in-world furniture placement.
 - [ ] Add more earned-currency activities and item previews.
 
-## Phase 6 — Quests and island activities
+## Phase 6 — NPCs, quests and island activities
 
-- [ ] Add friendly NPCs and optional quests.
-- [ ] Add discoveries, achievements and daily-life activities without pressure timers.
-- [ ] Add more decorations, wardrobe pieces, animals and plants.
+- [x] Add two friendly NPCs, Mira and Kai, with low-poly placeholder appearances and interaction prompts.
+- [x] Add optional quests that begin by talking to the relevant NPC.
+- [x] Track crop harvest, Veggie Basket crafting, wildlife discovery and companion adoption objectives.
+- [x] Award one-time Coin or Diamond quest rewards.
+- [x] Add a Quest Journal with available, active and completed quest states.
+- [x] Add persistent achievements for harvesting, wildlife discovery, adoption and crafting.
+- [x] Add local progress notifications and upgrade SaveManager to schema version 6.
+- [x] Keep all quests optional, one-time and free of daily timers or expiry.
+- [ ] Validate NPC interaction, quest progress, rewards, achievement unlocks and save migration in Godot.
+- [ ] Add NPC animation, richer dialogue, more residents and additional island activities.
 
 ## Phase 7 — Polish and release preparation
 
