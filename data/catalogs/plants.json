@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "growth_rule": "Crops grow through two watering interactions. There are no real-time deadlines or crop decay.",
   "plants": [
     {
@@ -9,7 +9,8 @@
       "seed_id": "carrot_seed",
       "produce_id": "carrot",
       "produce_yield": 2,
-      "waterings_to_harvest": 2
+      "waterings_to_harvest": 2,
+      "tier": "common"
     },
     {
       "id": "tomato",
@@ -18,7 +19,8 @@
       "seed_id": "tomato_seed",
       "produce_id": "tomato",
       "produce_yield": 2,
-      "waterings_to_harvest": 2
+      "waterings_to_harvest": 2,
+      "tier": "common"
     },
     {
       "id": "strawberry",
@@ -27,7 +29,8 @@
       "seed_id": "strawberry_seed",
       "produce_id": "strawberry",
       "produce_yield": 2,
-      "waterings_to_harvest": 2
+      "waterings_to_harvest": 2,
+      "tier": "rare"
     },
     {
       "id": "sunflower",
@@ -36,7 +39,8 @@
       "seed_id": "sunflower_seed",
       "produce_id": "sunflower",
       "produce_yield": 2,
-      "waterings_to_harvest": 2
+      "waterings_to_harvest": 2,
+      "tier": "epic"
     },
     {
       "id": "daisy",
@@ -45,7 +49,8 @@
       "seed_id": "daisy_seed",
       "produce_id": "daisy",
       "produce_yield": 2,
-      "waterings_to_harvest": 2
+      "waterings_to_harvest": 2,
+      "tier": "uncommon"
     }
   ]
 }
