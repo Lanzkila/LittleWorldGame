@@ -93,18 +93,19 @@ No item above is marked as device-tested until it has actually been run in Godot
 
 ## Gobkit rigged characters and animals — dev.18
 
-- [ ] Confirm the Gobkit download script fetches the two NPC and six animal GLBs, validates their binary GLB headers and records SHA-256 checksums.
-- [ ] Confirm Godot 4.7.2 imports FarmOwner, FarmHand, Corgi, Doe, Fox, Hare, Chick and Squirrel without missing mesh, skeleton, material or animation resources.
-- [ ] Run the expanded model smoke test and confirm every imported model exposes an AnimationPlayer with both idle and walk clips.
+- [x] Confirm the Gobkit download script fetches the two NPC and six animal GLBs, validates their binary GLB headers and verifies all eight pinned SHA-256 hashes in [Actions run 46528889619](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46528889619).
+- [x] Confirm Godot 4.7.2 imports FarmOwner, FarmHand, Corgi, Doe, Fox, Hare, Chick and Squirrel without missing mesh, skeleton, material or animation resources in [Actions run 46528889619](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46528889619).
+- [x] Run the expanded model smoke test and confirm every imported model exposes an AnimationPlayer with both idle and walk clips in [Actions run 46528889619](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46528889619).
 - [ ] Confirm Mira and Kai display the imported humanoid models and retain their existing names, dialogue, quests, interaction prompts and collision areas.
 - [ ] Confirm the dog, deer, fox, rabbit, chicken and squirrel display their imported GLBs at a sensible size and on the ground.
 - [ ] Confirm animals play idle while waiting and transition to walk while wandering or following the player.
 - [ ] Confirm the six replacements keep adoption, rename, care, farm feeding, wildlife discovery, rewards and save restoration.
 - [ ] Confirm the fallback procedural visuals still load when a model or required animation clip is unavailable.
 - [ ] Confirm all bundled models load offline after the Android APK has been installed.
+- [x] Compile every GDScript in scripts/; all 14 gameplay/UI scripts loaded successfully in [Actions run 46528889619](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46528889619).
 - [ ] Inspect model scale, forward-facing direction, animation transitions, touch interaction and frame pacing on an actual Android device.
 
-The dev.18 source maps six existing animal species to Gobkit rigged models and replaces the two NPC placeholder visuals. Cat, butterfly and the player character remain procedural; the player is intentionally unchanged so the current Character Creator is not broken.
+Actions run [46528889619](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46528889619) passed the pinned SHA-256 checks, Godot import of all eight GLBs, idle/walk clip smoke test, all 14 GDScript compile checks, main-island MultiMesh/collision startup, signed APK export and signature verification. The run uploaded an artifact-only test APK; the matching GitHub Pre-release has a separate publishing step. The dev.18 source maps six existing animal species to Gobkit rigged models and replaces the two NPC placeholder visuals. Cat, butterfly and the player character remain procedural; the player is intentionally unchanged so the current Character Creator is not broken.
 
 ## Animal System
 - [ ] Confirm the cat, dog and rabbit appear as adoptable companions.
