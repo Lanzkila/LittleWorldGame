@@ -659,7 +659,7 @@ func _show_store_menu(category_filter: String = "All", feedback_message: String 
 
             var currency := str(store_item.get("currency", "coin"))
             var price := int(store_item.get("price", 0))
-            var quantity := max(1, int(store_item.get("quantity", 1)))
+            var quantity: int = maxi(1, int(store_item.get("quantity", 1)))
             var price_label := Label.new()
             price_label.text = "%s %d  •  Qty %d" % [currency.capitalize(), price, quantity]
             card_content.add_child(price_label)
@@ -714,7 +714,7 @@ func _show_store_confirmation(store_id: String, category_filter: String) -> void
 
     var currency := str(item.get("currency", "coin"))
     var price := int(item.get("price", 0))
-    var quantity := max(1, int(item.get("quantity", 1)))
+    var quantity: int = maxi(1, int(item.get("quantity", 1)))
     var balance_value := SaveManager.get_coin() if currency == "coin" else SaveManager.get_diamond()
     var confirmation_details := Label.new()
     confirmation_details.text = "Cost: %s %d\nQuantity: %d\nYour balance: %d" % [
