@@ -38,7 +38,7 @@ The order below prioritizes a small, testable offline game before expanding its 
 - [x] Save and restore character appearance and character name locally.
 - [ ] Validate all appearance combinations and the creator UI in Godot.
 - [ ] Add proper final character models, animations and a dedicated preview camera.
-- [ ] Add unlockable wardrobe pieces and connect them to the inventory/Store system.
+- [ ] Add unlockable wardrobe pieces and connect them to character equipment.
 
 ## Phase 3 — Animals
 
@@ -69,11 +69,18 @@ The order below prioritizes a small, testable offline game before expanding its 
 
 ## Phase 5 — Inventory, Coin, Diamond and Store
 
-- [ ] Build a full inventory grid with item previews and categories.
-- [ ] Connect catalog data to the Store UI.
-- [ ] Implement local Coin and Diamond earning and spending through activities.
-- [ ] Add clear purchase confirmation and insufficient-funds feedback.
-- [ ] Verify purchases remain correct after closing and reopening the game.
+- [x] Add data-driven item definitions and a multi-category inventory grid.
+- [x] Add local item previews and quantity display for owned wardrobe, furniture, tools, seeds, produce, crafted goods and supplies.
+- [x] Include adopted companions and discovered wildlife in the inventory collection.
+- [x] Connect the Store to its item catalog and local Coin/Diamond prices.
+- [x] Add an explicit purchase confirmation step.
+- [x] Prevent duplicate purchases of non-stackable items and reject purchases with insufficient balance.
+- [x] Add seed bundles and animal-care supply bundles to the Store.
+- [x] Reward Coin for harvesting and Diamond for first-time wildlife discoveries.
+- [x] Upgrade SaveManager to schema version 5 while preserving existing progress.
+- [ ] Validate inventory categories, item counts, purchase confirmation, balance checks and save migration in Godot.
+- [ ] Add character equipment visuals and in-world furniture placement.
+- [ ] Add more earned-currency activities and item previews.
 
 ## Phase 6 — Quests and island activities
 
