@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Record final strict dev13 build, model smoke tests and APK checksum** ([8ce0ce2](https://github.com/Lanzkila/LittleWorldGame/commit/8ce0ce2ec18e517ca6f010b2383103da839dd0fe)) — By **Lanz Magick**
+  - ✏️ Updated: release notes/0.1.0-dev.13.md
+
 - **Document all-script GDScript compile smoke test in Fastlane** ([1ffe655](https://github.com/Lanzkila/LittleWorldGame/commit/1ffe655d9d171b5fafa00100bc9d3c2f413cba95)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
 
@@ -50,9 +53,6 @@
 
 - **Fix Godot parser errors revealed by dev13 validation** ([67447e9](https://github.com/Lanzkila/LittleWorldGame/commit/67447e991a8b3931135843c6d116364f7c6c6f9f)) — By **Lanz Magick**
   - ✏️ Updated: scripts/autoload/save_manager.gd
-
-- **Bump Little World to 0.1.0-dev.13** ([7084a11](https://github.com/Lanzkila/LittleWorldGame/commit/7084a11df09fc623f1593043c8fe6229dc0126dd)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
