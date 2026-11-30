@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **docs(readme): describe dev15 gameplay world visual pass** ([68f77c8](https://github.com/Lanzkila/LittleWorldGame/commit/68f77c8056589b9b7eb16e08ca9d84a5e0623243)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
+- **chore(version): sync Android export preset to dev15** ([500bdc5](https://github.com/Lanzkila/LittleWorldGame/commit/500bdc5df1f171d4a157f5a6f6c77827a2886962)) — By **Lanz Magick**
+  - ✏️ Updated: export_presets.cfg
+
+- **chore(version): sync Godot project to dev15** ([06ad583](https://github.com/Lanzkila/LittleWorldGame/commit/06ad5839726fba90cc9485f5258012a2c90b1d62)) — By **Lanz Magick**
+  - ✏️ Updated: project.godot
+
 - **chore(version): bump Little World to 0.1.0-dev.15** ([27c357a](https://github.com/Lanzkila/LittleWorldGame/commit/27c357a0697fbd6dcbc500e7224e92ffeb6b7298)) — By **Lanz Magick**
   - ✏️ Updated: builtsrc/version.kt
 
@@ -44,15 +53,6 @@
 
 - **chore(version): bump Little World to 0.1.0-dev.14** ([1136825](https://github.com/Lanzkila/LittleWorldGame/commit/11368251ba6bdde4640147e1be423e9630f7b03c)) — By **Lanz Magick**
   - ✏️ Updated: builtsrc/version.kt
-
-- **docs(release): prepare Little World dev14 notes** ([62f5646](https://github.com/Lanzkila/LittleWorldGame/commit/62f5646c06f8124880a009ffefd0b4e50c10a573)) — By **Lanz Magick**
-  - ➕ Added: release notes/0.1.0-dev.14.md
-
-- **Document release assets as the normal APK distribution path** ([4b671d9](https://github.com/Lanzkila/LittleWorldGame/commit/4b671d9999b5419daa40b301f869a08f83e1009c)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
-
-- **Document release-only APK distribution without duplicate Actions artifacts** ([f8e7eeb](https://github.com/Lanzkila/LittleWorldGame/commit/f8e7eeb857d39e7d4b6b88acaf96a079d0fed912)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
