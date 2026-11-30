@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **fix(character): replace appearance layers without stale queued nodes** ([6ff112a](https://github.com/Lanzkila/LittleWorldGame/commit/6ff112a9928c6467ab48336bb89edde234ab3ee1)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/player/character_visual.gd
+
+- **fix(animals): keep procedural idle bob anchored to rest pose** ([73237ee](https://github.com/Lanzkila/LittleWorldGame/commit/73237eeb4ac09bde27e0e7853ec62e0391866377)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/animals/animal_agent.gd
+
 - **feat(garden): polish raised beds and flowering crop visuals** ([9eda9ce](https://github.com/Lanzkila/LittleWorldGame/commit/9eda9cea8399dbe374790eeb20e72480c7233722)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/garden_plot.gd
 
@@ -47,12 +53,6 @@
 
 - **docs(readme): describe dev16 mobile performance improvements** ([4635ba0](https://github.com/Lanzkila/LittleWorldGame/commit/4635ba03c7e8cbc60e2cc56e1a15d7e559e53d4d)) — By **Lanz Magick**
   - ✏️ Updated: README.md
-
-- **chore(version): sync Android export preset to dev16** ([44dafd4](https://github.com/Lanzkila/LittleWorldGame/commit/44dafd4417f70a855b97ee0d020558c735f1f536)) — By **Lanz Magick**
-  - ✏️ Updated: export_presets.cfg
-
-- **chore(version): sync Godot project to dev16** ([4191b30](https://github.com/Lanzkila/LittleWorldGame/commit/4191b30564de42687c8dda88371c1fb61d80c592)) — By **Lanz Magick**
-  - ✏️ Updated: project.godot
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
