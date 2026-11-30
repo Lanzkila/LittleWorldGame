@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **version: sync Android export preset to dev.18** ([8ec19e0](https://github.com/Lanzkila/LittleWorldGame/commit/8ec19e00a0892dc6ab11992c9691ff4f522c367b)) — By **Lanz Magick**
+  - ✏️ Updated: export_presets.cfg
+
+- **version: sync Godot project to dev.18** ([52c22dd](https://github.com/Lanzkila/LittleWorldGame/commit/52c22dd94d68491be8bb3a962a76a90a3e099922)) — By **Lanz Magick**
+  - ✏️ Updated: project.godot
+
+- **version: bump Little World to 0.1.0-dev.18** ([3bdf415](https://github.com/Lanzkila/LittleWorldGame/commit/3bdf415b23800fc664f8a6337f70dac91fbcad1f)) — By **Lanz Magick**
+  - ✏️ Updated: builtsrc/version.kt
+
 - **docs: add dev.18 rigged model art milestone** ([d2df88b](https://github.com/Lanzkila/LittleWorldGame/commit/d2df88b0cc9c4cb1d27e4552991fc8a868b19b44)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
 
@@ -44,15 +53,6 @@
 
 - **docs(testing): record successful dev17 Android build** ([d201979](https://github.com/Lanzkila/LittleWorldGame/commit/d20197929b0c7ee87a563c9846dceeb330436c91)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
-
-- **docs(readme): record dev17 validation and release status** ([72397d3](https://github.com/Lanzkila/LittleWorldGame/commit/72397d3a53276e528c88520d52742d2d4c4f3fba)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
-
-- **docs(release): record dev17 build and release verification** ([0c8d154](https://github.com/Lanzkila/LittleWorldGame/commit/0c8d154cd1f27a52e466fcd11c8503ea3e5f8da7)) — By **Lanz Magick**
-  - ✏️ Updated: release notes/0.1.0-dev.17.md
-
-- **docs(roadmap): track dev17 full visual polish** ([e0f7a18](https://github.com/Lanzkila/LittleWorldGame/commit/e0f7a189ca2d422a36818f2334c23b82653f99dc)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ROADMAP.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
