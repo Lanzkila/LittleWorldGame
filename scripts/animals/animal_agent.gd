@@ -259,7 +259,7 @@ func interact() -> String:
 
     var is_new_discovery := SaveManager.discover_animal(species_id)
     if is_new_discovery:
-        return "New wildlife discovery: " + display_name + "!"
+        return "New wildlife discovery: " + display_name + "! You earned 1 Diamond."
     return display_name + " is enjoying its natural habitat."
 
 func _choose_wander_target() -> void:
