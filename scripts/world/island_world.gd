@@ -575,23 +575,6 @@ func _create_path_to_home() -> void:
         var stone_scale := 0.72 + float(index % 3) * 0.12
         _create_nature_prop("RockPath_Round_Small_1", position, stone_scale, -0.62 + float(index % 2) * 0.16)
 
-func _create_path_to_home() -> void:
-    var path_material := _make_material(Color(0.72, 0.61, 0.43), 1.0)
-    for index in 9:
-        var progress := float(index) / 8.0
-        var segment := MeshInstance3D.new()
-        var segment_mesh := BoxMesh.new()
-        segment_mesh.size = Vector3(1.45, 0.035, 1.35)
-        segment.mesh = segment_mesh
-        segment.position = Vector3(
-            lerpf(0.0, -7.0, progress),
-            0.035,
-            lerpf(4.0, -4.4, progress)
-        )
-        segment.rotation.y = -0.62
-        segment.material_override = path_material
-        add_child(segment)
-
 func _create_starter_garden() -> void:
     var plot_number := 1
     for row in 2:
