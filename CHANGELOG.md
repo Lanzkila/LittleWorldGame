@@ -9,6 +9,21 @@
 
 ### ✦ Recent changes
 
+- **build: import Gobkit rigs during Android validation** ([7b770ec](https://github.com/Lanzkila/LittleWorldGame/commit/7b770ec75228a1a360261867e5dde9049f373b24)) — By **Lanz Magick**
+  - ✏️ Updated: fastlane/Fastfile
+
+- **test: verify Gobkit rigs and idle walk animation clips** ([8138fa8](https://github.com/Lanzkila/LittleWorldGame/commit/8138fa8de8f8b9d23d024fde243d5558d9055c4c)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/tests/animal_asset_smoke_test.gd
+
+- **assets: add CC0 Gobkit rigged character and animal downloader** ([2d55088](https://github.com/Lanzkila/LittleWorldGame/commit/2d550883e3e4957382f40fb53cd012eca74bbc4d)) — By **Lanz Magick**
+  - ➕ Added: scripts/assets/fetch_gobkit_assets.sh
+
+- **art: replace Mira and Kai placeholders with rigged Gobkit NPCs** ([cae7cfa](https://github.com/Lanzkila/LittleWorldGame/commit/cae7cfa7d30c5729bb326243dd46cab6b5d3bd58)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/npc_agent.gd
+
+- **art: use rigged Gobkit animal models and animation clips** ([6b557cf](https://github.com/Lanzkila/LittleWorldGame/commit/6b557cf46e8f8817d5f4772f0cac0e130de803e4)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/animals/animal_agent.gd
+
 - **docs: prepare dev.18 rigged asset release notes before build** ([6e61115](https://github.com/Lanzkila/LittleWorldGame/commit/6e611153325fb8759dc072fc2d693afb8351dbbd)) — By **Lanz Magick**
   - ➕ Added: release notes/0.1.0-dev.18.md
 
@@ -38,21 +53,6 @@
 
 - **chore(version): sync Godot project to dev17** ([5646522](https://github.com/Lanzkila/LittleWorldGame/commit/5646522b2e2b4f6cc6ccf71c4c45870a6982ee5a)) — By **Lanz Magick**
   - ✏️ Updated: project.godot
-
-- **chore(version): bump Little World to 0.1.0-dev.17** ([a3941a6](https://github.com/Lanzkila/LittleWorldGame/commit/a3941a61f062ae2bf5ce2abe452db5d7ab9f760c)) — By **Lanz Magick**
-  - ✏️ Updated: builtsrc/version.kt
-
-- **docs(release): prepare dev17 full visual polish notes** ([b27a9c4](https://github.com/Lanzkila/LittleWorldGame/commit/b27a9c469231f653c6b45e078a7322cfb562ce7a)) — By **Lanz Magick**
-  - ➕ Added: release notes/0.1.0-dev.17.md
-
-- **fix(character): replace appearance layers without stale queued nodes** ([6ff112a](https://github.com/Lanzkila/LittleWorldGame/commit/6ff112a9928c6467ab48336bb89edde234ab3ee1)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/player/character_visual.gd
-
-- **fix(animals): keep procedural idle bob anchored to rest pose** ([73237ee](https://github.com/Lanzkila/LittleWorldGame/commit/73237eeb4ac09bde27e0e7853ec62e0391866377)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/animals/animal_agent.gd
-
-- **feat(garden): polish raised beds and flowering crop visuals** ([9eda9ce](https://github.com/Lanzkila/LittleWorldGame/commit/9eda9cea8399dbe374790eeb20e72480c7233722)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/garden_plot.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
