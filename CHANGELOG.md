@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **docs: clarify remaining player rig milestone** ([65f1f20](https://github.com/Lanzkila/LittleWorldGame/commit/65f1f20186f83bfb9537774ec47cd22cd0d78291)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
 - **version: sync Android export preset to dev.18** ([8ec19e0](https://github.com/Lanzkila/LittleWorldGame/commit/8ec19e00a0892dc6ab11992c9691ff4f522c367b)) — By **Lanz Magick**
   - ✏️ Updated: export_presets.cfg
 
@@ -50,9 +53,6 @@
 
 - **docs(roadmap): record dev17 validation milestone** ([d5da762](https://github.com/Lanzkila/LittleWorldGame/commit/d5da76251accaace0351b2d577580284907c5a56)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
-
-- **docs(testing): record successful dev17 Android build** ([d201979](https://github.com/Lanzkila/LittleWorldGame/commit/d20197929b0c7ee87a563c9846dceeb330436c91)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
