@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Add subtle resident idle motion** ([13ec92f](https://github.com/Lanzkila/LittleWorldGame/commit/13ec92ff968739d024cadacd4ea99e80ce15826f)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/npc_agent.gd
+
 - **Remove remaining box-like avatar accessories and shoes** ([c238e4d](https://github.com/Lanzkila/LittleWorldGame/commit/c238e4d49f9ebffb5f644f34cd13ca5eab9c02f7)) — By **Lanz Magick**
   - ✏️ Updated: scripts/player/character_visual.gd
 
@@ -50,9 +53,6 @@
 
 - **docs(release): record Godot Android export fixes** ([2dffd12](https://github.com/Lanzkila/LittleWorldGame/commit/2dffd12f4dbde6ad421bc2e48416acff66701645)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
-
-- **fix(android): enable ETC2 ASTC texture imports** ([ae5026e](https://github.com/Lanzkila/LittleWorldGame/commit/ae5026e41fb3866d35e108b493a4e95396129bbe)) — By **Lanz Magick**
-  - ✏️ Updated: project.godot
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
