@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **Document all-script GDScript compile smoke test in Fastlane** ([1ffe655](https://github.com/Lanzkila/LittleWorldGame/commit/1ffe655d9d171b5fafa00100bc9d3c2f413cba95)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ANDROID_BUILD.md
+
+- **Add all-script compile smoke test to dev13 validation checklist** ([b8dde36](https://github.com/Lanzkila/LittleWorldGame/commit/b8dde36a3191f5933221939bb71de3088e2dd477)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
 - **Compile every gameplay and UI GDScript in CI validation** ([7823589](https://github.com/Lanzkila/LittleWorldGame/commit/782358961cc10d3a84c3f83d7dd20f570061e0fe)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
 
@@ -47,12 +53,6 @@
 
 - **Bump Little World to 0.1.0-dev.13** ([7084a11](https://github.com/Lanzkila/LittleWorldGame/commit/7084a11df09fc623f1593043c8fe6229dc0126dd)) — By **Lanz Magick**
   - ✏️ Updated: README.md
-
-- **Bump Little World to 0.1.0-dev.13** ([5fa441c](https://github.com/Lanzkila/LittleWorldGame/commit/5fa441c3beb48a2923abb87271b1bf2a9fd5acc3)) — By **Lanz Magick**
-  - ✏️ Updated: export_presets.cfg
-
-- **Bump Little World to 0.1.0-dev.13** ([da7191e](https://github.com/Lanzkila/LittleWorldGame/commit/da7191e66edd7e9e496895af1c0338e70fc35586)) — By **Lanz Magick**
-  - ✏️ Updated: project.godot
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
