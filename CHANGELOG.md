@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **docs: prepare dev.18 rigged asset release notes before build** ([6e61115](https://github.com/Lanzkila/LittleWorldGame/commit/6e611153325fb8759dc072fc2d693afb8351dbbd)) — By **Lanz Magick**
+  - ➕ Added: release notes/0.1.0-dev.18.md
+
 - **docs(roadmap): record dev17 validation milestone** ([d5da762](https://github.com/Lanzkila/LittleWorldGame/commit/d5da76251accaace0351b2d577580284907c5a56)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
 
@@ -50,9 +53,6 @@
 
 - **feat(garden): polish raised beds and flowering crop visuals** ([9eda9ce](https://github.com/Lanzkila/LittleWorldGame/commit/9eda9cea8399dbe374790eeb20e72480c7233722)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/garden_plot.gd
-
-- **feat(world): enrich island palette, foliage and cottage details** ([911650e](https://github.com/Lanzkila/LittleWorldGame/commit/911650e991c5b70d22ec12e6e94cd4351c663473)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
