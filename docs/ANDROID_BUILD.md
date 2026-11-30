@@ -76,9 +76,10 @@ There are two ways to start the same workflow:
 - Commit one of the build trigger files to `main`:
   - `.github/triggers/prerelease.trigger` — use for `CHANNEL = "dev"`, `"beta"` or `"rc"` with a positive `BUILD`.
   - `.github/triggers/release.trigger` — use only for `CHANNEL = "stable"` and `BUILD = 0`.
-  - `.github/triggers/android-build.trigger` — generic trigger that follows the channel already declared in `builtsrc/version.kt`.
+  - `.github/triggers/android-build.trigger` — generic release trigger that follows the channel already declared in `builtsrc/version.kt`.
+  - `.github/triggers/android-test.trigger` — artifact-only test trigger. It builds, signs and verifies the current version, uploads the APK to Actions artifacts, and deliberately skips GitHub Release publishing. Use this for the first APK/runtime test.
   
-  A trigger-file commit automatically validates, builds, signs, verifies, uploads the Actions artifact and publishes the matching GitHub Release. Do not change Stable and Pre-release trigger files in the same push. The explicit trigger selected must match the version source or the run stops before keystore preparation.
+  Stable, Pre-release and generic release trigger commits automatically publish the matching GitHub Release after a successful build. The artifact-only test trigger never publishes a release. Do not change multiple trigger files in the same push. The selected release trigger must match the version source or the run stops before keystore preparation.
 
 The workflow installs Godot 4.7.2 stable and matching Android export templates, configures the Android SDK, installs the pinned Ruby/Fastlane bundle, checks the already-committed synchronized version, validates the Godot project, exports a signed APK, verifies package/version/signature and creates SHA-256 checksums. It does not silently rewrite repository version files during a build.
 
