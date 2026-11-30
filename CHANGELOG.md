@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **docs(readme): describe dev17 full visual polish** ([a8ce481](https://github.com/Lanzkila/LittleWorldGame/commit/a8ce4814d02ad9bdf11a63770df3ba6536cbf7c7)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
+- **chore(version): sync Android export preset to dev17** ([b0e1dee](https://github.com/Lanzkila/LittleWorldGame/commit/b0e1dee558d1c792dab3da250c3635ed939f4646)) — By **Lanz Magick**
+  - ✏️ Updated: export_presets.cfg
+
 - **chore(version): sync Godot project to dev17** ([5646522](https://github.com/Lanzkila/LittleWorldGame/commit/5646522b2e2b4f6cc6ccf71c4c45870a6982ee5a)) — By **Lanz Magick**
   - ✏️ Updated: project.godot
 
@@ -47,12 +53,6 @@
 
 - **test(world): report terrain collision creation in startup smoke log** ([7e8a450](https://github.com/Lanzkila/LittleWorldGame/commit/7e8a45089cba706c082e59293454280a609c70b6)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
-
-- **test(world): remove isolated SceneTree smoke harness** ([152d3f9](https://github.com/Lanzkila/LittleWorldGame/commit/152d3f9099627ae102c9081cf67a7dba89bb8177)) — By **Lanz Magick**
-  - ➖ Deleted: scripts/tests/world_perf_smoke_test.gd
-
-- **test(world): run performance smoke test through real scene startup** ([a92a682](https://github.com/Lanzkila/LittleWorldGame/commit/a92a682270b4ae5240ae7115a2af5ed545e835af)) — By **Lanz Magick**
-  - ✏️ Updated: fastlane/Fastfile
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
