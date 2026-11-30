@@ -6,7 +6,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 
 - **First target:** Android, with the project structured for a later Windows/PC build.
 - **Engine:** Godot 4.x.
-- **Current development version:** `0.1.0-dev.10` (source prototype; runtime validation pending).
+- **Current development version:** `0.1.0-dev.11` (source prototype; runtime validation pending).
 - **World plan:** Build and stabilize one large island first. Additional islands are a later expansion, not part of the first milestone. A distant, locked Island 02 landmark is visible from the main island but cannot be reached.
 - **Play style:** Single-player, exploration, gentle quests, collecting, gardening, crafting, decorating and caring for animals.
 - **Player:** Create and customize your own character.
@@ -44,6 +44,9 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 - `data/catalogs/` — data definitions for wardrobe, animals, plants, the shared six-tier catalog, recipes, items, quests, achievements and the Store.
 - `docs/` — design, architecture and roadmap.
 - `release notes/` — project change history.
+- `builtsrc/version.kt` — the single source for app version numbers.
+- `scripts/build/version.rb` — synchronizes the version across Godot, Android exports and README.
+- `fastlane/` — Android validation, signed APK build and verification lanes.
 
 ## Current status
 
@@ -57,3 +60,11 @@ See [Roadmap Part 1](docs/ROADMAP.md) for the current scope and its completion g
 ### Collection tiers
 
 All current wardrobe pieces, animal species and crops have a tier: Common, Uncommon, Rare, Epic, Legendary or Mythic. Tier labels are shown in the relevant collection views and are descriptive only; they do not add paid random rewards or online requirements.
+
+## Android APK build
+
+The Android release workflow follows the repository's documented Godot export pipeline and builds a signed APK for ARM64 and ARMv7. See [Android build setup](docs/ANDROID_BUILD.md) for the two GitHub signing secrets, Fastlane commands and release process.
+
+Version source: `builtsrc/version.kt`. Write `release notes/<version>.md` **before** triggering an APK build. Run the `Little World Android Build` workflow manually, or update `.github/triggers/android-build.trigger` on `main`. The workflow validates the Godot project, builds and verifies the signed APK, creates SHA-256 checksums, then uploads an artifact and versioned GitHub Release.
+
+The workflow source is configured, but no successful GitHub Actions run or Android device installation is claimed yet.
