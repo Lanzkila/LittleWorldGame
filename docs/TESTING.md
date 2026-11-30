@@ -157,6 +157,12 @@ These are manual Godot/runtime checks. They are not marked complete by editing c
 - [ ] Confirm Run Title changes only the Actions run-list title.
 - [ ] Run the GitHub Actions workflow with both signing secrets configured.
 - [ ] Confirm push-triggered builds follow `version.kt` and publish the matching channel automatically.
+- [ ] Update only `.github/triggers/prerelease.trigger` with a dev/beta/rc version and confirm an automatic Pre-release build starts.
+- [ ] Update only `.github/triggers/release.trigger` with a stable version and confirm an automatic Stable build starts.
+- [ ] Confirm the generic `.github/triggers/android-build.trigger` follows the version channel in `version.kt`.
+- [ ] Confirm changing both explicit channel trigger files in one push is rejected.
+- [ ] Confirm the separate Auto Changelog workflow updates `CHANGELOG.md` after project commits, grouped by Malaysia date, without starting an Android build.
+- [ ] Confirm changelog-only and trigger-only commits are excluded from automatic changelog history.
 - [ ] Confirm the workflow discovers the private-key alias from the supplied keystore and creates a signed APK without requiring additional signing secrets.
 - [ ] Confirm the APK package is `com.lanzkila.littleworld` and its version matches `builtsrc/version.kt`.
 - [ ] Confirm `apksigner verify` succeeds and the SHA-256 checksum matches the downloaded artifact.
