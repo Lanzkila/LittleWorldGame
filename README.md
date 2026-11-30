@@ -6,7 +6,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 
 - **First target:** Android, with the project structured for a later Windows/PC build.
 - **Engine:** Godot 4.x.
-- **Current development version:** `0.1.0-dev.17` (Godot source; signed Android APK builds run through GitHub Actions).
+- **Current development version:** `0.1.0-dev.18` (Godot source; signed Android APK builds run through GitHub Actions).
 - **World plan:** Build and stabilize one large island first. Additional islands are a later expansion, not part of the first milestone. A distant, locked Island 02 landmark is visible from the main island but cannot be reached.
 - **Play style:** Single-player, exploration, gentle quests, collecting, gardening, crafting, decorating and caring for animals.
 - **Player:** Create and customize your own character.
@@ -17,11 +17,11 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 ## Open the project
 
 1. Install Godot 4.7.2 and Git.
-2. From Git Bash (Windows) or a terminal in the repository, run `bash scripts/assets/fetch_quaternius_nature.sh` and `bash scripts/assets/fetch_quaternius_animals.sh` to fetch the pinned, hash-verified environment and animated animal models.
+2. From Git Bash (Windows) or a terminal in the repository, run `bash scripts/assets/fetch_quaternius_nature.sh` and `bash scripts/assets/fetch_gobkit_assets.sh` to fetch the stylized environment and selected CC0 rigged character/animal models.
 3. Import this repository by selecting its `project.godot` file and let Godot finish importing the models.
 4. Press **F6** to run the current scene, or **F5** to run the project.
 
-On launch, Little World opens its illustrated Press to Play screen. Continue to the main menu to choose New Game, Continue, Settings or Exit; New Game confirms before replacing an existing save. The first island now has a stylized grass-and-sand shoreline, textured trees, flowered bushes, ferns, flowers, rocks, mushrooms and a stepping-stone path around the starter cottage and four garden plots. Water, daylight and the distant locked island have also received a first visual pass. Mira and Kai use rounded procedural character meshes with subtle idle movement. Fox, deer and Shiba Inu now use rigged animated animal GLB models; cat, rabbit, chicken, squirrel and butterfly remain temporary procedural models. The player and residents still need final rigged humanoid models and full animation sets; this is an art foundation, not a claim that every model is final.
+On launch, Little World opens its illustrated Press to Play screen. Continue to the main menu to choose New Game, Continue, Settings or Exit; New Game confirms before replacing an existing save. The first island now has a stylized grass-and-sand shoreline, textured trees, flowered bushes, ferns, flowers, rocks, mushrooms and a stepping-stone path around the starter cottage and four garden plots. Water, daylight and the distant locked island have also received a first visual pass. Mira and Kai now use rigged animated Gobkit humanoid models (FarmOwner and FarmHand). The dog, deer, fox, rabbit, chicken and squirrel use rigged Gobkit animal GLBs with idle/walk clips; cat and butterfly remain procedural models for now. The player avatar remains on its existing customizable system so the Character Creator is preserved while a compatible modular player rig is evaluated.
 
 ## Prototype controls
 
@@ -43,7 +43,7 @@ On launch, Little World opens its illustrated Press to Play screen. Continue to 
 - `assets/branding/` — Little World logo and title-screen artwork.
 - `assets/external/` — downloaded CC0 art cache (Git-ignored and recreated by the asset fetch script).
 - `scripts/assets/fetch_quaternius_nature.sh` — pinned, hash-verified environment art download.
-- `scripts/assets/fetch_quaternius_animals.sh` — pinned, hash-verified GLB animal art download.
+- `scripts/assets/fetch_gobkit_assets.sh` — selected CC0 rigged character and animal GLB download.
 - `docs/ASSET_CREDITS.md` — creator, source and license notes for third-party art.
 - `scenes/` — Godot scenes, including the launch intro and main menu.
 - `scripts/` — gameplay and UI scripts.
@@ -60,7 +60,7 @@ On launch, Little World opens its illustrated Press to Play screen. Continue to 
 
 Early development. The first island's primitive blockout has been replaced with a first-pass stylized environment using textured CC0 nature models, a custom grass surface, animated water and a detailed starter cottage. The project also includes a local character creator, companion and wildlife prototype, four locally saved garden plots, a first crafting recipe, category-filtered inventory, offline Store, two friendly NPCs, optional quests and persistent achievements. Quest progress, achievement unlocks, inventory, balances and world progress are stored locally. Island 02 remains a distant locked visual preview only.
 
-Wardrobe pieces, animal species and crops now carry a shared collection tier (Common through Mythic); the rarity label is descriptive and does not change the offline, earn-only economy. Godot 4.7.2 headless import and the signed Android APK export were verified by GitHub Actions run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892). Visual gameplay, touch controls, frame rate, heat, memory and save behaviour still require physical-device testing. The player/NPC models remain rounded procedural first-pass avatars. Fox, deer and Shiba Inu use rigged animated GLB models; cat, rabbit, chicken, squirrel and butterfly still need final models and species-specific animations. Dialogue is linear; NPC schedules, character equipment visuals and furniture placement are future work.
+Wardrobe pieces, animal species and crops now carry a shared collection tier (Common through Mythic); the rarity label is descriptive and does not change the offline, earn-only economy. Godot 4.7.2 headless import and the signed Android APK export were verified by GitHub Actions run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892). Visual gameplay, touch controls, frame rate, heat, memory and save behaviour still require physical-device testing. The player avatar remains procedural to preserve the current Character Creator. Mira and Kai now use rigged animated Gobkit NPCs; six animal species (dog, deer, fox, rabbit, chicken and squirrel) use rigged Gobkit GLBs with idle/walk clips. Cat and butterfly remain procedural until suitable matching models are selected. Dialogue is linear; NPC schedules, character equipment visuals and furniture placement are future work.
 
 See [Roadmap Part 1](docs/ROADMAP.md) for the current scope and its completion gate. [Roadmap Part 2](docs/ROADMAP_PART_2.md) records future gameplay logic and remains blocked until Part 1 is validated.
 
@@ -77,4 +77,4 @@ Version source: `builtsrc/version.kt`. Write `release notes/<version>.md` **befo
 
 Recent commit history is generated separately in [CHANGELOG.md](CHANGELOG.md) by [Little World Auto Changelog](.github/workflows/auto-changelog.yml), so changelog updates do not start APK builds.
 
-The `0.1.0-dev.17` visual pass gives the in-game HUD a warm island theme, adds layered cottage and garden details, strengthens the island colour palette, gives Mira and Kai distinct accessories, refines player outfits, and adds species details and idle movement to animals. It builds on dev.16 mobile rendering optimisations. Godot 4.7.2 validation, 14 GDScript compile checks, animated animal smoke tests, the main-island MultiMesh/collision test, signed Android export and GitHub Pre-release publication all passed in [Actions run 46519447998](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46519447998). Physical-device appearance, FPS, heat, memory and save tests remain open.
+The `0.1.0-dev.18` art pass replaces the Mira/Kai placeholders and six animal placeholders with selected rigged Gobkit GLB models, keeping the player Character Creator intact. Headless model import, animation smoke tests, signed Android export and publication are being revalidated for this version; physical-device appearance, FPS, heat, memory and save tests remain open.
