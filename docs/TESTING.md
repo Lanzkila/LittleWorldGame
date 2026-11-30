@@ -115,3 +115,18 @@ No item above is marked as device-tested until it has actually been run in Godot
 
 ## Known prototype limitations
 NPCs are stationary and use procedural low-poly placeholders. Dialogue is short and linear; there are no schedules, voice acting or relationship systems. Quests are one-time local objectives, not daily challenges. Achievement and quest feedback is text-based. Godot editor/runtime and Android device testing are still pending.
+
+
+## Collection tiers — dev.10
+- [ ] Confirm `tiers.json` contains Common, Uncommon, Rare, Epic, Legendary and Mythic in ascending order.
+- [ ] Confirm every wardrobe entry has a valid tier and the tier appears on its Inventory and Store cards.
+- [ ] Confirm all eight animal species have a valid tier and the full species list shows each tier in My Animals.
+- [ ] Adopt a companion and discover wildlife; confirm their tier appears in My Animals and Inventory.
+- [ ] Confirm all five plant definitions have a valid tier.
+- [ ] Confirm every available seed shows its tier in the seed selector and selected-seed label.
+- [ ] Confirm the crop collection guide lists all five crops and their tier colours, including crops for which the player currently has zero seeds.
+- [ ] Harvest a crop and confirm the matching produce Inventory item uses the same tier as its plant definition.
+- [ ] Confirm all tier labels remain readable on the current UI theme and do not overlap or clip on a narrow phone screen.
+- [ ] Load an existing schema-6 save and confirm no wallet, inventory, animal, garden, quest or achievement progress changes; tier data must load from catalogs without a save migration.
+
+These are manual Godot/runtime checks. They are not marked complete by editing catalog files alone.
