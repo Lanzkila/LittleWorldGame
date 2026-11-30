@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **fix(fastlane): resolve project files from repository root** ([643c5b9](https://github.com/Lanzkila/LittleWorldGame/commit/643c5b979daacfa4a04f1985b1716ff6abdb0833)) — By **Lanz Magick**
+  - ✏️ Updated: fastlane/Fastfile
+
 - **docs(android): update compatible Ruby build version** ([66fe513](https://github.com/Lanzkila/LittleWorldGame/commit/66fe5133c31b3113c0c1fcec4eb1526e4673e126)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
 
@@ -50,9 +53,6 @@
 
 - **ci: add stable and prerelease APK trigger files** ([b18526b](https://github.com/Lanzkila/LittleWorldGame/commit/b18526bf96415a70e698f76654ffb0e3317c6fdd)) — By **Lanz Magick**
   - ✏️ Updated: .github/workflows/android.yml
-
-- **test: add Android workflow input checks** ([f57abaa](https://github.com/Lanzkila/LittleWorldGame/commit/f57abaa594ba270e845e8ba7608d5d919a711183)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
