@@ -3,8 +3,10 @@ extends Node
 signal wallet_changed(coin: int, diamond: int)
 
 const SAVE_PATH: String = "user://little_world_save.json"
+const PLANTS_CATALOG_PATH: String = "res://data/catalogs/plants.json"
+const RECIPES_CATALOG_PATH: String = "res://data/catalogs/recipes.json"
 const DEFAULT_DATA: Dictionary = {
-    "schema_version": 3,
+    "schema_version": 4,
     "profile": {"display_name": "Island Friend"},
     "character": {
         "display_name": "Island Friend",
@@ -20,7 +22,16 @@ const DEFAULT_DATA: Dictionary = {
     "inventory": {
         "wardrobe": ["starter_field_outfit"],
         "animals": [],
-        "seeds": ["carrot_seed"],
+        "seeds": ["carrot_seed", "tomato_seed", "strawberry_seed", "sunflower_seed", "daisy_seed"],
+        "seed_counts": {
+            "carrot_seed": 2,
+            "tomato_seed": 1,
+            "strawberry_seed": 1,
+            "sunflower_seed": 0,
+            "daisy_seed": 0
+        },
+        "produce": {},
+        "crafted": {},
         "furniture": []
     },
     "animal_data": {
@@ -32,6 +43,10 @@ const DEFAULT_DATA: Dictionary = {
     "supplies": {
         "pet_food": 5,
         "animal_feed": 8
+    },
+    "garden": {
+        "plots": {},
+        "selected_seed": "carrot_seed"
     },
     "world": {
         "unlocked_islands": ["main_island"],
@@ -59,10 +74,49 @@ const CHARACTER_OPTIONS: Dictionary = {
 const MAX_COMPANIONS: int = 12
 
 var data: Dictionary = {}
+var _plant_definitions: Dictionary = {}
+var _recipe_definitions: Dictionary = {}
 
 func _ready() -> void:
+    _load_catalogs()
     data = DEFAULT_DATA.duplicate(true)
     load_game()
+
+func _load_catalogs() -> void:
+    _plant_definitions.clear()
+    _recipe_definitions.clear()
+
+    var plants_catalog := _read_json_catalog(PLANTS_CATALOG_PATH)
+    var plants: Variant = plants_catalog.get("plants", [])
+    if plants is Array:
+        for value in plants:
+            if value is Dictionary:
+                var plant_id := str(value.get("id", ""))
+                if not plant_id.is_empty():
+                    _plant_definitions[plant_id] = value.duplicate(true)
+
+    var recipes_catalog := _read_json_catalog(RECIPES_CATALOG_PATH)
+    var recipes: Variant = recipes_catalog.get("recipes", [])
+    if recipes is Array:
+        for value in recipes:
+            if value is Dictionary:
+                var recipe_id := str(value.get("id", ""))
+                if not recipe_id.is_empty():
+                    _recipe_definitions[recipe_id] = value.duplicate(true)
+
+func _read_json_catalog(path: String) -> Dictionary:
+    if not FileAccess.file_exists(path):
+        push_warning("Catalog file is missing: " + path)
+        return {}
+    var file := FileAccess.open(path, FileAccess.READ)
+    if file == null:
+        push_warning("Catalog file could not be opened: " + path)
+        return {}
+    var parsed: Variant = JSON.parse_string(file.get_as_text())
+    if parsed is Dictionary:
+        return parsed
+    push_warning("Catalog JSON is invalid: " + path)
+    return {}
 
 func load_game() -> void:
     if not FileAccess.file_exists(SAVE_PATH):
@@ -81,7 +135,10 @@ func load_game() -> void:
         push_warning("Little World save is invalid. Using default data.")
         data = DEFAULT_DATA.duplicate(true)
 
+    var previous_schema := int(data.get("schema_version", 0))
     _ensure_required_sections()
+    if previous_schema < 4:
+        save_game()
     wallet_changed.emit(get_coin(), get_diamond())
 
 func _ensure_required_sections() -> void:
@@ -118,6 +175,22 @@ func _ensure_required_sections() -> void:
     character["display_name"] = _sanitize_character_name(str(character.get("display_name", "Island Friend")))
     data["character"] = character
 
+    var inventory_value: Variant = data.get("inventory", {})
+    if not (inventory_value is Dictionary):
+        data["inventory"] = DEFAULT_DATA["inventory"].duplicate(true)
+    var inventory: Dictionary = data["inventory"]
+    for key in ["wardrobe", "animals", "seeds", "furniture"]:
+        if not (inventory.get(key, []) is Array):
+            inventory[key] = DEFAULT_DATA["inventory"][key].duplicate(true)
+    for key in ["seed_counts", "produce", "crafted"]:
+        if not (inventory.get(key, {}) is Dictionary):
+            inventory[key] = DEFAULT_DATA["inventory"][key].duplicate(true)
+        var counts: Dictionary = inventory[key]
+        for item_id in counts.keys():
+            counts[item_id] = max(0, int(counts[item_id]))
+        inventory[key] = counts
+    data["inventory"] = inventory
+
     var animal_data_value: Variant = data.get("animal_data", {})
     if not (animal_data_value is Dictionary):
         data["animal_data"] = DEFAULT_DATA["animal_data"].duplicate(true)
@@ -138,7 +211,20 @@ func _ensure_required_sections() -> void:
     supplies["pet_food"] = max(0, int(supplies.get("pet_food", 5)))
     supplies["animal_feed"] = max(0, int(supplies.get("animal_feed", 8)))
     data["supplies"] = supplies
-    data["schema_version"] = 3
+
+    var garden_value: Variant = data.get("garden", {})
+    if not (garden_value is Dictionary):
+        data["garden"] = DEFAULT_DATA["garden"].duplicate(true)
+    var garden: Dictionary = data["garden"]
+    if not (garden.get("plots", {}) is Dictionary):
+        garden["plots"] = {}
+    var selected_seed := str(garden.get("selected_seed", "carrot_seed"))
+    var seed_counts: Dictionary = inventory.get("seed_counts", {})
+    if int(seed_counts.get(selected_seed, 0)) <= 0:
+        selected_seed = _first_available_seed_id()
+    garden["selected_seed"] = selected_seed
+    data["garden"] = garden
+    data["schema_version"] = 4
 
 func get_character_appearance() -> Dictionary:
     var character: Dictionary = data.get("character", {})
@@ -311,6 +397,206 @@ func get_farm_care_counts() -> Dictionary:
     var animal_data: Dictionary = data.get("animal_data", {})
     var care_counts: Dictionary = animal_data.get("farm_care_counts", {})
     return care_counts.duplicate(true)
+
+func get_plant_definition(crop_id: String) -> Dictionary:
+    var definition: Dictionary = _plant_definitions.get(crop_id, {})
+    return definition.duplicate(true)
+
+func get_seed_display_name(seed_id: String) -> String:
+    for crop_id in _plant_definitions:
+        var definition: Dictionary = _plant_definitions[crop_id]
+        if str(definition.get("seed_id", "")) == seed_id:
+            return str(definition.get("name", crop_id.capitalize())) + " Seed"
+    return seed_id.replace("_", " ").capitalize()
+
+func get_crop_id_for_seed(seed_id: String) -> String:
+    for crop_id in _plant_definitions:
+        var definition: Dictionary = _plant_definitions[crop_id]
+        if str(definition.get("seed_id", "")) == seed_id:
+            return str(crop_id)
+    return ""
+
+func get_seed_counts() -> Dictionary:
+    var inventory: Dictionary = data.get("inventory", {})
+    var counts: Dictionary = inventory.get("seed_counts", {})
+    return counts.duplicate(true)
+
+func get_available_seed_ids() -> Array:
+    var available: Array = []
+    var counts := get_seed_counts()
+    for crop_id in _plant_definitions:
+        var definition: Dictionary = _plant_definitions[crop_id]
+        var seed_id := str(definition.get("seed_id", ""))
+        if not seed_id.is_empty() and int(counts.get(seed_id, 0)) > 0:
+            available.append(seed_id)
+    return available
+
+func _first_available_seed_id() -> String:
+    var available := get_available_seed_ids()
+    if available.is_empty():
+        return ""
+    return str(available[0])
+
+func get_selected_seed() -> String:
+    var garden: Dictionary = data.get("garden", {})
+    var selected_seed := str(garden.get("selected_seed", ""))
+    var counts := get_seed_counts()
+    if int(counts.get(selected_seed, 0)) > 0:
+        return selected_seed
+    return _first_available_seed_id()
+
+func set_selected_seed(seed_id: String) -> bool:
+    var counts := get_seed_counts()
+    if int(counts.get(seed_id, 0)) <= 0 or get_crop_id_for_seed(seed_id).is_empty():
+        return false
+    var garden: Dictionary = data.get("garden", {})
+    garden["selected_seed"] = seed_id
+    data["garden"] = garden
+    save_game()
+    return true
+
+func get_produce_counts() -> Dictionary:
+    var inventory: Dictionary = data.get("inventory", {})
+    var counts: Dictionary = inventory.get("produce", {})
+    return counts.duplicate(true)
+
+func get_crafted_counts() -> Dictionary:
+    var inventory: Dictionary = data.get("inventory", {})
+    var counts: Dictionary = inventory.get("crafted", {})
+    return counts.duplicate(true)
+
+func get_garden_plot_state(plot_id: String) -> Dictionary:
+    var garden: Dictionary = data.get("garden", {})
+    var plots: Dictionary = garden.get("plots", {})
+    var state: Variant = plots.get(plot_id, {})
+    if state is Dictionary:
+        return state.duplicate(true)
+    return {"crop_id": "", "water_count": 0}
+
+func get_garden_plot_states() -> Dictionary:
+    var garden: Dictionary = data.get("garden", {})
+    var plots: Dictionary = garden.get("plots", {})
+    return plots.duplicate(true)
+
+func plant_garden_plot(plot_id: String, crop_id: String) -> bool:
+    var definition := get_plant_definition(crop_id)
+    if plot_id.is_empty() or definition.is_empty():
+        return false
+
+    var current := get_garden_plot_state(plot_id)
+    if not str(current.get("crop_id", "")).is_empty():
+        return false
+
+    var seed_id := str(definition.get("seed_id", ""))
+    var inventory: Dictionary = data.get("inventory", {})
+    var seeds: Dictionary = inventory.get("seed_counts", {})
+    var seed_count := int(seeds.get(seed_id, 0))
+    if seed_id.is_empty() or seed_count <= 0:
+        return false
+
+    seeds[seed_id] = seed_count - 1
+    inventory["seed_counts"] = seeds
+    data["inventory"] = inventory
+
+    var garden: Dictionary = data.get("garden", {})
+    var plots: Dictionary = garden.get("plots", {})
+    plots[plot_id] = {"crop_id": crop_id, "water_count": 0}
+    garden["plots"] = plots
+    data["garden"] = garden
+    save_game()
+    return true
+
+func water_garden_plot(plot_id: String) -> bool:
+    var state := get_garden_plot_state(plot_id)
+    var crop_id := str(state.get("crop_id", ""))
+    var definition := get_plant_definition(crop_id)
+    if definition.is_empty():
+        return false
+
+    var water_count := int(state.get("water_count", 0))
+    var required_waterings := max(1, int(definition.get("waterings_to_harvest", 2)))
+    if water_count >= required_waterings:
+        return false
+
+    state["water_count"] = water_count + 1
+    var garden: Dictionary = data.get("garden", {})
+    var plots: Dictionary = garden.get("plots", {})
+    plots[plot_id] = state
+    garden["plots"] = plots
+    data["garden"] = garden
+    save_game()
+    return true
+
+func harvest_garden_plot(plot_id: String) -> int:
+    var state := get_garden_plot_state(plot_id)
+    var crop_id := str(state.get("crop_id", ""))
+    var definition := get_plant_definition(crop_id)
+    if definition.is_empty():
+        return 0
+
+    var required_waterings := max(1, int(definition.get("waterings_to_harvest", 2)))
+    if int(state.get("water_count", 0)) < required_waterings:
+        return 0
+
+    var produce_id := str(definition.get("produce_id", crop_id))
+    var amount := max(1, int(definition.get("produce_yield", 1)))
+    var inventory: Dictionary = data.get("inventory", {})
+    var produce: Dictionary = inventory.get("produce", {})
+    produce[produce_id] = int(produce.get(produce_id, 0)) + amount
+    inventory["produce"] = produce
+    data["inventory"] = inventory
+
+    var garden: Dictionary = data.get("garden", {})
+    var plots: Dictionary = garden.get("plots", {})
+    plots[plot_id] = {"crop_id": "", "water_count": 0}
+    garden["plots"] = plots
+    data["garden"] = garden
+    save_game()
+    return amount
+
+func get_recipe_definition(recipe_id: String) -> Dictionary:
+    var definition: Dictionary = _recipe_definitions.get(recipe_id, {})
+    return definition.duplicate(true)
+
+func get_recipe_craftable_count(recipe_id: String) -> int:
+    var recipe := get_recipe_definition(recipe_id)
+    var ingredients: Dictionary = recipe.get("ingredients", {})
+    if ingredients.is_empty():
+        return 0
+
+    var produce := get_produce_counts()
+    var craftable := 2147483647
+    for item_id in ingredients:
+        var needed := max(1, int(ingredients[item_id]))
+        var available := int(produce.get(item_id, 0))
+        craftable = min(craftable, floori(float(available) / float(needed)))
+    if craftable == 2147483647:
+        return 0
+    return max(0, craftable)
+
+func craft_item(recipe_id: String) -> bool:
+    var recipe := get_recipe_definition(recipe_id)
+    if recipe.is_empty() or get_recipe_craftable_count(recipe_id) < 1:
+        return false
+
+    var ingredients: Dictionary = recipe.get("ingredients", {})
+    var inventory: Dictionary = data.get("inventory", {})
+    var produce: Dictionary = inventory.get("produce", {})
+    for item_id in ingredients:
+        produce[item_id] = int(produce.get(item_id, 0)) - max(1, int(ingredients[item_id]))
+
+    var output_id := str(recipe.get("output_id", ""))
+    var output_quantity := max(1, int(recipe.get("output_quantity", 1)))
+    if output_id.is_empty():
+        return false
+
+    var crafted: Dictionary = inventory.get("crafted", {})
+    crafted[output_id] = int(crafted.get(output_id, 0)) + output_quantity
+    inventory["produce"] = produce
+    inventory["crafted"] = crafted
+    data["inventory"] = inventory
+    save_game()
+    return true
 
 func save_game() -> void:
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
