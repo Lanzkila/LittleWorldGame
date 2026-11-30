@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Correct ellipsoid dimensions on distant island scenery** ([4385e37](https://github.com/Lanzkila/LittleWorldGame/commit/4385e374a71a287d1553dbbb1181806757818fa8)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/locked_island_preview.gd
+
 - **Replace distant island block silhouettes with organic landforms and model trees** ([f5317e1](https://github.com/Lanzkila/LittleWorldGame/commit/f5317e13cfe5c611f96b154ce52f24ee72567dde)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/locked_island_preview.gd
 
@@ -50,9 +53,6 @@
 
 - **fix(ci): keep artifact-only Android trigger from publishing releases** ([b3e8e92](https://github.com/Lanzkila/LittleWorldGame/commit/b3e8e9280c14ae343f46949a94f2c5d87c831f28)) — By **Lanz Magick**
   - ✏️ Updated: .github/workflows/android.yml
-
-- **docs(android): document Android texture import requirement** ([7d380e3](https://github.com/Lanzkila/LittleWorldGame/commit/7d380e38ad7f764fd508f52bc0db7a227dab8519)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
