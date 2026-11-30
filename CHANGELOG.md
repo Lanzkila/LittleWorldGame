@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Track stylized environment art and remaining character work** ([3bbcfd4](https://github.com/Lanzkila/LittleWorldGame/commit/3bbcfd41cf4216eda982f75c07fdd7d0eaf74202)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
 - **Set cozy stylized 3D art direction and model quality bar** ([ed03583](https://github.com/Lanzkila/LittleWorldGame/commit/ed0358338b94b516ee67617d6558f93e3b2b3e00)) — By **Lanz Magick**
   - ✏️ Updated: docs/GAME_DESIGN.md
 
@@ -50,9 +53,6 @@
 
 - **Round NPC silhouettes and add facial details** ([8b79135](https://github.com/Lanzkila/LittleWorldGame/commit/8b79135c2821aad7999f4033967b2509ba9e8901)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/npc_agent.gd
-
-- **Correct grass terrain winding and importer-safe loop constants** ([90fd1da](https://github.com/Lanzkila/LittleWorldGame/commit/90fd1da844176be64abc8e0d72d3df40ab87c61f)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
