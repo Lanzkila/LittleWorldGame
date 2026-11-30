@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "achievements": [
+    {
+      "id": "first_harvest",
+      "name": "First Harvest",
+      "description": "Harvest your first crop.",
+      "event": "crop_harvested",
+      "target_id": "",
+      "target_count": 1
+    },
+    {
+      "id": "garden_helper",
+      "name": "Garden Helper",
+      "description": "Harvest 10 produce items.",
+      "event": "crop_harvested",
+      "target_id": "",
+      "target_count": 10
+    },
+    {
+      "id": "wildlife_watcher",
+      "name": "Wildlife Watcher",
+      "description": "Discover three different wildlife species.",
+      "event": "wildlife_discovered",
+      "target_id": "",
+      "target_count": 3
+    },
+    {
+      "id": "kind_companion",
+      "name": "Kind Companion",
+      "description": "Adopt your first animal friend.",
+      "event": "animal_adopted",
+      "target_id": "",
+      "target_count": 1
+    },
+    {
+      "id": "little_maker",
+      "name": "Little Maker",
+      "description": "Craft your first item.",
+      "event": "item_crafted",
+      "target_id": "",
+      "target_count": 1
+    }
+  ]
+}
