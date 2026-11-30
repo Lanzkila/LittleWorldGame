@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **Bump Little World to 0.1.0-dev.13** ([7084a11](https://github.com/Lanzkila/LittleWorldGame/commit/7084a11df09fc623f1593043c8fe6229dc0126dd)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
+- **Bump Little World to 0.1.0-dev.13** ([5fa441c](https://github.com/Lanzkila/LittleWorldGame/commit/5fa441c3beb48a2923abb87271b1bf2a9fd5acc3)) — By **Lanz Magick**
+  - ✏️ Updated: export_presets.cfg
+
 - **Bump Little World to 0.1.0-dev.13** ([da7191e](https://github.com/Lanzkila/LittleWorldGame/commit/da7191e66edd7e9e496895af1c0338e70fc35586)) — By **Lanz Magick**
   - ✏️ Updated: project.godot
 
@@ -47,12 +53,6 @@
 
 - **Write dev13 animated animal model release notes before build** ([d5795db](https://github.com/Lanzkila/LittleWorldGame/commit/d5795dbf42ced9e5245ebbb3bdee99af20941314)) — By **Lanz Magick**
   - ➕ Added: release notes/0.1.0-dev.13.md
-
-- **Record successful dev12 Godot import and artifact-only APK build** ([3e836c0](https://github.com/Lanzkila/LittleWorldGame/commit/3e836c00f3070dd71145bea9bdad637aa5733ce2)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ROADMAP.md
-
-- **Record verified dev12 import and signed Android artifact status** ([f42a59a](https://github.com/Lanzkila/LittleWorldGame/commit/f42a59a08dab32e64d7f19bfc65855defbdabe74)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
