@@ -36,8 +36,20 @@ platform :android do
     sh(godot_project_command("--headless --script #{Shellwords.escape(animal_smoke_test)}"))
     gdscript_compile_test = File.join(PROJECT_ROOT, "scripts", "tests", "gdscript_compile_smoke_test.gd")
     sh(godot_project_command("--headless --script #{Shellwords.escape(gdscript_compile_test)}"))
-    world_perf_smoke_test = File.join(PROJECT_ROOT, "scripts", "tests", "world_perf_smoke_test.gd")
-    sh(godot_project_command("--headless --script #{Shellwords.escape(world_perf_smoke_test)}"))
+    world_smoke_log = File.join(godot_log_dir, "world-performance.log")
+    world_scene = "res://scenes/world/main.tscn"
+    sh("godot --headless --quit-after 2 --path #{Shellwords.escape(PROJECT_ROOT)} #{Shellwords.escape(world_scene)} > #{Shellwords.escape(world_smoke_log)} 2>&1")
+    world_output = File.read(world_smoke_log)
+    UI.message(world_output)
+    batch_match = world_output.match(/NATURE_BATCH_PASS draw_batches=(\\d+) instances=(\\d+)/)
+    UI.user_error!("World startup did not report static MultiMesh batches") if batch_match.nil?
+    batch_count = batch_match[1].to_i
+    instance_count = batch_match[2].to_i
+    UI.user_error!("Expected at least 8 MultiMesh batches, got #{batch_count}") if batch_count < 8
+    UI.user_error!("Expected at least 100 batched nature instances, got #{instance_count}") if instance_count < 100
+    UI.user_error!("World startup did not create the lighter terrain collider") unless world_output.include?("TERRAIN_COLLISION_PASS")
+    world_errors = world_output.lines.grep(/SCRIPT ERROR:|Parse Error:|ERROR: Failed to load|WORLD_PERF_SMOKE_FAIL/)
+    UI.user_error!("Godot reported errors while starting the main island scene:\n#{world_errors.join}") unless world_errors.empty?
   end
 
   desc "Build a signed Android APK with the configured Godot export preset"
