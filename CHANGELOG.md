@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **fix(water): calculate shoreline foam from local plane coordinates** ([fadedf3](https://github.com/Lanzkila/LittleWorldGame/commit/fadedf30a6a63d2267875b0bc3294b6fac1934a3)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
 - **docs(readme): describe dev15 gameplay world visual pass** ([68f77c8](https://github.com/Lanzkila/LittleWorldGame/commit/68f77c8056589b9b7eb16e08ca9d84a5e0623243)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -50,9 +53,6 @@
 
 - **chore(version): sync Godot project to dev14** ([c5bc150](https://github.com/Lanzkila/LittleWorldGame/commit/c5bc150d04c977d3e4f7fedb8ccecd00cee83f9c)) — By **Lanz Magick**
   - ✏️ Updated: project.godot
-
-- **chore(version): bump Little World to 0.1.0-dev.14** ([1136825](https://github.com/Lanzkila/LittleWorldGame/commit/11368251ba6bdde4640147e1be423e9630f7b03c)) — By **Lanz Magick**
-  - ✏️ Updated: builtsrc/version.kt
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
