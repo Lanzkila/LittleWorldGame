@@ -1,13 +1,36 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "currency": {
-    "coin": {"display_name": "Coin", "earn_only": true},
-    "diamond": {"display_name": "Diamond", "earn_only": true}
+    "coin": {"display_name":"Coin","earn_only":true},
+    "diamond": {"display_name":"Diamond","earn_only":true}
   },
   "rules": {
     "real_money_purchases": false,
     "random_paid_rewards": false,
-    "loot_boxes": false
+    "loot_boxes": false,
+    "purchase_confirmation_required": true,
+    "offline_only": true
   },
-  "note": "Starter catalog data only. Store screens and purchase flow are not connected yet."
+  "items": [
+    {"id":"sunny_cap","item_id":"sunny_cap","name":"Sunny Cap","category":"Wardrobe","description":"A bright cap for sunny island walks.","currency":"coin","price":80,"quantity":1,"stackable":false},
+    {"id":"garden_boots","item_id":"garden_boots","name":"Garden Boots","category":"Wardrobe","description":"Sturdy boots for garden days.","currency":"coin","price":120,"quantity":1,"stackable":false},
+    {"id":"flower_crown","item_id":"flower_crown","name":"Flower Crown","category":"Wardrobe","description":"A colourful crown made for celebrations.","currency":"diamond","price":5,"quantity":1,"stackable":false},
+    {"id":"blue_raincoat","item_id":"blue_raincoat","name":"Blue Raincoat","category":"Wardrobe","description":"A light raincoat for gentle showers.","currency":"coin","price":180,"quantity":1,"stackable":false},
+
+    {"id":"wooden_bench","item_id":"wooden_bench","name":"Wooden Bench","category":"Furniture","description":"A simple seat for a quiet garden corner.","currency":"coin","price":150,"quantity":1,"stackable":false},
+    {"id":"flower_planter","item_id":"flower_planter","name":"Flower Planter","category":"Furniture","description":"A little planter for colourful flowers.","currency":"coin","price":90,"quantity":1,"stackable":false},
+    {"id":"birdhouse","item_id":"birdhouse","name":"Birdhouse","category":"Furniture","description":"A cosy little home for visiting birds.","currency":"diamond","price":4,"quantity":1,"stackable":false},
+
+    {"id":"garden_trowel","item_id":"garden_trowel","name":"Garden Trowel","category":"Tools","description":"A small hand tool for garden work.","currency":"coin","price":100,"quantity":1,"stackable":false},
+
+    {"id":"carrot_seed_pack","item_id":"carrot_seed","name":"Carrot Seed Pack","category":"Seeds","description":"Three carrot seeds for your garden.","currency":"coin","price":25,"quantity":3,"stackable":true},
+    {"id":"tomato_seed_pack","item_id":"tomato_seed","name":"Tomato Seed Pack","category":"Seeds","description":"Three tomato seeds for your garden.","currency":"coin","price":35,"quantity":3,"stackable":true},
+    {"id":"strawberry_seed_pack","item_id":"strawberry_seed","name":"Strawberry Seed Pack","category":"Seeds","description":"Three strawberry seeds for your garden.","currency":"coin","price":45,"quantity":3,"stackable":true},
+    {"id":"sunflower_seed_pack","item_id":"sunflower_seed","name":"Sunflower Seed Pack","category":"Seeds","description":"Three sunflower seeds for your garden.","currency":"coin","price":30,"quantity":3,"stackable":true},
+    {"id":"daisy_seed_pack","item_id":"daisy_seed","name":"Daisy Seed Pack","category":"Seeds","description":"Three daisy seeds for your garden.","currency":"coin","price":30,"quantity":3,"stackable":true},
+
+    {"id":"pet_snack_bundle","item_id":"pet_food","name":"Pet Snack Bundle","category":"Supplies","description":"Three snacks for your adopted companions.","currency":"coin","price":30,"quantity":3,"stackable":true},
+    {"id":"farm_feed_bundle","item_id":"animal_feed","name":"Farm Feed Bundle","category":"Supplies","description":"Three portions of food for farm animals.","currency":"coin","price":35,"quantity":3,"stackable":true}
+  ],
+  "note": "Fixed local catalog. All purchases use earned in-game currency; no real-money transactions, random paid rewards or online service."
 }
