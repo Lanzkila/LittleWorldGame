@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "quests": [
+    {
+      "id": "mira_first_harvest",
+      "name": "A Fresh Start",
+      "npc_id": "mira",
+      "description": "Mira would love to see what you can grow. Harvest any two crops from your garden.",
+      "objective": "Harvest any 2 produce items",
+      "event": "crop_harvested",
+      "target_id": "",
+      "target_count": 2,
+      "reward": {"currency": "coin", "amount": 30}
+    },
+    {
+      "id": "mira_veggie_basket",
+      "name": "A Basket to Share",
+      "npc_id": "mira",
+      "description": "Make a Veggie Basket with your garden harvest and show Mira your handiwork.",
+      "objective": "Craft 1 Veggie Basket",
+      "event": "item_crafted",
+      "target_id": "veggie_basket",
+      "target_count": 1,
+      "reward": {"currency": "coin", "amount": 50}
+    },
+    {
+      "id": "kai_wildlife_walk",
+      "name": "Little Nature Walk",
+      "npc_id": "kai",
+      "description": "Kai is collecting notes about island wildlife. Discover any two different wild species.",
+      "objective": "Discover 2 wildlife species",
+      "event": "wildlife_discovered",
+      "target_id": "",
+      "target_count": 2,
+      "reward": {"currency": "diamond", "amount": 1}
+    },
+    {
+      "id": "kai_new_friend",
+      "name": "A New Friend",
+      "npc_id": "kai",
+      "description": "Kai thinks every island is better with a friend. Adopt one companion animal.",
+      "objective": "Adopt 1 companion animal",
+      "event": "animal_adopted",
+      "target_id": "",
+      "target_count": 1,
+      "reward": {"currency": "coin", "amount": 35}
+    }
+  ]
+}
