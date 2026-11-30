@@ -63,7 +63,7 @@ Animals have two roles:
 
 Animal interactions should be gentle. The game will not use frightening or graphic animal harm.
 
-The first animal prototype includes adoptable cats, dogs and rabbits; a farm chicken; and wildlife such as deer, foxes, squirrels and butterflies. Their current procedural shapes are gameplay placeholders; final textured animal models and species-specific idle, walk and interaction animations remain art tasks. Wildlife can be discovered and observed, pets can be adopted and followed, and farm animals can be fed. Pet snacks and farm feed are managed locally; there are no purchases or timers in this care loop. First-time discovery of a wildlife species grants one Diamond; repeated observations do not repeat the reward.
+The first animal prototype includes adoptable cats, dogs and rabbits; a farm chicken; and wildlife such as deer, foxes, squirrels and butterflies. Fox, deer and the Shiba Inu dog now use rigged models with their included idle, walk and gallop animation clips. Cat, rabbit, chicken, squirrel and butterfly still use procedural gameplay placeholders; matching rigged art and species-specific idle, walk and interaction animations remain art tasks. Wildlife can be discovered and observed, pets can be adopted and followed, and farm animals can be fed. Pet snacks and farm feed are managed locally; there are no purchases or timers in this care loop. First-time discovery of a wildlife species grants one Diamond; repeated observations do not repeat the reward.
 
 ## Plants, gardening and crafting
 
