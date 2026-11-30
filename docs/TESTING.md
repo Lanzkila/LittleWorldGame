@@ -78,13 +78,13 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Open an older save and confirm migration retains wallet, inventory and world fields.
 
 ## Rigged animated animal models — dev.13
-- [ ] Confirm the pinned Deer.glb, Fox.glb and ShibaInu.glb files download and pass Git blob hash verification.
-- [ ] Confirm Godot imports all three GLB models without missing skeleton, mesh, material or animation resources.
-- [ ] Run `scripts/tests/animal_asset_smoke_test.gd` headlessly and confirm it finds an AnimationPlayer with clips in all three imported GLBs.
-- [ ] Run `scripts/tests/gdscript_compile_smoke_test.gd` headlessly and confirm every `.gd` file in `scripts/` loads and compiles.
+- [x] Confirm the pinned Deer.glb, Fox.glb and ShibaInu.glb files download and pass Git blob hash verification in Actions run [46450166373](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46450166373).
+- [x] Confirm Godot 4.7.2 imports all three GLB models without missing skeleton, mesh, material or animation resources in Actions run [46450166373](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46450166373).
+- [x] Run `scripts/tests/animal_asset_smoke_test.gd` headlessly; deer, fox and Shiba Inu each exposed an AnimationPlayer with clips.
+- [x] Run `scripts/tests/gdscript_compile_smoke_test.gd` headlessly; all 14 gameplay/UI scripts loaded and compiled.
 - [ ] Confirm deer, fox and Shiba Inu appear with the correct model scale and grounded orientation in the island.
 - [ ] Inspect the imported AnimationPlayer libraries and confirm each model has an idle and walk/gallop clip.
-- [ ] Confirm the imported clip names include `AnimalArmature|Idle`, `AnimalArmature|Walk` and `AnimalArmature|Gallop`.
+- [x] Confirm the imported clip names include `AnimalArmature|Idle`, `AnimalArmature|Walk` and `AnimalArmature|Gallop`.
 - [ ] Confirm each animal plays an idle clip while waiting and transitions to a locomotion clip while wandering.
 - [ ] Confirm companions transition to locomotion when following the player and return to idle when close.
 - [ ] Confirm animation transitions do not jitter, slide excessively or rotate the wrong way when changing direction.
@@ -155,7 +155,7 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Load a dev.8/schema-5 save and confirm prior character, wallet, animal, garden, inventory and Store progress remains after schema-6 migration.
 
 ## Known prototype limitations
-NPCs use rounded procedural first-pass avatars and simple idle motion; they are not yet final rigged character models. Fox, deer and Shiba Inu now use rigged Quaternius GLB assets with runtime idle/locomotion selection; cat, rabbit, chicken, squirrel and butterfly remain procedural first-pass models. Physical-device animation, scale and performance checks remain pending. Dialogue is short and linear; there are no schedules, voice acting or relationship systems. Quests are one-time local objectives, not daily challenges. Achievement and quest feedback is text-based. The new stylized environment still needs a clean Godot import, visual play-through and Android performance testing.
+NPCs use rounded procedural first-pass avatars and simple idle motion; they are not yet final rigged character models. Fox, deer and Shiba Inu use rigged Quaternius GLB assets with runtime idle/locomotion selection; cat, rabbit, chicken, squirrel and butterfly remain procedural first-pass models. The models and clips pass headless asset checks, but their visual scale, facing, animation transitions and performance still need physical-device verification. Dialogue is short and linear; there are no schedules, voice acting or relationship systems. Quests are one-time local objectives, not daily challenges. Achievement and quest feedback is text-based. The new stylized environment still needs a clean Godot import, visual play-through and Android performance testing.
 
 
 ## Collection tiers — dev.10
