@@ -9,6 +9,18 @@
 
 ### ✦ Recent changes
 
+- **docs: add dev.18 rigged model art milestone** ([d2df88b](https://github.com/Lanzkila/LittleWorldGame/commit/d2df88b0cc9c4cb1d27e4552991fc8a868b19b44)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
+- **docs: add dev.18 rigged model verification plan** ([53d5193](https://github.com/Lanzkila/LittleWorldGame/commit/53d519390ec86533bb5da113370d3fbd96e12e45)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
+- **docs: record Gobkit CC0 model sources and licences** ([665026f](https://github.com/Lanzkila/LittleWorldGame/commit/665026f1a4d897ae4b688b3e9821e63c2e20990a)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ASSET_CREDITS.md
+
+- **docs: update dev.18 rigged asset overview** ([a2cdbf1](https://github.com/Lanzkila/LittleWorldGame/commit/a2cdbf1bf0ed01811fbb44cd3c5e0c7e048ef5ad)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
 - **build: import Gobkit rigs during Android validation** ([7b770ec](https://github.com/Lanzkila/LittleWorldGame/commit/7b770ec75228a1a360261867e5dde9049f373b24)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
 
@@ -41,18 +53,6 @@
 
 - **docs(roadmap): track dev17 full visual polish** ([e0f7a18](https://github.com/Lanzkila/LittleWorldGame/commit/e0f7a189ca2d422a36818f2334c23b82653f99dc)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
-
-- **docs(testing): add dev17 visual polish checklist** ([233a853](https://github.com/Lanzkila/LittleWorldGame/commit/233a8536b7a2ffb2786996b1e8f1f8ad1c4d7cd2)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
-
-- **docs(readme): describe dev17 full visual polish** ([a8ce481](https://github.com/Lanzkila/LittleWorldGame/commit/a8ce4814d02ad9bdf11a63770df3ba6536cbf7c7)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
-
-- **chore(version): sync Android export preset to dev17** ([b0e1dee](https://github.com/Lanzkila/LittleWorldGame/commit/b0e1dee558d1c792dab3da250c3635ed939f4646)) — By **Lanz Magick**
-  - ✏️ Updated: export_presets.cfg
-
-- **chore(version): sync Godot project to dev17** ([5646522](https://github.com/Lanzkila/LittleWorldGame/commit/5646522b2e2b4f6cc6ccf71c4c45870a6982ee5a)) — By **Lanz Magick**
-  - ✏️ Updated: project.godot
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
