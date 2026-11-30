@@ -56,6 +56,8 @@ func _physics_process(delta: float) -> void:
         velocity.y = 0.0
 
     move_and_slide()
+    if body_visual != null and body_visual.has_method("set_movement_speed"):
+        body_visual.set_movement_speed(Vector2(velocity.x, velocity.z).length())
     _keep_player_inside_island()
     _recover_if_fallen()
     _refresh_interaction_target()
