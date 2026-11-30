@@ -1,6 +1,6 @@
-# Little World Roadmap
+# Little World Roadmap — Part 1
 
-The order below prioritizes a small, testable offline game before expanding its content.
+Part 1 covers the first playable island, its core offline gameplay systems and release validation. Part 2 is planned separately and must not begin until the Part 1 completion gate at the end of this document is passed.
 
 ## Phase 0 — Project foundation
 
@@ -51,6 +51,7 @@ The order below prioritizes a small, testable offline game before expanding its 
 - [x] Save adopted companion names, hunger, happiness and IDs offline.
 - [x] Add wildlife discovery collection and local persistence.
 - [x] Add a My Animals pause-menu screen with rename and care-status overview.
+- [x] Assign collection tiers to every animal species and display them in My Animals and the animal collection.
 - [ ] Validate animal collisions, wandering, adoption and save restoration in Godot.
 - [ ] Improve animal meshes, add idle/walk animations and richer habitat behaviour.
 
@@ -63,6 +64,7 @@ The order below prioritizes a small, testable offline game before expanding its 
 - [x] Store harvested produce in the local inventory.
 - [x] Add the first crafting recipe: Veggie Basket.
 - [x] Add a Garden & Inventory pause-menu screen for seed selection, produce and crafting.
+- [x] Assign collection tiers to every crop and display them in the seed selector and crop collection guide.
 - [x] Upgrade local save data to schema version 4 while preserving older character, wallet, animal and world data.
 - [ ] Validate planting, watering, harvest, crafting and save migration in Godot.
 - [ ] Add more recipes, tools, crop models and visual growth effects.
@@ -71,6 +73,8 @@ The order below prioritizes a small, testable offline game before expanding its 
 
 - [x] Add data-driven item definitions and a multi-category inventory grid.
 - [x] Add local item previews and quantity display for owned wardrobe, furniture, tools, seeds, produce, crafted goods and supplies.
+- [x] Add the shared six-level tier catalog and assign a tier to every current wardrobe entry.
+- [x] Display tier labels and tier colours in Inventory and Store item cards.
 - [x] Include adopted companions and discovered wildlife in the inventory collection.
 - [x] Connect the Store to its item catalog and local Coin/Diamond prices.
 - [x] Add an explicit purchase confirmation step.
@@ -102,6 +106,21 @@ The order below prioritizes a small, testable offline game before expanding its 
 - [ ] Device compatibility, performance and memory testing.
 - [ ] Android export/signing setup.
 - [ ] Windows/PC export validation.
+
+## Part 1 completion gate
+
+**Status: In progress — Part 2 is blocked.** Source features and catalog work are not the same as a verified playable release. Part 1 is only complete after the following checks are actually performed and recorded:
+
+- [ ] Import the project in Godot 4.x with no parse errors, missing resources or import failures.
+- [ ] Play through the existing first-island loops: character save/restore, companion adoption and care, wildlife discovery, planting/watering/harvesting, inventory, Store, NPC quests, achievements and tier display.
+- [ ] Verify local save migration and backup/restore with older save files; confirm existing progress is retained.
+- [ ] Build and install an Android test APK, then check touch controls, UI fit, stability, frame rate, heat and memory on a real device.
+- [ ] Produce and smoke-test a Windows/PC export.
+- [ ] Complete the Phase 7 accessibility, localization, audio, compatibility and export preparation checklist.
+
+The current source update does not close these runtime or export checks. Do not start implementing Part 2 gameplay logic until every gate item above is checked with real test evidence.
+
+See [Roadmap Part 2](ROADMAP_PART_2.md) for the queued feature plan. It is planning only, not active development.
 
 ## Later expansion — More islands
 
