@@ -43,12 +43,12 @@ func _build_panel() -> void:
     var margin := MarginContainer.new()
     margin.add_theme_constant_override("margin_left", 22)
     margin.add_theme_constant_override("margin_right", 22)
-    margin.add_theme_constant_override("margin_top", 18)
-    margin.add_theme_constant_override("margin_bottom", 16)
+    margin.add_theme_constant_override("margin_top", 14)
+    margin.add_theme_constant_override("margin_bottom", 12)
     _panel.add_child(margin)
 
     _content = VBoxContainer.new()
-    _content.add_theme_constant_override("separation", 10)
+    _content.add_theme_constant_override("separation", 7)
     margin.add_child(_content)
 
 
@@ -199,8 +199,6 @@ func _show_settings() -> void:
         value_label.text = "%d%%" % int(value)
         SaveManager.set_master_volume(value / 100.0)
         _apply_master_volume(value / 100.0)
-    )
-    slider.drag_ended.connect(func(_changed: bool):
         SaveManager.save_game()
     )
     _add_menu_button("Back", _show_main_menu)

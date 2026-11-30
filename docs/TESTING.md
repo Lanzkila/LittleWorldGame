@@ -11,6 +11,7 @@ Use this checklist after opening the project in a compatible Godot 4 editor.
 - [ ] Choose New Game when a save exists, cancel the confirmation and confirm the old save remains intact.
 - [ ] Confirm New Game after accepting the warning resets gameplay progress while retaining volume and language settings.
 - [ ] Change Master volume in the menu Settings screen and confirm it remains after relaunch.
+- [ ] Confirm saving menu settings alone does not enable Continue or create a started-game save marker.
 - [ ] Confirm Exit closes the game cleanly.
 - [ ] Confirm splash and menu artwork fill phone and desktop aspect ratios without exposing empty borders.
 

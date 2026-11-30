@@ -115,3 +115,8 @@ There are no daily quests, expiry timers, login streaks or penalties for taking 
 The shared catalog at `data/catalogs/tiers.json` defines six ordered tiers: Common, Uncommon, Rare, Epic, Legendary and Mythic. Current wardrobe entries, all animal species and all crop definitions carry a stable `tier` ID. The tier metadata is also surfaced on wardrobe, seed, produce and animal inventory entries, plus Store, My Animals and Garden views.
 
 Tier is descriptive collection metadata. It does not change purchase prices, crop growth, animal behaviour, rewards or discovery odds. Higher tiers do not require paid currency, random draws, timed events or an online service. The SaveManager reads this catalog at startup; player save schema remains version 6 because these values belong to static catalog data, not player progress.
+
+
+## Launch flow and local save selection
+
+The app starts at the illustrated Press to Play splash, then opens a separate main menu. New Game asks for confirmation before replacing an existing local journey and retains audio/language settings. Continue is enabled only when a game has actually been started. The `game_started` marker distinguishes a settings-only save from a real game save; older saves without the marker are treated as existing journeys so progress is preserved. Settings exposes the saved master-volume control, and Exit saves before closing.
