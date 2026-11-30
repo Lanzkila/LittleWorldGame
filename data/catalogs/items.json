@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "items": [
+    {"id":"starter_field_outfit","name":"Field Day Outfit","category":"Wardrobe","description":"Your comfortable starter outfit.","color":"#84B8D8","count_source":"wardrobe","stackable":false},
+    {"id":"sunny_cap","name":"Sunny Cap","category":"Wardrobe","description":"A bright cap for sunny island walks.","color":"#F3C84B","count_source":"wardrobe","stackable":false},
+    {"id":"garden_boots","name":"Garden Boots","category":"Wardrobe","description":"Sturdy boots for garden days.","color":"#A56F45","count_source":"wardrobe","stackable":false},
+    {"id":"flower_crown","name":"Flower Crown","category":"Wardrobe","description":"A colourful crown made for celebrations.","color":"#E88BB5","count_source":"wardrobe","stackable":false},
+    {"id":"blue_raincoat","name":"Blue Raincoat","category":"Wardrobe","description":"A light raincoat for gentle showers.","color":"#4E9CD0","count_source":"wardrobe","stackable":false},
+
+    {"id":"wooden_bench","name":"Wooden Bench","category":"Furniture","description":"A simple seat for a quiet garden corner.","color":"#9A6841","count_source":"furniture","stackable":false},
+    {"id":"flower_planter","name":"Flower Planter","category":"Furniture","description":"A little planter for colourful flowers.","color":"#D88A63","count_source":"furniture","stackable":false},
+    {"id":"birdhouse","name":"Birdhouse","category":"Furniture","description":"A cosy little home for visiting birds.","color":"#C68B4E","count_source":"furniture","stackable":false},
+
+    {"id":"watering_can","name":"Watering Can","category":"Tools","description":"Your starter can for watering garden crops.","color":"#77AFC6","count_source":"tools","stackable":false},
+    {"id":"garden_trowel","name":"Garden Trowel","category":"Tools","description":"A small hand tool for garden work.","color":"#929DA8","count_source":"tools","stackable":false},
+
+    {"id":"carrot_seed","name":"Carrot Seeds","category":"Seeds","description":"Plant these to grow sweet carrots.","color":"#F28B3C","count_source":"seed_counts","stackable":true},
+    {"id":"tomato_seed","name":"Tomato Seeds","category":"Seeds","description":"Plant these to grow juicy tomatoes.","color":"#DC5B4D","count_source":"seed_counts","stackable":true},
+    {"id":"strawberry_seed","name":"Strawberry Seeds","category":"Seeds","description":"Plant these to grow sweet strawberries.","color":"#E85C78","count_source":"seed_counts","stackable":true},
+    {"id":"sunflower_seed","name":"Sunflower Seeds","category":"Seeds","description":"Grow bright sunflowers in your garden.","color":"#E7BE36","count_source":"seed_counts","stackable":true},
+    {"id":"daisy_seed","name":"Daisy Seeds","category":"Seeds","description":"Grow cheerful little daisies.","color":"#F0E8D2","count_source":"seed_counts","stackable":true},
+
+    {"id":"carrot","name":"Carrot","category":"Produce","description":"Freshly harvested from your garden.","color":"#F28B3C","count_source":"produce","stackable":true},
+    {"id":"tomato","name":"Tomato","category":"Produce","description":"A ripe tomato from your garden.","color":"#DC5B4D","count_source":"produce","stackable":true},
+    {"id":"strawberry","name":"Strawberry","category":"Produce","description":"A sweet red berry.","color":"#E85C78","count_source":"produce","stackable":true},
+    {"id":"sunflower","name":"Sunflower","category":"Produce","description":"A bright flower ready to decorate your day.","color":"#E7BE36","count_source":"produce","stackable":true},
+    {"id":"daisy","name":"Daisy","category":"Produce","description":"A small, cheerful flower.","color":"#F0E8D2","count_source":"produce","stackable":true},
+
+    {"id":"veggie_basket","name":"Veggie Basket","category":"Crafted","description":"A little basket filled with fresh garden vegetables.","color":"#A9A16B","count_source":"crafted","stackable":true},
+
+    {"id":"pet_food","name":"Pet Snacks","category":"Supplies","description":"A tasty treat for adopted companions.","color":"#C28F61","count_source":"supplies","stackable":true},
+    {"id":"animal_feed","name":"Farm Feed","category":"Supplies","description":"Food for the friendly farm animals.","color":"#B49B64","count_source":"supplies","stackable":true}
+  ]
+}
