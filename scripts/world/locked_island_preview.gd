@@ -25,7 +25,7 @@ func _create_island_silhouette() -> void:
     cliff_mesh.radius = 0.5
     cliff_mesh.height = 1.0
     lower_cliff.mesh = cliff_mesh
-    lower_cliff.scale = Vector3(15.5, 10.0, 15.5)
+    lower_cliff.scale = Vector3(31.0, 10.0, 31.0)
     lower_cliff.position.y = 5.0
     lower_cliff.material_override = _make_material(CLIFF_COLOR, 0.96)
     add_child(lower_cliff)
@@ -35,7 +35,7 @@ func _create_island_silhouette() -> void:
     upper_mesh.radius = 0.5
     upper_mesh.height = 1.0
     upper_rock.mesh = upper_mesh
-    upper_rock.scale = Vector3(11.8, 1.0, 11.8)
+    upper_rock.scale = Vector3(23.6, 1.0, 23.6)
     upper_rock.position.y = 9.55
     upper_rock.material_override = _make_material(ROCK_COLOR, 1.0)
     add_child(upper_rock)
@@ -45,7 +45,7 @@ func _create_island_silhouette() -> void:
     grass_mesh.radius = 0.5
     grass_mesh.height = 1.0
     grass_cap.mesh = grass_mesh
-    grass_cap.scale = Vector3(11.0, 0.42, 11.0)
+    grass_cap.scale = Vector3(22.0, 0.42, 22.0)
     grass_cap.position.y = 10.35
     grass_cap.material_override = _make_material(GRASS_COLOR, 1.0)
     add_child(grass_cap)
@@ -80,7 +80,7 @@ func _create_hill() -> void:
     hill_mesh.radius = 0.5
     hill_mesh.height = 1.0
     hill.mesh = hill_mesh
-    hill.scale = Vector3(7.4, 4.4, 7.4)
+    hill.scale = Vector3(14.8, 4.4, 14.8)
     hill.position = Vector3(0.0, 13.0, -0.5)
     hill.material_override = _make_material(HIGHLIGHT_COLOR, 1.0)
     add_child(hill)
