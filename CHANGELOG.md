@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **docs(android): document artifact-only test build** ([688e4bd](https://github.com/Lanzkila/LittleWorldGame/commit/688e4bdbb2e0b45db3ae1777f46a4d00daa989af)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ANDROID_BUILD.md
+
+- **docs(release): record artifact-only Android test trigger** ([febb744](https://github.com/Lanzkila/LittleWorldGame/commit/febb7440d4ebb3018a3e84b8a656b48ed309e5dd)) — By **Lanz Magick**
+  - ✏️ Updated: release notes/0.1.0-dev.11.md
+
+- **ci(android): add artifact-only test build trigger** ([5ab7859](https://github.com/Lanzkila/LittleWorldGame/commit/5ab78590f08c3143e69a2a0fa91c463dc7176c7d)) — By **Lanz Magick**
+  - ✏️ Updated: .github/workflows/android.yml
+
 - **docs: record prepared Android signing key** ([20be625](https://github.com/Lanzkila/LittleWorldGame/commit/20be62551e19c5db90dc9308c95a485782946a34)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
 
@@ -44,27 +53,6 @@
 
 - **ci: add Android release workflow dispatch options** ([f03d0b8](https://github.com/Lanzkila/LittleWorldGame/commit/f03d0b8b2c2e1c92cd452abd961bbb3bb92a5fa1)) — By **Lanz Magick**
   - ✏️ Updated: .github/workflows/android.yml
-
-- **fix: preserve menu settings without enabling Continue** ([63d4200](https://github.com/Lanzkila/LittleWorldGame/commit/63d4200f0c9b808953c5b32cb77d9b147b20ff00)) — By **Lanz Magick**
-  - ✏️ Updated: assets/branding/README.md
-  - ✏️ Updated: docs/ARCHITECTURE.md
-  - ✏️ Updated: docs/TESTING.md
-  - ✏️ Updated: release notes/0.1.0-dev.11.md
-  - ✏️ Updated: scripts/ui/main_menu.gd
-
-- **feat: add main menu after Press to Play** ([40c79f0](https://github.com/Lanzkila/LittleWorldGame/commit/40c79f0afa5c73eee4fca9cb467202063e5c06c4)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
-  - ✏️ Updated: docs/ROADMAP.md
-  - ✏️ Updated: docs/TESTING.md
-  - ✏️ Updated: release notes/0.1.0-dev.11.md
-  - ➕ Added: scenes/ui/main_menu.tscn
-  - ✏️ Updated: scripts/autoload/save_manager.gd
-  - ✏️ Updated: scripts/ui/intro.gd
-  - ➕ Added: scripts/ui/main_menu.gd
-
-- **assets: add Little World logo and title screen artwork** ([850cb4c](https://github.com/Lanzkila/LittleWorldGame/commit/850cb4c29ebac03ecd21416b5d5626237e00b6e3)) — By **Lanz Magick**
-  - ➕ Added: assets/branding/little_world_logo.webp
-  - ➕ Added: assets/branding/little_world_title_screen.webp
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
