@@ -8,6 +8,8 @@ const NPC_AGENT_SCRIPT: Script = preload("res://scripts/world/npc_agent.gd")
 const ANIMAL_SCENE: PackedScene = preload("res://scenes/animals/animal.tscn")
 const ISLAND_02_PREVIEW_SCENE: PackedScene = preload("res://scenes/world/island_02_preview.tscn")
 const ISLAND_RADIUS: float = 32.0
+const NATURE_ASSET_ROOT: String = "res://assets/external/quaternius/stylized_nature/"
+const NATURE_TREE_MODELS: Array[String] = ["CommonTree_1", "Birch_1", "CherryBlossom_1"]
 
 func _ready() -> void:
     _create_environment()
@@ -155,16 +157,22 @@ func _create_environment() -> void:
     var world_environment := WorldEnvironment.new()
     var environment := Environment.new()
     environment.background_mode = Environment.BG_COLOR
-    environment.background_color = Color(0.52, 0.78, 0.96)
+    environment.background_color = Color(0.61, 0.82, 0.96)
     environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    environment.ambient_light_color = Color(0.88, 0.93, 1.0)
-    environment.ambient_light_energy = 0.8
+    environment.ambient_light_color = Color(0.92, 0.94, 1.0)
+    environment.ambient_light_energy = 0.9
+    environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+    environment.tonemap_exposure = 1.05
+    environment.fog_enabled = true
+    environment.fog_light_color = Color(0.70, 0.84, 0.93)
+    environment.fog_density = 0.0008
     world_environment.environment = environment
     add_child(world_environment)
 
     var sun := DirectionalLight3D.new()
-    sun.rotation_degrees = Vector3(-52.0, -28.0, 0.0)
-    sun.light_energy = 1.1
+    sun.rotation_degrees = Vector3(-48.0, -32.0, 0.0)
+    sun.light_color = Color(1.0, 0.94, 0.82)
+    sun.light_energy = 1.25
     sun.shadow_enabled = true
     add_child(sun)
 
@@ -174,7 +182,29 @@ func _create_water() -> void:
     water_mesh.size = Vector2(180.0, 180.0)
     water.mesh = water_mesh
     water.position.y = -0.25
-    water.material_override = _make_material(Color(0.12, 0.48, 0.68), 0.28)
+
+    var water_shader := Shader.new()
+    water_shader.code = """
+shader_type spatial;
+render_mode specular_schlick_ggx;
+uniform vec3 deep_water : source_color = vec3(0.08, 0.36, 0.55);
+uniform vec3 shallow_water : source_color = vec3(0.22, 0.60, 0.70);
+void vertex() {
+    float swell = sin(VERTEX.x * 0.16 + TIME * 0.55) * 0.035;
+    swell += cos(VERTEX.z * 0.19 + TIME * 0.43) * 0.025;
+    VERTEX.y += swell;
+}
+void fragment() {
+    float ripple = sin(UV.x * 34.0 + TIME * 0.35) * cos(UV.y * 29.0 - TIME * 0.28);
+    float blend_value = 0.48 + ripple * 0.10;
+    ALBEDO = mix(deep_water, shallow_water, blend_value);
+    ROUGHNESS = 0.2;
+    METALLIC = 0.04;
+}
+"""
+    var water_material := ShaderMaterial.new()
+    water_material.shader = water_shader
+    water.material_override = water_material
     add_child(water)
 
 func _create_island_ground() -> void:
@@ -182,26 +212,26 @@ func _create_island_ground() -> void:
     ground_body.position.y = -0.6
     add_child(ground_body)
 
-    var sand_mesh_instance := MeshInstance3D.new()
+    # Soft sand shoreline and a gently irregular grass surface replace the flat
+    # cylinder-on-cylinder blockout while keeping the established collision floor.
+    var sand := MeshInstance3D.new()
     var sand_mesh := CylinderMesh.new()
     sand_mesh.top_radius = ISLAND_RADIUS
-    sand_mesh.bottom_radius = ISLAND_RADIUS
+    sand_mesh.bottom_radius = ISLAND_RADIUS * 0.94
     sand_mesh.height = 1.2
-    sand_mesh.radial_segments = 64
-    sand_mesh_instance.mesh = sand_mesh
-    sand_mesh_instance.material_override = _make_material(Color(0.82, 0.72, 0.52), 0.98)
-    ground_body.add_child(sand_mesh_instance)
+    sand_mesh.radial_segments = 96
+    sand.mesh = sand_mesh
+    sand.material_override = _make_material(Color(0.88, 0.77, 0.58), 0.98)
+    ground_body.add_child(sand)
 
-    var grass_mesh_instance := MeshInstance3D.new()
-    var grass_mesh := CylinderMesh.new()
-    grass_mesh.top_radius = ISLAND_RADIUS - 3.5
-    grass_mesh.bottom_radius = ISLAND_RADIUS - 3.5
-    grass_mesh.height = 0.08
-    grass_mesh.radial_segments = 64
-    grass_mesh_instance.mesh = grass_mesh
-    grass_mesh_instance.position.y = 0.56
-    grass_mesh_instance.material_override = _make_material(Color(0.32, 0.58, 0.30), 0.95)
-    ground_body.add_child(grass_mesh_instance)
+    var grass := MeshInstance3D.new()
+    grass.mesh = _build_grass_surface(ISLAND_RADIUS - 3.4)
+    var grass_material := StandardMaterial3D.new()
+    grass_material.vertex_color_use_as_albedo = true
+    grass_material.roughness = 1.0
+    grass.material_override = grass_material
+    grass.position.y = 0.62
+    ground_body.add_child(grass)
 
     var collision := CollisionShape3D.new()
     var cylinder_shape := CylinderShape3D.new()
@@ -210,40 +240,85 @@ func _create_island_ground() -> void:
     collision.shape = cylinder_shape
     ground_body.add_child(collision)
 
+func _build_grass_surface(radius: float) -> ArrayMesh:
+    var surface := SurfaceTool.new()
+    surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+    const RINGS: int = 22
+    const SEGMENTS: int = 112
+
+    for ring in range(1, RINGS + 1):
+        var inner_radius := radius * float(ring - 1) / float(RINGS)
+        var outer_radius := radius * float(ring) / float(RINGS)
+        for segment in range(SEGMENTS):
+            var angle_a := TAU * float(segment) / float(SEGMENTS)
+            var angle_b := TAU * float(segment + 1) / float(SEGMENTS)
+            var a_inner := _terrain_point(inner_radius, angle_a, radius)
+            var b_inner := _terrain_point(inner_radius, angle_b, radius)
+            var a_outer := _terrain_point(outer_radius, angle_a, radius)
+            var b_outer := _terrain_point(outer_radius, angle_b, radius)
+
+            if ring == 1:
+                _add_colored_vertex(surface, Vector3(0.0, 0.0, 0.0), Color(0.39, 0.68, 0.34))
+                _add_colored_vertex(surface, a_outer, _grass_color(outer_radius, radius, angle_a))
+                _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
+            else:
+                _add_colored_vertex(surface, a_inner, _grass_color(inner_radius, radius, angle_a))
+                _add_colored_vertex(surface, a_outer, _grass_color(outer_radius, radius, angle_a))
+                _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
+                _add_colored_vertex(surface, a_inner, _grass_color(inner_radius, radius, angle_a))
+                _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
+                _add_colored_vertex(surface, b_inner, _grass_color(inner_radius, radius, angle_b))
+
+    surface.generate_normals()
+    return surface.commit()
+
+func _terrain_point(radius_value: float, angle: float, maximum_radius: float) -> Vector3:
+    var edge_shape := 1.0 + sin(angle * 3.0 + 0.7) * 0.012 + cos(angle * 5.0 - 0.3) * 0.009
+    var distance := radius_value * edge_shape
+    var gentle_roll := sin(angle * 2.0 + radius_value * 0.12) * 0.018
+    gentle_roll += cos(angle * 4.0 - radius_value * 0.08) * 0.012
+    var center_lift := (1.0 - clampf(radius_value / maximum_radius, 0.0, 1.0)) * 0.035
+    return Vector3(cos(angle) * distance, gentle_roll + center_lift, sin(angle) * distance)
+
+func _grass_color(radius_value: float, maximum_radius: float, angle: float) -> Color:
+    var distance_ratio := clampf(radius_value / maximum_radius, 0.0, 1.0)
+    var patch := sin(angle * 7.0 + radius_value * 0.8) * 0.035
+    patch += cos(angle * 11.0 - radius_value * 0.55) * 0.022
+    var edge_tint := lerpf(0.0, -0.045, distance_ratio)
+    return Color(
+        clampf(0.37 + patch + edge_tint, 0.0, 1.0),
+        clampf(0.66 + patch + edge_tint, 0.0, 1.0),
+        clampf(0.33 + patch * 0.55, 0.0, 1.0)
+    )
+
+func _add_colored_vertex(surface: SurfaceTool, position: Vector3, color: Color) -> void:
+    surface.set_color(color)
+    surface.add_vertex(position)
+
 func _create_scenery() -> void:
     var tree_positions: Array[Vector2] = [
-        Vector2(-19.0, -12.0),
-        Vector2(-14.0, -18.0),
-        Vector2(-7.0, -20.0),
-        Vector2(4.0, -19.0),
-        Vector2(14.0, -17.0),
-        Vector2(20.0, -8.0),
-        Vector2(-22.0, 1.0),
-        Vector2(-18.0, 14.0),
-        Vector2(-10.0, 20.0),
-        Vector2(2.0, 21.0),
-        Vector2(15.0, 16.0),
-        Vector2(22.0, 8.0),
-        Vector2(11.0, 4.0),
-        Vector2(-14.0, 4.0)
+        Vector2(-19.0, -12.0), Vector2(-14.0, -18.0), Vector2(-7.0, -20.0),
+        Vector2(4.0, -19.0), Vector2(14.0, -17.0), Vector2(20.0, -8.0),
+        Vector2(-22.0, 1.0), Vector2(-18.0, 14.0), Vector2(-10.0, 20.0),
+        Vector2(2.0, 21.0), Vector2(15.0, 16.0), Vector2(22.0, 8.0),
+        Vector2(11.0, 4.0), Vector2(-14.0, 4.0), Vector2(23.0, -1.0),
+        Vector2(-24.0, 9.0)
     ]
 
     for index in tree_positions.size():
         var point: Vector2 = tree_positions[index]
-        var scale_factor := 0.85 + float(index % 4) * 0.12
-        _create_tree(Vector3(point.x, 0.0, point.y), scale_factor)
+        var scale_factor := 0.92 + float(index % 4) * 0.10
+        _create_tree(Vector3(point.x, 0.0, point.y), scale_factor, index)
 
     var rock_positions: Array[Vector2] = [
-        Vector2(-24.0, -5.0),
-        Vector2(-20.0, 20.0),
-        Vector2(24.0, 15.0),
-        Vector2(25.0, -13.0),
-        Vector2(7.0, -25.0),
-        Vector2(-5.0, 25.0)
+        Vector2(-24.0, -5.0), Vector2(-20.0, 20.0), Vector2(24.0, 15.0),
+        Vector2(25.0, -13.0), Vector2(7.0, -25.0), Vector2(-5.0, 25.0),
+        Vector2(-12.0, -23.0), Vector2(20.0, 22.0)
     ]
     for point in rock_positions:
         _create_rock(Vector3(point.x, 0.0, point.y))
 
+    _create_nature_scatter()
     _create_small_cabin()
     _create_interactive_sign(
         Vector3(2.4, 0.0, 2.4),
@@ -255,6 +330,72 @@ func _create_scenery() -> void:
         "Garden Guide",
         "This is your starter garden.\n\nChoose a seed in Pause → Garden & Inventory, then interact with an empty plot to plant it. Water a crop twice and harvest it when it is ready."
     )
+
+func _create_nature_scatter() -> void:
+    var bush_positions: Array[Vector3] = [
+        Vector3(-12.0, 0.0, -10.0), Vector3(-17.0, 0.0, -4.0),
+        Vector3(-20.0, 0.0, 7.0), Vector3(-10.0, 0.0, 14.0),
+        Vector3(7.0, 0.0, 17.0), Vector3(18.0, 0.0, 10.0),
+        Vector3(19.0, 0.0, -10.0), Vector3(8.0, 0.0, -17.0)
+    ]
+    for index in bush_positions.size():
+        _create_nature_prop("Bush_Common_Flowers", bush_positions[index], 0.78 + float(index % 3) * 0.12, float(index) * 0.83)
+
+    var fern_positions: Array[Vector3] = [
+        Vector3(-14.0, 0.0, -8.0), Vector3(-16.0, 0.0, 1.0),
+        Vector3(-12.0, 0.0, 9.0), Vector3(16.0, 0.0, 7.0),
+        Vector3(10.0, 0.0, 14.0), Vector3(20.0, 0.0, 2.0),
+        Vector3(5.0, 0.0, -16.0), Vector3(-4.0, 0.0, -18.0)
+    ]
+    for index in fern_positions.size():
+        _create_nature_prop("Fern_1", fern_positions[index], 0.85 + float(index % 3) * 0.16, float(index) * 1.2)
+
+    var flower_positions: Array[Vector3] = [
+        Vector3(-4.0, 0.0, 11.0), Vector3(-1.0, 0.0, 13.0),
+        Vector3(3.0, 0.0, 12.0), Vector3(5.0, 0.0, 9.0),
+        Vector3(-12.0, 0.0, -3.0), Vector3(16.0, 0.0, 2.0),
+        Vector3(17.0, 0.0, 5.0), Vector3(-18.0, 0.0, 5.0),
+        Vector3(6.0, 0.0, -14.0), Vector3(-5.0, 0.0, -13.0)
+    ]
+    for index in flower_positions.size():
+        _create_nature_prop("Flower_1_Group", flower_positions[index], 0.72 + float(index % 2) * 0.18, float(index) * 0.7)
+
+    var mushroom_positions: Array[Vector3] = [
+        Vector3(-16.0, 0.0, -10.0), Vector3(-18.0, 0.0, -8.0),
+        Vector3(-13.0, 0.0, -13.0), Vector3(17.0, 0.0, -8.0),
+        Vector3(19.0, 0.0, -6.0), Vector3(14.0, 0.0, -12.0)
+    ]
+    for index in mushroom_positions.size():
+        _create_nature_prop("Mushroom_Common", mushroom_positions[index], 0.75 + float(index % 2) * 0.2, float(index))
+
+    var grass_random := RandomNumberGenerator.new()
+    grass_random.seed = 481516
+    for index in range(24):
+        var angle := grass_random.randf_range(0.0, TAU)
+        var radius := grass_random.randf_range(10.0, 25.0)
+        var position := Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+        if position.distance_to(Vector3(0.0, 0.0, 4.0)) < 5.0:
+            continue
+        _create_nature_prop("Grass_Common_Short", position, grass_random.randf_range(0.75, 1.25), grass_random.randf_range(0.0, TAU))
+
+func _create_nature_prop(model_name: String, origin: Vector3, scale_value: float, yaw: float = 0.0, parent: Node = null) -> Node3D:
+    var scene_path := NATURE_ASSET_ROOT + model_name + ".gltf"
+    var packed_scene := ResourceLoader.load(scene_path) as PackedScene
+    if packed_scene == null:
+        push_warning("Missing stylized nature asset: " + scene_path)
+        return null
+
+    var instance := packed_scene.instantiate() as Node3D
+    if instance == null:
+        push_warning("Nature asset is not a Node3D scene: " + scene_path)
+        return null
+
+    instance.position = origin
+    instance.scale = Vector3.ONE * scale_value
+    instance.rotation.y = yaw
+    var target_parent: Node = self if parent == null else parent
+    target_parent.add_child(instance)
+    return instance
 
 func _create_interactive_sign(origin: Vector3, title: String, details: String) -> void:
     var sign_area := Area3D.new()
@@ -292,71 +433,34 @@ func _create_interactive_sign(origin: Vector3, title: String, details: String) -
     board.material_override = _make_material(Color(0.66, 0.43, 0.24), 1.0)
     sign_area.add_child(board)
 
-func _create_tree(origin: Vector3, scale_factor: float) -> void:
+func _create_tree(origin: Vector3, scale_factor: float, tree_index: int = 0) -> void:
     var tree_body := StaticBody3D.new()
     tree_body.position = origin
     add_child(tree_body)
 
-    var trunk_mesh := CylinderMesh.new()
-    trunk_mesh.top_radius = 0.16 * scale_factor
-    trunk_mesh.bottom_radius = 0.28 * scale_factor
-    trunk_mesh.height = 2.5 * scale_factor
-    trunk_mesh.radial_segments = 8
-
-    var trunk := MeshInstance3D.new()
-    trunk.mesh = trunk_mesh
-    trunk.position = Vector3(0.0, 1.25 * scale_factor, 0.0)
-    trunk.material_override = _make_material(Color(0.40, 0.25, 0.14), 1.0)
-    tree_body.add_child(trunk)
+    var model_name: String = NATURE_TREE_MODELS[tree_index % NATURE_TREE_MODELS.size()]
+    _create_nature_prop(model_name, Vector3.ZERO, 0.58 * scale_factor, float(tree_index) * 0.73, tree_body)
 
     var trunk_collision := CollisionShape3D.new()
     var trunk_shape := CylinderShape3D.new()
     trunk_shape.radius = 0.28 * scale_factor
-    trunk_shape.height = 2.5 * scale_factor
+    trunk_shape.height = 2.0 * scale_factor
     trunk_collision.shape = trunk_shape
-    trunk_collision.position = Vector3(0.0, 1.25 * scale_factor, 0.0)
+    trunk_collision.position = Vector3(0.0, 1.0 * scale_factor, 0.0)
     tree_body.add_child(trunk_collision)
-
-    var canopy_mesh := SphereMesh.new()
-    canopy_mesh.radius = 1.25 * scale_factor
-    canopy_mesh.height = 2.5 * scale_factor
-
-    var canopy := MeshInstance3D.new()
-    canopy.mesh = canopy_mesh
-    canopy.position = Vector3(0.0, 2.75 * scale_factor, 0.0)
-    canopy.material_override = _make_material(Color(0.17, 0.43, 0.22), 0.95)
-    tree_body.add_child(canopy)
-
-    var canopy_top := MeshInstance3D.new()
-    var top_mesh := SphereMesh.new()
-    top_mesh.radius = 0.82 * scale_factor
-    top_mesh.height = 1.64 * scale_factor
-    canopy_top.mesh = top_mesh
-    canopy_top.position = Vector3(0.0, 3.45 * scale_factor, 0.0)
-    canopy_top.material_override = _make_material(Color(0.24, 0.54, 0.25), 0.95)
-    tree_body.add_child(canopy_top)
 
 func _create_rock(origin: Vector3) -> void:
     var rock_body := StaticBody3D.new()
     rock_body.position = origin
     add_child(rock_body)
 
-    var rock_mesh := SphereMesh.new()
-    rock_mesh.radius = 0.65
-    rock_mesh.height = 1.1
-
-    var rock := MeshInstance3D.new()
-    rock.mesh = rock_mesh
-    rock.position = Vector3(0.0, 0.42, 0.0)
-    rock.scale = Vector3(1.2, 0.8, 1.0)
-    rock.material_override = _make_material(Color(0.48, 0.51, 0.53), 1.0)
-    rock_body.add_child(rock)
+    _create_nature_prop("Rock_Medium_1", Vector3(0.0, 0.12, 0.0), 0.72, 0.4, rock_body)
 
     var rock_collision := CollisionShape3D.new()
     var rock_shape := SphereShape3D.new()
     rock_shape.radius = 0.62
     rock_collision.shape = rock_shape
-    rock_collision.position = Vector3(0.0, 0.48, 0.0)
+    rock_collision.position = Vector3(0.0, 0.45, 0.0)
     rock_collision.scale = Vector3(1.2, 0.8, 1.0)
     rock_body.add_child(rock_collision)
 
@@ -364,13 +468,18 @@ func _create_small_cabin() -> void:
     var cabin_body := StaticBody3D.new()
     add_child(cabin_body)
 
-    var cabin := MeshInstance3D.new()
-    var cabin_mesh := BoxMesh.new()
-    cabin_mesh.size = Vector3(4.0, 2.6, 3.4)
-    cabin.mesh = cabin_mesh
-    cabin.position = Vector3(-8.0, 1.3, -6.0)
-    cabin.material_override = _make_material(Color(0.78, 0.67, 0.48), 0.95)
-    cabin_body.add_child(cabin)
+    var wall_material := _make_material(Color(0.90, 0.78, 0.60), 0.92)
+    var roof_material := _make_material(Color(0.54, 0.25, 0.19), 0.9)
+    var trim_material := _make_material(Color(0.38, 0.23, 0.15), 0.92)
+    var glass_material := _make_material(Color(0.50, 0.76, 0.82), 0.28)
+
+    var walls := MeshInstance3D.new()
+    var walls_mesh := BoxMesh.new()
+    walls_mesh.size = Vector3(4.0, 2.6, 3.4)
+    walls.mesh = walls_mesh
+    walls.position = Vector3(-8.0, 1.3, -6.0)
+    walls.material_override = wall_material
+    cabin_body.add_child(walls)
 
     var cabin_collision := CollisionShape3D.new()
     var cabin_shape := BoxShape3D.new()
@@ -379,13 +488,92 @@ func _create_small_cabin() -> void:
     cabin_collision.position = Vector3(-8.0, 1.3, -6.0)
     cabin_body.add_child(cabin_collision)
 
-    var roof := MeshInstance3D.new()
-    var roof_mesh := BoxMesh.new()
-    roof_mesh.size = Vector3(4.6, 0.28, 4.0)
-    roof.mesh = roof_mesh
-    roof.position = Vector3(-8.0, 2.75, -6.0)
-    roof.material_override = _make_material(Color(0.48, 0.25, 0.18), 0.95)
-    cabin_body.add_child(roof)
+    # A pitched roof, ridge, deep eaves and timber trim give the cabin a cottage silhouette.
+    for side in [-1.0, 1.0]:
+        var roof_panel := MeshInstance3D.new()
+        var roof_mesh := BoxMesh.new()
+        roof_mesh.size = Vector3(2.65, 0.22, 3.95)
+        roof_panel.mesh = roof_mesh
+        roof_panel.position = Vector3(-8.0 + side * 0.94, 2.73, -6.0)
+        roof_panel.rotation.z = side * -0.48
+        roof_panel.material_override = roof_material
+        cabin_body.add_child(roof_panel)
+
+    var ridge := MeshInstance3D.new()
+    var ridge_mesh := CylinderMesh.new()
+    ridge_mesh.top_radius = 0.13
+    ridge_mesh.bottom_radius = 0.13
+    ridge_mesh.height = 4.0
+    ridge_mesh.radial_segments = 10
+    ridge.mesh = ridge_mesh
+    ridge.position = Vector3(-8.0, 3.32, -6.0)
+    ridge.rotation_degrees.x = 90.0
+    ridge.material_override = trim_material
+    cabin_body.add_child(ridge)
+
+    var door := MeshInstance3D.new()
+    var door_mesh := BoxMesh.new()
+    door_mesh.size = Vector3(0.82, 1.72, 0.12)
+    door.mesh = door_mesh
+    door.position = Vector3(-8.0, 0.86, -7.73)
+    door.material_override = trim_material
+    cabin_body.add_child(door)
+
+    for window_x in [-9.25, -6.75]:
+        var window_frame := MeshInstance3D.new()
+        var frame_mesh := BoxMesh.new()
+        frame_mesh.size = Vector3(0.92, 0.9, 0.14)
+        window_frame.mesh = frame_mesh
+        window_frame.position = Vector3(window_x, 1.6, -7.74)
+        window_frame.material_override = trim_material
+        cabin_body.add_child(window_frame)
+
+        var window_glass := MeshInstance3D.new()
+        var glass_mesh := BoxMesh.new()
+        glass_mesh.size = Vector3(0.68, 0.66, 0.04)
+        window_glass.mesh = glass_mesh
+        window_glass.position = Vector3(window_x, 1.6, -7.82)
+        window_glass.material_override = glass_material
+        cabin_body.add_child(window_glass)
+
+        var window_cross := MeshInstance3D.new()
+        var cross_mesh := BoxMesh.new()
+        cross_mesh.size = Vector3(0.06, 0.68, 0.05)
+        window_cross.mesh = cross_mesh
+        window_cross.position = Vector3(window_x, 1.6, -7.86)
+        window_cross.material_override = wall_material
+        cabin_body.add_child(window_cross)
+
+    var porch := MeshInstance3D.new()
+    var porch_mesh := BoxMesh.new()
+    porch_mesh.size = Vector3(2.4, 0.24, 1.3)
+    porch.mesh = porch_mesh
+    porch.position = Vector3(-8.0, 0.12, -8.2)
+    porch.material_override = trim_material
+    cabin_body.add_child(porch)
+
+    for post_x in [-8.95, -7.05]:
+        var porch_post := MeshInstance3D.new()
+        var post_mesh := CylinderMesh.new()
+        post_mesh.top_radius = 0.07
+        post_mesh.bottom_radius = 0.09
+        post_mesh.height = 1.9
+        post_mesh.radial_segments = 10
+        porch_post.mesh = post_mesh
+        porch_post.position = Vector3(post_x, 1.0, -8.65)
+        porch_post.material_override = trim_material
+        cabin_body.add_child(porch_post)
+
+func _create_path_to_home() -> void:
+    for index in range(13):
+        var progress := float(index) / 12.0
+        var position := Vector3(
+            lerpf(0.0, -7.0, progress),
+            0.04,
+            lerpf(4.0, -4.4, progress)
+        )
+        var stone_scale := 0.72 + float(index % 3) * 0.12
+        _create_nature_prop("RockPath_Round_Small_1", position, stone_scale, -0.62 + float(index % 2) * 0.16)
 
 func _create_path_to_home() -> void:
     var path_material := _make_material(Color(0.72, 0.61, 0.43), 1.0)
