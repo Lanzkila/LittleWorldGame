@@ -253,7 +253,7 @@ func _create_island_ground() -> void:
     terrain_collision.name = "WalkableTerrain"
     # Physics uses a deliberately lighter copy of the terrain mesh. Visual detail
     # stays high, while the static collision surface uses far fewer triangles.
-    var collision_mesh := _build_grass_surface(ISLAND_RADIUS, 14, 56)
+    var collision_mesh := _build_grass_surface(ISLAND_RADIUS, 22, 88)
     terrain_collision.shape = collision_mesh.create_trimesh_shape()
     ground_body.add_child(terrain_collision)
 
