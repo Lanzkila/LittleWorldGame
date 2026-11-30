@@ -67,6 +67,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/godot-editor.zip" -d "$GODOT_DIR"
           GODOT_BIN="$GODOT_DIR/Godot_v${GODOT_TAG}_linux.x86_64"
           test -x "$GODOT_BIN"
+          ln -sf "$GODOT_BIN" "$GODOT_DIR/godot"
 
           curl --fail --location --retry 3 \
             "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_export_templates.tpz" \
