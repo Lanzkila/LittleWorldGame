@@ -243,15 +243,15 @@ func _create_island_ground() -> void:
 func _build_grass_surface(radius: float) -> ArrayMesh:
     var surface := SurfaceTool.new()
     surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-    const RINGS: int = 22
-    const SEGMENTS: int = 112
+    var rings := 22
+    var segments := 112
 
-    for ring in range(1, RINGS + 1):
-        var inner_radius := radius * float(ring - 1) / float(RINGS)
-        var outer_radius := radius * float(ring) / float(RINGS)
-        for segment in range(SEGMENTS):
-            var angle_a := TAU * float(segment) / float(SEGMENTS)
-            var angle_b := TAU * float(segment + 1) / float(SEGMENTS)
+    for ring in range(1, rings + 1):
+        var inner_radius := radius * float(ring - 1) / float(rings)
+        var outer_radius := radius * float(ring) / float(rings)
+        for segment in range(segments):
+            var angle_a := TAU * float(segment) / float(segments)
+            var angle_b := TAU * float(segment + 1) / float(segments)
             var a_inner := _terrain_point(inner_radius, angle_a, radius)
             var b_inner := _terrain_point(inner_radius, angle_b, radius)
             var a_outer := _terrain_point(outer_radius, angle_a, radius)
@@ -259,15 +259,15 @@ func _build_grass_surface(radius: float) -> ArrayMesh:
 
             if ring == 1:
                 _add_colored_vertex(surface, Vector3(0.0, 0.0, 0.0), Color(0.39, 0.68, 0.34))
-                _add_colored_vertex(surface, a_outer, _grass_color(outer_radius, radius, angle_a))
                 _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
+                _add_colored_vertex(surface, a_outer, _grass_color(outer_radius, radius, angle_a))
             else:
                 _add_colored_vertex(surface, a_inner, _grass_color(inner_radius, radius, angle_a))
+                _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
                 _add_colored_vertex(surface, a_outer, _grass_color(outer_radius, radius, angle_a))
-                _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
                 _add_colored_vertex(surface, a_inner, _grass_color(inner_radius, radius, angle_a))
-                _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
                 _add_colored_vertex(surface, b_inner, _grass_color(inner_radius, radius, angle_b))
+                _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
 
     surface.generate_normals()
     return surface.commit()
