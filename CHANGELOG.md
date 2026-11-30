@@ -9,6 +9,18 @@
 
 ### ✦ Recent changes
 
+- **docs(roadmap): record dev17 validation milestone** ([d5da762](https://github.com/Lanzkila/LittleWorldGame/commit/d5da76251accaace0351b2d577580284907c5a56)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
+- **docs(testing): record successful dev17 Android build** ([d201979](https://github.com/Lanzkila/LittleWorldGame/commit/d20197929b0c7ee87a563c9846dceeb330436c91)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
+- **docs(readme): record dev17 validation and release status** ([72397d3](https://github.com/Lanzkila/LittleWorldGame/commit/72397d3a53276e528c88520d52742d2d4c4f3fba)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
+- **docs(release): record dev17 build and release verification** ([0c8d154](https://github.com/Lanzkila/LittleWorldGame/commit/0c8d154cd1f27a52e466fcd11c8503ea3e5f8da7)) — By **Lanz Magick**
+  - ✏️ Updated: release notes/0.1.0-dev.17.md
+
 - **docs(roadmap): track dev17 full visual polish** ([e0f7a18](https://github.com/Lanzkila/LittleWorldGame/commit/e0f7a189ca2d422a36818f2334c23b82653f99dc)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
 
@@ -41,18 +53,6 @@
 
 - **feat(world): enrich island palette, foliage and cottage details** ([911650e](https://github.com/Lanzkila/LittleWorldGame/commit/911650e991c5b70d22ec12e6e94cd4351c663473)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
-
-- **feat(animals): add species details and procedural idle motion** ([e23c774](https://github.com/Lanzkila/LittleWorldGame/commit/e23c7740841a52ee7624e80bbd58024867a98554)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/animals/animal_agent.gd
-
-- **feat(npc): give Mira and Kai distinct island-life outfits** ([5cc419e](https://github.com/Lanzkila/LittleWorldGame/commit/5cc419edf7c7ee82c1230e9bf46c2b95d824350a)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/npc_agent.gd
-
-- **feat(character): add layered clothing details and footwear trim** ([d8ebc98](https://github.com/Lanzkila/LittleWorldGame/commit/d8ebc98c5f1c1ab152f5ccc346e0ad597b275937)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/player/character_visual.gd
-
-- **feat(ui): apply warm island theme to HUD and menus** ([e1c3ff4](https://github.com/Lanzkila/LittleWorldGame/commit/e1c3ff457ae018c38dbaf9e91b1ba9a16a3293c2)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/ui/hud.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
