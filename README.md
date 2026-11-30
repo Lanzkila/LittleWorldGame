@@ -6,7 +6,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 
 - **First target:** Android, with the project structured for a later Windows/PC build.
 - **Engine:** Godot 4.x.
-- **Current development version:** `0.1.0-dev.14` (Godot source; signed Android APK builds run through GitHub Actions).
+- **Current development version:** `0.1.0-dev.15` (Godot source; signed Android APK builds run through GitHub Actions).
 - **World plan:** Build and stabilize one large island first. Additional islands are a later expansion, not part of the first milestone. A distant, locked Island 02 landmark is visible from the main island but cannot be reached.
 - **Play style:** Single-player, exploration, gentle quests, collecting, gardening, crafting, decorating and caring for animals.
 - **Player:** Create and customize your own character.
@@ -77,4 +77,4 @@ Version source: `builtsrc/version.kt`. Write `release notes/<version>.md` **befo
 
 Recent commit history is generated separately in [CHANGELOG.md](CHANGELOG.md) by [Little World Auto Changelog](.github/workflows/auto-changelog.yml), so changelog updates do not start APK builds.
 
-The current `0.1.0-dev.14` build is prepared to publish the signed APK and `SHA256SUMS.txt` directly on its GitHub Pre-release. This build repeats the existing dev.13 game snapshot; Godot validation, Android export, signature verification and Release publication are pending. Android device installation, visual review, in-game animation checks and performance tests remain open.
+The current `0.1.0-dev.15` build is prepared to publish the signed APK and `SHA256SUMS.txt` directly on its GitHub Pre-release. This build repeats the existing dev.13 game snapshot; Godot validation, Android export, signature verification and Release publication are pending. Android device installation, visual review, in-game animation checks and performance tests remain open.
