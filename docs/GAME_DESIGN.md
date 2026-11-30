@@ -31,6 +31,21 @@ Players will be able to create and customize their own character. Planned option
 
 The first Character Creator prototype replaces the temporary capsule with a modular low-poly avatar. Players can choose a display name, skin tone, hairstyle, hair colour, outfit style, clothing colours and a simple accessory. The selected appearance updates the in-world avatar and is saved locally. Final character art, animations, wardrobe equipment visuals and a dedicated preview room remain future work.
 
+## Residents, quests and achievements
+
+The first island now has two friendly residents:
+
+- **Mira:** A garden helper who offers a harvest task and a Veggie Basket crafting task.
+- **Kai:** An island explorer who offers a wildlife discovery task and a companion adoption task.
+
+Players start optional tasks by talking to the relevant resident. The Quest Journal lists available, active and completed tasks, with visible objective counts and one-time rewards. Progress is triggered by actual gameplay events such as harvesting, crafting, discovering wildlife and adopting a companion.
+
+The first achievement set recognises a first harvest, a larger harvest, wildlife discoveries, adopting a companion and crafting an item. Achievements unlock automatically and remain saved locally.
+
+These tasks are designed to be relaxed and finite. There are no daily quest resets, login streaks, real-world expiry timers, forced quest chains or penalties for ignoring an activity. Players can stop and return whenever they like.
+
+NPCs are stationary procedural low-poly placeholders. Schedules, branching conversations, voice acting, relationships, final character meshes and more island residents remain future work.
+
 ## Animals
 
 Animals have two roles:
@@ -77,7 +92,7 @@ Currency is earned through play; there are no real-money top-ups, loot boxes, ga
 
 ## Offline-first rule
 
-The core game must remain playable with the device in airplane mode. Player profile, wallet, inventory, discoveries, garden plots and animal companion progress are stored locally. No account, external hosting, backend or cloud service is required for the planned single-player experience.
+The core game must remain playable with the device in airplane mode. Player profile, wallet, inventory, discoveries, garden plots, quest progress, achievements and animal companion progress are stored locally. No account, external hosting, backend or cloud service is required for the planned single-player experience.
 
 This means cloud sync, online multiplayer and remote content delivery are outside the first release scope. New content will be delivered through normal game updates.
 
