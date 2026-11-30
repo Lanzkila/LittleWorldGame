@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Remove remaining box-like avatar accessories and shoes** ([c238e4d](https://github.com/Lanzkila/LittleWorldGame/commit/c238e4d49f9ebffb5f644f34cd13ca5eab9c02f7)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/player/character_visual.gd
+
 - **Round NPC silhouettes and add facial details** ([8b79135](https://github.com/Lanzkila/LittleWorldGame/commit/8b79135c2821aad7999f4033967b2509ba9e8901)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/npc_agent.gd
 
@@ -50,9 +53,6 @@
 
 - **fix(android): enable ETC2 ASTC texture imports** ([ae5026e](https://github.com/Lanzkila/LittleWorldGame/commit/ae5026e41fb3866d35e108b493a4e95396129bbe)) — By **Lanz Magick**
   - ✏️ Updated: project.godot
-
-- **fix(game): add explicit integer types for variant-derived values** ([55ca793](https://github.com/Lanzkila/LittleWorldGame/commit/55ca793cb729b2ba3df4a03cd1bcbbcddc17a264)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/autoload/save_manager.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
