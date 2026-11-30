@@ -9,6 +9,8 @@ func _ready() -> void:
     _create_water()
     _create_island_ground()
     _create_scenery()
+    _create_path_to_home()
+    _create_starter_garden()
 
     var player := PLAYER_SCENE.instantiate() as CharacterBody3D
     if player == null:
@@ -51,15 +53,15 @@ func _create_island_ground() -> void:
     ground_body.position.y = -0.6
     add_child(ground_body)
 
-    var ground_mesh := MeshInstance3D.new()
-    var cylinder_mesh := CylinderMesh.new()
-    cylinder_mesh.top_radius = ISLAND_RADIUS
-    cylinder_mesh.bottom_radius = ISLAND_RADIUS
-    cylinder_mesh.height = 1.2
-    cylinder_mesh.radial_segments = 64
-    ground_mesh.mesh = cylinder_mesh
-    ground_mesh.material_override = _make_material(Color(0.82, 0.72, 0.52), 0.98)
-    ground_body.add_child(ground_mesh)
+    var sand_mesh_instance := MeshInstance3D.new()
+    var sand_mesh := CylinderMesh.new()
+    sand_mesh.top_radius = ISLAND_RADIUS
+    sand_mesh.bottom_radius = ISLAND_RADIUS
+    sand_mesh.height = 1.2
+    sand_mesh.radial_segments = 64
+    sand_mesh_instance.mesh = sand_mesh
+    sand_mesh_instance.material_override = _make_material(Color(0.82, 0.72, 0.52), 0.98)
+    ground_body.add_child(sand_mesh_instance)
 
     var grass_mesh_instance := MeshInstance3D.new()
     var grass_mesh := CylinderMesh.new()
@@ -116,6 +118,10 @@ func _create_scenery() -> void:
     _create_small_cabin()
 
 func _create_tree(origin: Vector3, scale_factor: float) -> void:
+    var tree_body := StaticBody3D.new()
+    tree_body.position = origin
+    add_child(tree_body)
+
     var trunk_mesh := CylinderMesh.new()
     trunk_mesh.top_radius = 0.16 * scale_factor
     trunk_mesh.bottom_radius = 0.28 * scale_factor
@@ -124,9 +130,17 @@ func _create_tree(origin: Vector3, scale_factor: float) -> void:
 
     var trunk := MeshInstance3D.new()
     trunk.mesh = trunk_mesh
-    trunk.position = origin + Vector3(0.0, 1.25 * scale_factor, 0.0)
+    trunk.position = Vector3(0.0, 1.25 * scale_factor, 0.0)
     trunk.material_override = _make_material(Color(0.40, 0.25, 0.14), 1.0)
-    add_child(trunk)
+    tree_body.add_child(trunk)
+
+    var trunk_collision := CollisionShape3D.new()
+    var trunk_shape := CylinderShape3D.new()
+    trunk_shape.radius = 0.28 * scale_factor
+    trunk_shape.height = 2.5 * scale_factor
+    trunk_collision.shape = trunk_shape
+    trunk_collision.position = Vector3(0.0, 1.25 * scale_factor, 0.0)
+    tree_body.add_child(trunk_collision)
 
     var canopy_mesh := SphereMesh.new()
     canopy_mesh.radius = 1.25 * scale_factor
@@ -134,39 +148,61 @@ func _create_tree(origin: Vector3, scale_factor: float) -> void:
 
     var canopy := MeshInstance3D.new()
     canopy.mesh = canopy_mesh
-    canopy.position = origin + Vector3(0.0, 2.75 * scale_factor, 0.0)
+    canopy.position = Vector3(0.0, 2.75 * scale_factor, 0.0)
     canopy.material_override = _make_material(Color(0.17, 0.43, 0.22), 0.95)
-    add_child(canopy)
+    tree_body.add_child(canopy)
 
     var canopy_top := MeshInstance3D.new()
     var top_mesh := SphereMesh.new()
     top_mesh.radius = 0.82 * scale_factor
     top_mesh.height = 1.64 * scale_factor
     canopy_top.mesh = top_mesh
-    canopy_top.position = origin + Vector3(0.0, 3.45 * scale_factor, 0.0)
+    canopy_top.position = Vector3(0.0, 3.45 * scale_factor, 0.0)
     canopy_top.material_override = _make_material(Color(0.24, 0.54, 0.25), 0.95)
-    add_child(canopy_top)
+    tree_body.add_child(canopy_top)
 
 func _create_rock(origin: Vector3) -> void:
+    var rock_body := StaticBody3D.new()
+    rock_body.position = origin
+    add_child(rock_body)
+
     var rock_mesh := SphereMesh.new()
     rock_mesh.radius = 0.65
     rock_mesh.height = 1.1
 
     var rock := MeshInstance3D.new()
     rock.mesh = rock_mesh
-    rock.position = origin + Vector3(0.0, 0.42, 0.0)
+    rock.position = Vector3(0.0, 0.42, 0.0)
     rock.scale = Vector3(1.2, 0.8, 1.0)
     rock.material_override = _make_material(Color(0.48, 0.51, 0.53), 1.0)
-    add_child(rock)
+    rock_body.add_child(rock)
+
+    var rock_collision := CollisionShape3D.new()
+    var rock_shape := SphereShape3D.new()
+    rock_shape.radius = 0.62
+    rock_collision.shape = rock_shape
+    rock_collision.position = Vector3(0.0, 0.48, 0.0)
+    rock_collision.scale = Vector3(1.2, 0.8, 1.0)
+    rock_body.add_child(rock_collision)
 
 func _create_small_cabin() -> void:
+    var cabin_body := StaticBody3D.new()
+    add_child(cabin_body)
+
     var cabin := MeshInstance3D.new()
     var cabin_mesh := BoxMesh.new()
     cabin_mesh.size = Vector3(4.0, 2.6, 3.4)
     cabin.mesh = cabin_mesh
     cabin.position = Vector3(-8.0, 1.3, -6.0)
     cabin.material_override = _make_material(Color(0.78, 0.67, 0.48), 0.95)
-    add_child(cabin)
+    cabin_body.add_child(cabin)
+
+    var cabin_collision := CollisionShape3D.new()
+    var cabin_shape := BoxShape3D.new()
+    cabin_shape.size = Vector3(4.0, 2.6, 3.4)
+    cabin_collision.shape = cabin_shape
+    cabin_collision.position = Vector3(-8.0, 1.3, -6.0)
+    cabin_body.add_child(cabin_collision)
 
     var roof := MeshInstance3D.new()
     var roof_mesh := BoxMesh.new()
@@ -174,7 +210,48 @@ func _create_small_cabin() -> void:
     roof.mesh = roof_mesh
     roof.position = Vector3(-8.0, 2.75, -6.0)
     roof.material_override = _make_material(Color(0.48, 0.25, 0.18), 0.95)
-    add_child(roof)
+    cabin_body.add_child(roof)
+
+func _create_path_to_home() -> void:
+    var path_material := _make_material(Color(0.72, 0.61, 0.43), 1.0)
+    for index in 9:
+        var progress := float(index) / 8.0
+        var segment := MeshInstance3D.new()
+        var segment_mesh := BoxMesh.new()
+        segment_mesh.size = Vector3(1.45, 0.035, 1.35)
+        segment.mesh = segment_mesh
+        segment.position = Vector3(
+            lerpf(0.0, -7.0, progress),
+            0.035,
+            lerpf(4.0, -4.4, progress)
+        )
+        segment.rotation.y = -0.62
+        segment.material_override = path_material
+        add_child(segment)
+
+func _create_starter_garden() -> void:
+    var soil_material := _make_material(Color(0.32, 0.20, 0.12), 1.0)
+    var border_material := _make_material(Color(0.48, 0.31, 0.18), 1.0)
+
+    for row in 2:
+        for column in 2:
+            var bed_position := Vector3(8.0 + float(column) * 3.0, 0.12, -5.0 + float(row) * 2.2)
+
+            var soil := MeshInstance3D.new()
+            var soil_mesh := BoxMesh.new()
+            soil_mesh.size = Vector3(2.3, 0.18, 1.5)
+            soil.mesh = soil_mesh
+            soil.position = bed_position
+            soil.material_override = soil_material
+            add_child(soil)
+
+            var border := MeshInstance3D.new()
+            var border_mesh := BoxMesh.new()
+            border_mesh.size = Vector3(2.45, 0.10, 1.65)
+            border.mesh = border_mesh
+            border.position = bed_position + Vector3(0.0, -0.10, 0.0)
+            border.material_override = border_material
+            add_child(border)
 
 func _make_material(color: Color, roughness_value: float) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()

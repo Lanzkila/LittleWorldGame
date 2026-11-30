@@ -19,7 +19,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 2. Import this repository by selecting its `project.godot` file.
 3. Press **F6** to run the current scene, or **F5** to run the project.
 
-The current scene is an early blockout prototype. It uses simple generated 3D shapes, not final art assets.
+The current scene is an early blockout prototype with a sandy shoreline, grassy center, solid trees and rocks, a path to the starter cabin and a decorative garden. It uses generated 3D shapes, not final art assets.
 
 ## Prototype controls
 
@@ -37,6 +37,6 @@ The current scene is an early blockout prototype. It uses simple generated 3D sh
 
 ## Current status
 
-Early development. The project scaffold and first island blockout are committed, but the scene has **not yet been opened or run in the Godot editor**. Character creation, animal behaviour, farming, inventory and the Store are planned systems and are not implemented yet.
+Early development. The project scaffold and expanded first-island blockout are committed, but the scene has **not yet been opened or run in the Godot editor**. Character creation, animal behaviour, farming, inventory and the Store are planned systems and are not implemented yet.
 
 See [the roadmap](docs/ROADMAP.md) for the current development order.

@@ -14,11 +14,17 @@ The order below prioritizes a small, testable offline game before expanding its 
 
 ## Phase 1 — First island prototype
 
-- [ ] Improve island terrain, shoreline and distinct area landmarks.
-- [ ] Add reliable player movement, camera tuning and mobile controls.
-- [ ] Add interaction prompts and simple objects to inspect.
+- [x] Add the first island blockout with a sand shoreline and grassy center.
+- [x] Add tree, rock and cabin collision so solid scenery blocks the player.
+- [x] Add a visible path to the starter home and a decorative starter garden.
+- [x] Add a circular movement limit and recovery if the player falls below the island.
+- [x] Add a simple control hint and mobile directional pad source.
+- [ ] Open the project in Godot and validate the scene, scripts and collisions.
+- [ ] Add interaction prompts and usable objects.
 - [ ] Add pause menu, settings and safe exit behaviour.
-- [ ] Profile performance on a modest Android device.
+- [ ] Test on a modest Android device and profile performance.
+
+**Validation note:** Phase 1 source has been expanded, but its runtime checklist remains open until the project is run in Godot and tested on a device.
 
 ## Phase 2 — Character creator
 
