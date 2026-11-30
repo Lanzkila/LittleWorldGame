@@ -20,7 +20,7 @@ Use this checklist after opening the project in a compatible Godot 4 editor.
 - [ ] Confirm there are no script parse errors or missing resources.
 - [ ] Run the main scene and confirm the island, player and HUD appear.
 
-## Stylized 3D environment — dev.12
+## Stylized 3D environment — dev.12 (headless import passed; on-device appearance pending)
 - [ ] Confirm the fetched asset script creates the local external cache and verifies every file hash.
 - [ ] Confirm Godot imports the GLTF trees, bushes, ferns, flower groups, grass, mushrooms, rocks and path pieces without missing textures or materials.
 - [ ] View the island from the default camera and verify that the grass surface renders from above with no holes or inverted faces.
@@ -76,6 +76,17 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Reopen Character Creator and confirm all choices are retained.
 - [ ] Close and relaunch the game and confirm the character appearance and name persist.
 - [ ] Open an older save and confirm migration retains wallet, inventory and world fields.
+
+## Rigged animated animal models — dev.13
+- [ ] Confirm the pinned Deer.glb, Fox.glb and ShibaInu.glb files download and pass Git blob hash verification.
+- [ ] Confirm Godot imports all three GLB models without missing skeleton, mesh, material or animation resources.
+- [ ] Confirm deer, fox and Shiba Inu appear with the correct model scale and grounded orientation in the island.
+- [ ] Inspect the imported AnimationPlayer libraries and confirm each model has an idle and walk/gallop clip.
+- [ ] Confirm each animal plays an idle clip while waiting and transitions to a locomotion clip while wandering.
+- [ ] Confirm companions transition to locomotion when following the player and return to idle when close.
+- [ ] Confirm animation transitions do not jitter, slide excessively or rotate the wrong way when changing direction.
+- [ ] Confirm animal interaction areas, nameplates, adoption, feeding and discovery continue to work with the GLB hierarchy.
+- [ ] Compare model silhouette and camera readability against the remaining procedural animals; record the remaining visual mismatch for the next art pass.
 
 ## Animal System
 - [ ] Confirm the cat, dog and rabbit appear as adoptable companions.
@@ -141,7 +152,7 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Load a dev.8/schema-5 save and confirm prior character, wallet, animal, garden, inventory and Store progress remains after schema-6 migration.
 
 ## Known prototype limitations
-NPCs use rounded procedural first-pass avatars and simple idle motion; they are not yet final rigged character models. Animal meshes also remain provisional. Dialogue is short and linear; there are no schedules, voice acting or relationship systems. Quests are one-time local objectives, not daily challenges. Achievement and quest feedback is text-based. The new stylized environment still needs a clean Godot import, visual play-through and Android performance testing.
+NPCs use rounded procedural first-pass avatars and simple idle motion; they are not yet final rigged character models. Fox, deer and Shiba Inu now use rigged Quaternius GLB assets with runtime idle/locomotion selection; cat, rabbit, chicken, squirrel and butterfly remain procedural first-pass models. Physical-device animation, scale and performance checks remain pending. Dialogue is short and linear; there are no schedules, voice acting or relationship systems. Quests are one-time local objectives, not daily challenges. Achievement and quest feedback is text-based. The new stylized environment still needs a clean Godot import, visual play-through and Android performance testing.
 
 
 ## Collection tiers — dev.10
@@ -160,7 +171,7 @@ NPCs use rounded procedural first-pass avatars and simple idle motion; they are 
 These are manual Godot/runtime checks. They are not marked complete by editing catalog files alone.
 
 
-## Android CI and release pipeline — dev.12
+## Android CI and release pipeline — dev.13
 
 - [x] Run the first signed Android build in GitHub Actions: Godot headless validation, APK export, package/version/signature verification and SHA-256 checksum passed in [run 46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960).
 - [x] Upload and download the resulting Actions artifact; its APK checksum matches the embedded `SHA256SUMS.txt` file.
