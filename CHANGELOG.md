@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **feat(world): replace flat island disc with rolling coastal terrain** ([d9fad72](https://github.com/Lanzkila/LittleWorldGame/commit/d9fad72f842e8e319834138db11dc4f409139a62)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
 - **docs(readme): prepare dev14 release instructions and status** ([8dd909f](https://github.com/Lanzkila/LittleWorldGame/commit/8dd909faf2a20a95ea5badefa4e4fdb66780ef12)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -50,9 +53,6 @@
 
 - **Document all-script GDScript compile smoke test in Fastlane** ([1ffe655](https://github.com/Lanzkila/LittleWorldGame/commit/1ffe655d9d171b5fafa00100bc9d3c2f413cba95)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **Add all-script compile smoke test to dev13 validation checklist** ([b8dde36](https://github.com/Lanzkila/LittleWorldGame/commit/b8dde36a3191f5933221939bb71de3088e2dd477)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
