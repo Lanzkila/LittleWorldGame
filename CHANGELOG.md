@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **docs(release): prepare dev17 full visual polish notes** ([b27a9c4](https://github.com/Lanzkila/LittleWorldGame/commit/b27a9c469231f653c6b45e078a7322cfb562ce7a)) — By **Lanz Magick**
+  - ➕ Added: release notes/0.1.0-dev.17.md
+
 - **fix(character): replace appearance layers without stale queued nodes** ([6ff112a](https://github.com/Lanzkila/LittleWorldGame/commit/6ff112a9928c6467ab48336bb89edde234ab3ee1)) — By **Lanz Magick**
   - ✏️ Updated: scripts/player/character_visual.gd
 
@@ -50,9 +53,6 @@
 
 - **docs(testing): add dev16 mobile performance checklist** ([2f84c91](https://github.com/Lanzkila/LittleWorldGame/commit/2f84c912397763ec7f67fdd6a7ffc15eaa781810)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
-
-- **docs(readme): describe dev16 mobile performance improvements** ([4635ba0](https://github.com/Lanzkila/LittleWorldGame/commit/4635ba03c7e8cbc60e2cc56e1a15d7e559e53d4d)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
