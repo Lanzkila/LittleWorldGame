@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Add headless compiler smoke test for every gameplay and UI script** ([6df9538](https://github.com/Lanzkila/LittleWorldGame/commit/6df95385209ccf62c6e47ae3a3b2e03641bc4cd8)) — By **Lanz Magick**
+  - ➕ Added: scripts/tests/gdscript_compile_smoke_test.gd
+
 - **Fix remaining GDScript types and match imported animal animation names** ([e70c4d2](https://github.com/Lanzkila/LittleWorldGame/commit/e70c4d2498399dfc08d8b91ca26c1510844df5d5)) — By **Lanz Magick**
   - ✏️ Updated: scripts/animals/animal_agent.gd
 
@@ -50,9 +53,6 @@
 
 - **Bump Little World to 0.1.0-dev.13** ([9db31cd](https://github.com/Lanzkila/LittleWorldGame/commit/9db31cdb0b232a345003c9a5b60020a029bc2be0)) — By **Lanz Magick**
   - ✏️ Updated: builtsrc/version.kt
-
-- **Document both nature and animated animal fetch scripts** ([84a4bc9](https://github.com/Lanzkila/LittleWorldGame/commit/84a4bc9f004af63efc805a2ec645933eea73a4a6)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
