@@ -80,6 +80,7 @@ No item above is marked as device-tested until it has actually been run in Godot
 ## Rigged animated animal models — dev.13
 - [ ] Confirm the pinned Deer.glb, Fox.glb and ShibaInu.glb files download and pass Git blob hash verification.
 - [ ] Confirm Godot imports all three GLB models without missing skeleton, mesh, material or animation resources.
+- [ ] Run `scripts/tests/animal_asset_smoke_test.gd` headlessly and confirm it finds an AnimationPlayer with clips in all three imported GLBs.
 - [ ] Confirm deer, fox and Shiba Inu appear with the correct model scale and grounded orientation in the island.
 - [ ] Inspect the imported AnimationPlayer libraries and confirm each model has an idle and walk/gallop clip.
 - [ ] Confirm each animal plays an idle clip while waiting and transitions to a locomotion clip while wandering.
