@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Set cozy stylized 3D art direction and model quality bar** ([ed03583](https://github.com/Lanzkila/LittleWorldGame/commit/ed0358338b94b516ee67617d6558f93e3b2b3e00)) — By **Lanz Magick**
+  - ✏️ Updated: docs/GAME_DESIGN.md
+
 - **Document pinned 3D asset setup in Android build** ([aa5e13d](https://github.com/Lanzkila/LittleWorldGame/commit/aa5e13de74b7ae294c7983ff540e63bf1b970153)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
 
@@ -49,9 +52,6 @@
   - ✏️ Updated: scripts/world/npc_agent.gd
 
 - **Correct grass terrain winding and importer-safe loop constants** ([90fd1da](https://github.com/Lanzkila/LittleWorldGame/commit/90fd1da844176be64abc8e0d72d3df40ab87c61f)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
-
-- **Replace island blockout with stylized nature assets and organic scenery** ([431ad49](https://github.com/Lanzkila/LittleWorldGame/commit/431ad49507551536dc4fb38eb685a3195ed3dcf8)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
