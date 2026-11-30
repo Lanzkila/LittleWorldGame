@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **docs(roadmap): track dev16 mobile rendering optimization** ([2005aef](https://github.com/Lanzkila/LittleWorldGame/commit/2005aefb1f3dca53ad0b141e4e381aa424423358)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
+- **docs(testing): add dev16 mobile performance checklist** ([2f84c91](https://github.com/Lanzkila/LittleWorldGame/commit/2f84c912397763ec7f67fdd6a7ffc15eaa781810)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
 - **docs(readme): describe dev16 mobile performance improvements** ([4635ba0](https://github.com/Lanzkila/LittleWorldGame/commit/4635ba03c7e8cbc60e2cc56e1a15d7e559e53d4d)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -51,12 +57,6 @@
 
 - **chore(version): sync Android export preset to dev15** ([500bdc5](https://github.com/Lanzkila/LittleWorldGame/commit/500bdc5df1f171d4a157f5a6f6c77827a2886962)) — By **Lanz Magick**
   - ✏️ Updated: export_presets.cfg
-
-- **chore(version): sync Godot project to dev15** ([06ad583](https://github.com/Lanzkila/LittleWorldGame/commit/06ad5839726fba90cc9485f5258012a2c90b1d62)) — By **Lanz Magick**
-  - ✏️ Updated: project.godot
-
-- **chore(version): bump Little World to 0.1.0-dev.15** ([27c357a](https://github.com/Lanzkila/LittleWorldGame/commit/27c357a0697fbd6dcbc500e7224e92ffeb6b7298)) — By **Lanz Magick**
-  - ✏️ Updated: builtsrc/version.kt
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
