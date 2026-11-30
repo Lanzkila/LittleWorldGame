@@ -8,6 +8,8 @@ const GRASS_COLOR := Color(0.27, 0.48, 0.29)
 const TREE_COLOR := Color(0.13, 0.34, 0.21)
 const HIGHLIGHT_COLOR := Color(0.42, 0.63, 0.34)
 const BEACON_COLOR := Color(0.38, 0.82, 0.91)
+const NATURE_ASSET_ROOT: String = "res://assets/external/quaternius/stylized_nature/"
+const TREE_MODELS: Array[String] = ["CommonTree_1", "Birch_1", "CherryBlossom_1"]
 
 func _ready() -> void:
     _create_island_silhouette()
@@ -17,36 +19,34 @@ func _ready() -> void:
     _create_distant_label()
 
 func _create_island_silhouette() -> void:
+    # An oval floating landform reads as a natural island from the main shore.
     var lower_cliff := MeshInstance3D.new()
-    var cliff_mesh := CylinderMesh.new()
-    cliff_mesh.top_radius = 11.5
-    cliff_mesh.bottom_radius = 15.5
-    cliff_mesh.height = 10.0
-    cliff_mesh.radial_segments = 48
+    var cliff_mesh := SphereMesh.new()
+    cliff_mesh.radius = 0.5
+    cliff_mesh.height = 1.0
     lower_cliff.mesh = cliff_mesh
-    lower_cliff.position.y = 4.75
+    lower_cliff.scale = Vector3(15.5, 10.0, 15.5)
+    lower_cliff.position.y = 5.0
     lower_cliff.material_override = _make_material(CLIFF_COLOR, 0.96)
     add_child(lower_cliff)
 
     var upper_rock := MeshInstance3D.new()
-    var upper_mesh := CylinderMesh.new()
-    upper_mesh.top_radius = 11.4
-    upper_mesh.bottom_radius = 11.8
-    upper_mesh.height = 0.8
-    upper_mesh.radial_segments = 48
+    var upper_mesh := SphereMesh.new()
+    upper_mesh.radius = 0.5
+    upper_mesh.height = 1.0
     upper_rock.mesh = upper_mesh
-    upper_rock.position.y = 10.15
+    upper_rock.scale = Vector3(11.8, 1.0, 11.8)
+    upper_rock.position.y = 9.55
     upper_rock.material_override = _make_material(ROCK_COLOR, 1.0)
     add_child(upper_rock)
 
     var grass_cap := MeshInstance3D.new()
-    var grass_mesh := CylinderMesh.new()
-    grass_mesh.top_radius = 10.7
-    grass_mesh.bottom_radius = 11.4
-    grass_mesh.height = 0.55
-    grass_mesh.radial_segments = 48
+    var grass_mesh := SphereMesh.new()
+    grass_mesh.radius = 0.5
+    grass_mesh.height = 1.0
     grass_cap.mesh = grass_mesh
-    grass_cap.position.y = 10.8
+    grass_cap.scale = Vector3(11.0, 0.42, 11.0)
+    grass_cap.position.y = 10.35
     grass_cap.material_override = _make_material(GRASS_COLOR, 1.0)
     add_child(grass_cap)
 
@@ -76,22 +76,21 @@ func _create_cliff_rocks() -> void:
 
 func _create_hill() -> void:
     var hill := MeshInstance3D.new()
-    var hill_mesh := CylinderMesh.new()
-    hill_mesh.top_radius = 0.25
-    hill_mesh.bottom_radius = 7.2
-    hill_mesh.height = 8.5
-    hill_mesh.radial_segments = 32
+    var hill_mesh := SphereMesh.new()
+    hill_mesh.radius = 0.5
+    hill_mesh.height = 1.0
     hill.mesh = hill_mesh
-    hill.position = Vector3(0.0, 15.25, -0.5)
+    hill.scale = Vector3(7.4, 4.4, 7.4)
+    hill.position = Vector3(0.0, 13.0, -0.5)
     hill.material_override = _make_material(HIGHLIGHT_COLOR, 1.0)
     add_child(hill)
 
     var summit := MeshInstance3D.new()
     var summit_mesh := SphereMesh.new()
     summit_mesh.radius = 1.25
-    summit_mesh.height = 2.2
+    summit_mesh.height = 1.8
     summit.mesh = summit_mesh
-    summit.position = Vector3(0.0, 19.1, -0.5)
+    summit.position = Vector3(0.0, 15.8, -0.5)
     summit.material_override = _make_material(GRASS_COLOR, 1.0)
     add_child(summit)
 
@@ -108,29 +107,22 @@ func _create_tree_line() -> void:
     for index in tree_positions.size():
         var point := tree_positions[index]
         var height := 3.0 + float(index % 3) * 0.45
-        _create_distant_tree(Vector3(point.x, 10.95, point.y), height)
+        _create_distant_tree(Vector3(point.x, 10.55, point.y), height, index)
 
-func _create_distant_tree(origin: Vector3, height: float) -> void:
-    var trunk := MeshInstance3D.new()
-    var trunk_mesh := CylinderMesh.new()
-    trunk_mesh.top_radius = 0.10
-    trunk_mesh.bottom_radius = 0.18
-    trunk_mesh.height = height * 0.48
-    trunk.mesh = trunk_mesh
-    trunk.position = origin + Vector3(0.0, height * 0.24, 0.0)
-    trunk.material_override = _make_material(CLIFF_COLOR, 1.0)
-    add_child(trunk)
+func _create_distant_tree(origin: Vector3, height: float, tree_index: int) -> void:
+    var model_name: String = TREE_MODELS[tree_index % TREE_MODELS.size()]
+    var model_scene := ResourceLoader.load(NATURE_ASSET_ROOT + model_name + ".gltf") as PackedScene
+    if model_scene == null:
+        push_warning("Missing distant-island tree asset: " + model_name)
+        return
 
-    var foliage := MeshInstance3D.new()
-    var foliage_mesh := CylinderMesh.new()
-    foliage_mesh.top_radius = 0.0
-    foliage_mesh.bottom_radius = height * 0.25
-    foliage_mesh.height = height * 0.72
-    foliage_mesh.radial_segments = 8
-    foliage.mesh = foliage_mesh
-    foliage.position = origin + Vector3(0.0, height * 0.68, 0.0)
-    foliage.material_override = _make_material(TREE_COLOR, 1.0)
-    add_child(foliage)
+    var tree := model_scene.instantiate() as Node3D
+    if tree == null:
+        return
+    tree.position = origin
+    tree.scale = Vector3.ONE * (height / 7.0)
+    tree.rotation.y = float(tree_index) * 0.82
+    add_child(tree)
 
 func _create_locked_beacon() -> void:
     var beacon := MeshInstance3D.new()
