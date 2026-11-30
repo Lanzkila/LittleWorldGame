@@ -75,7 +75,7 @@ Validation note: The dev.16 headless world startup check passed with 10 MultiMes
 - [ ] Verify each model's camera-facing direction, ground contact, size, animation playback and gameplay interactions in the Android build.
 - [ ] Measure frame pacing, RAM, heat and storage impact on the target phone.
 
-Validation note: Actions run [46528889619](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46528889619) passed all eight pinned model SHA-256 checks, Godot 4.7.2 model imports, idle/walk clip smoke tests, 14 GDScript compiles, main-island startup with 10 MultiMesh batches / 166 static instances / ConcavePolygonShape3D terrain collider, signed Android APK export and signature verification. The test APK was uploaded as an Actions artifact only; the actual prerelease is published separately. Physical-device visual and performance checks remain open.
+Validation note: The artifact-only test in [Actions run 46528889619](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46528889619) and final signed prerelease build in [Actions run 46529333064](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46529333064) both passed all eight pinned model SHA-256 checks, Godot 4.7.2 imports, idle/walk smoke tests, 14 GDScript compiles, main-island startup with 10 MultiMesh batches / 166 static instances / ConcavePolygonShape3D terrain collider, APK export and signature verification. [Pre-release v0.1.0-dev.18](https://github.com/Lanzkila/LittleWorldGame/releases/tag/v0.1.0-dev.18) is published with the APK and SHA256SUMS.txt. Physical-device appearance and performance checks remain open.
 
 ## Phase 2 — Character creator
 
