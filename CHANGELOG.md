@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Use rigged animated GLB animals for dog fox and deer** ([2318507](https://github.com/Lanzkila/LittleWorldGame/commit/23185074223fb36e3567e143977257700c6a6985)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/animals/animal_agent.gd
+
 - **Fetch pinned animated animals before Godot model import** ([222e9b4](https://github.com/Lanzkila/LittleWorldGame/commit/222e9b40164b4b33bb75152a21af69a375c2b3f2)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
 
@@ -50,9 +53,6 @@
 
 - **Document Quaternius CC0 environment asset credits** ([3726574](https://github.com/Lanzkila/LittleWorldGame/commit/3726574dcc85495044f3e665015624b9f7c62a7c)) — By **Lanz Magick**
   - ➕ Added: docs/ASSET_CREDITS.md
-
-- **Bump Little World to 0.1.0-dev.12** ([6d9369e](https://github.com/Lanzkila/LittleWorldGame/commit/6d9369e28c1310cd5967a94d73a423c5c5f7d098)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
