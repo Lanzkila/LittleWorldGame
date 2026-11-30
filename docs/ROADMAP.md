@@ -59,6 +59,8 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 - [x] Assign collection tiers to every animal species and display them in My Animals and the animal collection.
 - [ ] Validate animal collisions, wandering, adoption and save restoration in Godot.
 - [x] Replace the deer, fox and dog procedural meshes with pinned Quaternius rigged GLB models and select idle/locomotion animations at runtime.
+- [x] Verify Deer, Fox and Shiba Inu GLB imports and their AnimationPlayer clips in a headless smoke test.
+- [x] Compile all 14 gameplay/UI GDScripts during strict CI validation so parser errors block an Android build.
 - [ ] Replace remaining cat, rabbit, chicken, squirrel and butterfly placeholders with cohesive final models.
 - [ ] Verify animal animation clip names, scale, facing, collisions and performance in the Android build.
 - [ ] Add richer habitat behaviour and species-specific interactions.
@@ -120,11 +122,11 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 - [x] Add the versioned Android export preset, two-secret keystore workflow, Fastlane lanes and Ruby/Kotlin version synchronization.
 - [x] Run the first GitHub Actions Android build and verify its APK artifact/signature.
 - [x] Re-run the stylized-art dev.12 build, verify the pinned assets and APK signature, and confirm artifact-only publishing does not create a GitHub Release.
-- [ ] Build dev.13 with the new rigged deer, fox and Shiba Inu GLBs; verify import, animation availability, APK signature and artifact-only publishing.
+- [x] Build dev.13 with the new rigged deer, fox and Shiba Inu GLBs; verify import, animation availability, all 14 GDScripts, APK signature and artifact-only publishing in run [46450166373](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46450166373).
 - [ ] Install and test the signed APK on a real Android device.
 - [ ] Windows/PC export validation.
 
-**Build pipeline note:** The first signed Android APK for `0.1.0-dev.11` was exported and verified in run [46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960). The stylized-art update `0.1.0-dev.12` also passed pinned asset hash checks, Godot 4.7.2 headless import, signed APK export, package/version/signature verification and artifact upload in run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892). The artifact-only guard skipped GitHub Release publishing. Physical-device visuals, interactive gameplay and performance checks remain open; Part 2 stays blocked.
+**Build pipeline note:** The first signed Android APK for `0.1.0-dev.11` was exported and verified in run [46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960). The stylized-art update `0.1.0-dev.12` passed pinned nature-asset hash checks, Godot 4.7.2 headless import, signed APK export, package/version/signature verification and artifact upload in run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892). The rigged-animal update `0.1.0-dev.13` passed strict GDScript compilation, animated GLB smoke tests, signed APK export, package/version/signature verification and artifact upload in run [46450166373](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46450166373); its GitHub Release step was skipped. Physical-device visuals, in-game animation playback, interactive gameplay and performance checks remain open; Part 2 stays blocked.
 
 ## Part 1 completion gate
 
