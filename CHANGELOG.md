@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **feat(animals): add species details and procedural idle motion** ([e23c774](https://github.com/Lanzkila/LittleWorldGame/commit/e23c7740841a52ee7624e80bbd58024867a98554)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/animals/animal_agent.gd
+
 - **feat(npc): give Mira and Kai distinct island-life outfits** ([5cc419e](https://github.com/Lanzkila/LittleWorldGame/commit/5cc419edf7c7ee82c1230e9bf46c2b95d824350a)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/npc_agent.gd
 
@@ -50,9 +53,6 @@
 
 - **docs(release): prepare Little World dev16 performance polish notes** ([46ed228](https://github.com/Lanzkila/LittleWorldGame/commit/46ed22815d7a2651dcb6408fb523775225da44c4)) — By **Lanz Magick**
   - ➕ Added: release notes/0.1.0-dev.16.md
-
-- **perf(world): cache terrain ring vertices and keep batched scenery stable** ([ef64859](https://github.com/Lanzkila/LittleWorldGame/commit/ef6485955ca2221b4381f1f7ccb7582d987dbac9)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
