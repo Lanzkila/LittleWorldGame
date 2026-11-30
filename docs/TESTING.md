@@ -174,6 +174,21 @@ NPCs use rounded procedural first-pass avatars and simple idle motion; they are 
 These are manual Godot/runtime checks. They are not marked complete by editing catalog files alone.
 
 
+## Mobile rendering performance and visual polish — dev.16
+
+- [ ] Confirm the world performance smoke test reports at least eight MultiMesh batches and at least 100 batched nature instances.
+- [ ] Confirm the terrain uses a separate low-resolution ConcavePolygonShape3D collider and the player can walk across slopes without sinking, bouncing or snagging.
+- [ ] Confirm trees and rocks still block the player after their visible meshes move into MultiMesh batches.
+- [ ] Confirm static vegetation keeps its imported meshes/materials and no prop is missing, duplicated, floating or incorrectly rotated.
+- [ ] Confirm terrain and cliff normals render smoothly without holes, dark seams or inverted faces.
+- [ ] Check water movement and shoreline foam for flicker or visible stepping after reducing plane subdivisions.
+- [ ] On an Android phone, compare average FPS, frame-time spikes, startup time, RAM and temperature with dev.15 in the same location and camera angle.
+- [ ] Test movement around the full island edge, near the dense forest, cabin, rocks, NPCs and animal groups; verify no abrupt vegetation pop-out.
+- [ ] Confirm touch controls, player/NPC/animal animations, interaction prompts, collision, saving and offline operation still work.
+
+These device checks remain open until the APK has been installed and measured on physical hardware. A successful headless build is not an FPS benchmark.
+
+
 ## Android CI and release pipeline — dev.13
 
 - [x] Run the first signed Android build in GitHub Actions: Godot headless validation, APK export, package/version/signature verification and SHA-256 checksum passed in [run 46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960).
