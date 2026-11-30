@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Add headless smoke test for imported animated animal GLBs** ([4247efd](https://github.com/Lanzkila/LittleWorldGame/commit/4247efd207fb19f5630971928524c6efbeb66d12)) — By **Lanz Magick**
+  - ➕ Added: scripts/tests/animal_asset_smoke_test.gd
+
 - **Fail Android validation on Godot script errors and smoke test animal rigs** ([15151fe](https://github.com/Lanzkila/LittleWorldGame/commit/15151fe31bed46de2e6144d9e70b5e479f7d5781)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
 
@@ -50,9 +53,6 @@
 
 - **Document the rigged animal model pack and fetch script** ([0be379d](https://github.com/Lanzkila/LittleWorldGame/commit/0be379d8bf8d7141819874baba02d316134d146b)) — By **Lanz Magick**
   - ✏️ Updated: README.md
-
-- **Credit Quaternius animated animal models and CC0 source** ([1974331](https://github.com/Lanzkila/LittleWorldGame/commit/19743315b73d15080d864caeadc096eefa28959d)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ASSET_CREDITS.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
