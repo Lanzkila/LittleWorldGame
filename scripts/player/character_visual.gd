@@ -30,10 +30,43 @@ const BOTTOM_COLORS: Dictionary = {
 var _parts: Dictionary = {}
 var _hair_root: Node3D
 var _accessory_root: Node3D
+var _animation_clock: float = 0.0
+var _movement_weight: float = 0.0
 
 func _ready() -> void:
     _build_base_character()
     apply_appearance(SaveManager.get_character_appearance())
+
+
+func set_movement_speed(speed: float) -> void:
+    _movement_weight = clampf(speed / 4.6, 0.0, 1.0)
+
+
+func _process(delta: float) -> void:
+    _animation_clock += delta
+    var swing := sin(_animation_clock * 8.2) * 0.52 * _movement_weight
+    var idle_breath := sin(_animation_clock * 2.6) * 0.018
+
+    var torso: MeshInstance3D = _parts.get("torso")
+    if is_instance_valid(torso):
+        torso.position.y = 1.08 + idle_breath
+
+    var left_arm: MeshInstance3D = _parts.get("left_arm")
+    var right_arm: MeshInstance3D = _parts.get("right_arm")
+    var left_leg: MeshInstance3D = _parts.get("left_leg")
+    var right_leg: MeshInstance3D = _parts.get("right_leg")
+    if is_instance_valid(left_arm):
+        left_arm.rotation.x = -0.06 + swing
+    if is_instance_valid(right_arm):
+        right_arm.rotation.x = -0.06 - swing
+    if is_instance_valid(left_leg):
+        left_leg.rotation.x = -swing * 0.66
+    if is_instance_valid(right_leg):
+        right_leg.rotation.x = swing * 0.66
+
+    var head: MeshInstance3D = _parts.get("head")
+    if is_instance_valid(head):
+        head.rotation.z = sin(_animation_clock * 1.15) * 0.012
 
 func apply_appearance(appearance: Dictionary) -> void:
     var skin_id := str(appearance.get("skin_tone", "warm"))
@@ -66,8 +99,8 @@ func apply_appearance(appearance: Dictionary) -> void:
 
 func _build_base_character() -> void:
     var torso_mesh := CapsuleMesh.new()
-    torso_mesh.radius = 0.32
-    torso_mesh.height = 0.92
+    torso_mesh.radius = 0.36
+    torso_mesh.height = 0.98
     _parts["torso"] = _add_part(self, "Torso", torso_mesh, Vector3(0.0, 1.08, 0.0), Color.WHITE)
 
     var neck_mesh := CylinderMesh.new()
@@ -77,28 +110,28 @@ func _build_base_character() -> void:
     _parts["neck"] = _add_part(self, "Neck", neck_mesh, Vector3(0.0, 1.59, 0.0), Color.WHITE)
 
     var head_mesh := SphereMesh.new()
-    head_mesh.radius = 0.36
-    head_mesh.height = 0.72
-    _parts["head"] = _add_part(self, "Head", head_mesh, Vector3(0.0, 1.91, 0.0), Color.WHITE)
+    head_mesh.radius = 0.42
+    head_mesh.height = 0.86
+    _parts["head"] = _add_part(self, "Head", head_mesh, Vector3(0.0, 1.93, 0.0), Color.WHITE)
 
     var arm_mesh_left := CapsuleMesh.new()
-    arm_mesh_left.radius = 0.12
-    arm_mesh_left.height = 0.72
-    _parts["left_arm"] = _add_part(self, "LeftArm", arm_mesh_left, Vector3(-0.43, 1.08, 0.0), Color.WHITE, Vector3(0.0, 0.0, -0.16))
+    arm_mesh_left.radius = 0.145
+    arm_mesh_left.height = 0.78
+    _parts["left_arm"] = _add_part(self, "LeftArm", arm_mesh_left, Vector3(-0.46, 1.08, 0.0), Color.WHITE, Vector3(0.0, 0.0, -0.16))
 
     var arm_mesh_right := CapsuleMesh.new()
-    arm_mesh_right.radius = 0.12
-    arm_mesh_right.height = 0.72
-    _parts["right_arm"] = _add_part(self, "RightArm", arm_mesh_right, Vector3(0.43, 1.08, 0.0), Color.WHITE, Vector3(0.0, 0.0, 0.16))
+    arm_mesh_right.radius = 0.145
+    arm_mesh_right.height = 0.78
+    _parts["right_arm"] = _add_part(self, "RightArm", arm_mesh_right, Vector3(0.46, 1.08, 0.0), Color.WHITE, Vector3(0.0, 0.0, 0.16))
 
     var leg_mesh_left := CapsuleMesh.new()
-    leg_mesh_left.radius = 0.14
-    leg_mesh_left.height = 0.70
+    leg_mesh_left.radius = 0.16
+    leg_mesh_left.height = 0.74
     _parts["left_leg"] = _add_part(self, "LeftLeg", leg_mesh_left, Vector3(-0.17, 0.39, 0.0), Color.WHITE)
 
     var leg_mesh_right := CapsuleMesh.new()
-    leg_mesh_right.radius = 0.14
-    leg_mesh_right.height = 0.70
+    leg_mesh_right.radius = 0.16
+    leg_mesh_right.height = 0.74
     _parts["right_leg"] = _add_part(self, "RightLeg", leg_mesh_right, Vector3(0.17, 0.39, 0.0), Color.WHITE)
 
     var shoe_mesh_left := SphereMesh.new()
@@ -116,24 +149,54 @@ func _build_base_character() -> void:
     _parts["right_shoe"] = right_shoe
 
     var eye_white_mesh_left := SphereMesh.new()
-    eye_white_mesh_left.radius = 0.055
-    eye_white_mesh_left.height = 0.11
-    _parts["left_eye_white"] = _add_part(self, "LeftEyeWhite", eye_white_mesh_left, Vector3(-0.13, 1.94, -0.315), Color.WHITE)
+    eye_white_mesh_left.radius = 0.061
+    eye_white_mesh_left.height = 0.12
+    _parts["left_eye_white"] = _add_part(self, "LeftEyeWhite", eye_white_mesh_left, Vector3(-0.145, 1.99, -0.365), Color.WHITE)
 
     var eye_white_mesh_right := SphereMesh.new()
-    eye_white_mesh_right.radius = 0.055
-    eye_white_mesh_right.height = 0.11
-    _parts["right_eye_white"] = _add_part(self, "RightEyeWhite", eye_white_mesh_right, Vector3(0.13, 1.94, -0.315), Color.WHITE)
+    eye_white_mesh_right.radius = 0.061
+    eye_white_mesh_right.height = 0.12
+    _parts["right_eye_white"] = _add_part(self, "RightEyeWhite", eye_white_mesh_right, Vector3(0.145, 1.99, -0.365), Color.WHITE)
 
     var pupil_mesh_left := SphereMesh.new()
-    pupil_mesh_left.radius = 0.027
-    pupil_mesh_left.height = 0.054
-    _parts["left_pupil"] = _add_part(self, "LeftPupil", pupil_mesh_left, Vector3(-0.13, 1.94, -0.362), Color.WHITE)
+    pupil_mesh_left.radius = 0.032
+    pupil_mesh_left.height = 0.064
+    _parts["left_pupil"] = _add_part(self, "LeftPupil", pupil_mesh_left, Vector3(-0.145, 1.99, -0.414), Color.WHITE)
 
     var pupil_mesh_right := SphereMesh.new()
-    pupil_mesh_right.radius = 0.027
-    pupil_mesh_right.height = 0.054
-    _parts["right_pupil"] = _add_part(self, "RightPupil", pupil_mesh_right, Vector3(0.13, 1.94, -0.362), Color.WHITE)
+    pupil_mesh_right.radius = 0.032
+    pupil_mesh_right.height = 0.064
+    _parts["right_pupil"] = _add_part(self, "RightPupil", pupil_mesh_right, Vector3(0.145, 1.99, -0.414), Color.WHITE)
+
+    var highlight_mesh := SphereMesh.new()
+    highlight_mesh.radius = 0.014
+    highlight_mesh.height = 0.028
+    _add_part(self, "EyeHighlightLeft", highlight_mesh, Vector3(-0.159, 2.012, -0.444), Color.WHITE)
+    _add_part(self, "EyeHighlightRight", highlight_mesh, Vector3(0.131, 2.012, -0.444), Color.WHITE)
+
+    var cheek_mesh := SphereMesh.new()
+    cheek_mesh.radius = 0.5
+    cheek_mesh.height = 1.0
+    var left_cheek := _add_part(self, "LeftCheek", cheek_mesh, Vector3(-0.255, 1.80, -0.315), Color(0.94, 0.48, 0.44))
+    left_cheek.scale = Vector3(0.15, 0.075, 0.045)
+    var right_cheek := _add_part(self, "RightCheek", cheek_mesh, Vector3(0.255, 1.80, -0.315), Color(0.94, 0.48, 0.44))
+    right_cheek.scale = Vector3(0.15, 0.075, 0.045)
+
+    var eyebrow_mesh := CapsuleMesh.new()
+    eyebrow_mesh.radius = 0.026
+    eyebrow_mesh.height = 0.14
+    _add_part(self, "LeftEyebrow", eyebrow_mesh, Vector3(-0.145, 2.105, -0.36), Color(0.20, 0.13, 0.10), Vector3(0.0, 0.0, -0.12))
+    _add_part(self, "RightEyebrow", eyebrow_mesh, Vector3(0.145, 2.105, -0.36), Color(0.20, 0.13, 0.10), Vector3(0.0, 0.0, 0.12))
+
+    var nose_mesh := SphereMesh.new()
+    nose_mesh.radius = 0.038
+    nose_mesh.height = 0.065
+    _add_part(self, "Nose", nose_mesh, Vector3(0.0, 1.82, -0.405), Color(0.88, 0.61, 0.48))
+
+    var mouth_mesh := CapsuleMesh.new()
+    mouth_mesh.radius = 0.022
+    mouth_mesh.height = 0.11
+    _add_part(self, "Smile", mouth_mesh, Vector3(0.0, 1.705, -0.385), Color(0.35, 0.17, 0.15), Vector3(0.0, 0.0, PI * 0.5))
 
 func _build_hair(style: String, color: Color) -> void:
     if is_instance_valid(_hair_root):
@@ -144,9 +207,9 @@ func _build_hair(style: String, color: Color) -> void:
     add_child(_hair_root)
 
     var crown_mesh := SphereMesh.new()
-    crown_mesh.radius = 0.37
-    crown_mesh.height = 0.38
-    _add_part(_hair_root, "HairCap", crown_mesh, Vector3(0.0, 2.20, 0.02), color)
+    crown_mesh.radius = 0.405
+    crown_mesh.height = 0.43
+    _add_part(_hair_root, "HairCap", crown_mesh, Vector3(0.0, 2.22, 0.015), color)
 
     match style:
         "bob":
@@ -287,5 +350,6 @@ func _add_part(
 func _make_material(color: Color) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
     material.albedo_color = color
-    material.roughness = 0.82
+    material.roughness = 0.76
+    material.metallic = 0.0
     return material
