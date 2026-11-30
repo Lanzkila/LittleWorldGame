@@ -2,12 +2,17 @@
 
 Use this checklist after opening the project in a compatible Godot 4 editor.
 
-## Intro and launch screen
-- [ ] Confirm the illustrated Little World title screen appears before the island.
-- [ ] Press a keyboard key and confirm the main island opens exactly once.
-- [ ] Click or press a controller button and confirm the main island opens.
-- [ ] Tap the screen on Android and confirm the main island opens without requiring a keyboard.
-- [ ] Confirm the intro artwork fills both phone and desktop aspect ratios without exposing empty borders.
+## Intro and main menu
+- [ ] Confirm the illustrated Press to Play screen appears before the main menu.
+- [ ] Press the button, a keyboard key, a mouse click, controller button or touchscreen and confirm the main menu opens exactly once.
+- [ ] Confirm New Game starts a clean island on the first run when no save exists.
+- [ ] Confirm Continue is disabled when no previous game save exists and enabled when a saved journey exists.
+- [ ] Confirm Continue loads the existing character, wallet, inventory, animals, garden, quests and world progress.
+- [ ] Choose New Game when a save exists, cancel the confirmation and confirm the old save remains intact.
+- [ ] Confirm New Game after accepting the warning resets gameplay progress while retaining volume and language settings.
+- [ ] Change Master volume in the menu Settings screen and confirm it remains after relaunch.
+- [ ] Confirm Exit closes the game cleanly.
+- [ ] Confirm splash and menu artwork fill phone and desktop aspect ratios without exposing empty borders.
 
 ## Project startup
 - [ ] Import the repository using `project.godot`.

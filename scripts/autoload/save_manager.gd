@@ -14,6 +14,7 @@ const QUEST_CATALOG_PATH: String = "res://data/catalogs/quests.json"
 const ACHIEVEMENT_CATALOG_PATH: String = "res://data/catalogs/achievements.json"
 const DEFAULT_DATA: Dictionary = {
     "schema_version": 6,
+    "game_started": false,
     "profile": {"display_name": "Island Friend"},
     "character": {
         "display_name": "Island Friend",
@@ -89,6 +90,7 @@ const CHARACTER_OPTIONS: Dictionary = {
 const MAX_COMPANIONS: int = 12
 
 var data: Dictionary = {}
+var has_existing_save: bool = false
 var _plant_definitions: Dictionary = {}
 var _animal_definitions: Dictionary = {}
 var _tier_definitions: Dictionary = {}
@@ -207,7 +209,7 @@ func _read_json_catalog(path: String) -> Dictionary:
 
 func load_game() -> void:
     if not FileAccess.file_exists(SAVE_PATH):
-        save_game()
+        has_existing_save = false
         return
 
     var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
@@ -216,15 +218,21 @@ func load_game() -> void:
         return
 
     var parsed: Variant = JSON.parse_string(file.get_as_text())
+    var migrated_save_marker := false
     if parsed is Dictionary:
         data = parsed
+        if not data.has("game_started"):
+            data["game_started"] = true
+            migrated_save_marker = true
+        has_existing_save = bool(data.get("game_started", false))
     else:
         push_warning("Little World save is invalid. Using default data.")
         data = DEFAULT_DATA.duplicate(true)
+        has_existing_save = false
 
     var previous_schema := int(data.get("schema_version", 0))
     _ensure_required_sections()
-    if previous_schema < 6:
+    if previous_schema < 6 or migrated_save_marker:
         save_game()
     wallet_changed.emit(get_coin(), get_diamond())
 
@@ -1052,12 +1060,25 @@ func purchase_store_item(item_id: String) -> bool:
     wallet_changed.emit(get_coin(), get_diamond())
     return true
 
+func start_new_game() -> void:
+    var saved_settings: Dictionary = DEFAULT_DATA["settings"].duplicate(true)
+    var current_settings: Variant = data.get("settings", {})
+    if current_settings is Dictionary:
+        saved_settings = current_settings.duplicate(true)
+
+    data = DEFAULT_DATA.duplicate(true)
+    data["settings"] = saved_settings
+    data["game_started"] = true
+    save_game()
+    wallet_changed.emit(get_coin(), get_diamond())
+
 func save_game() -> void:
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
         push_error("Little World could not write its local save file.")
         return
     file.store_string(JSON.stringify(data, "\t"))
+    has_existing_save = bool(data.get("game_started", false))
 
 func get_coin() -> int:
     var wallet: Dictionary = data.get("wallet", {})
