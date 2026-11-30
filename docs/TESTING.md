@@ -148,6 +148,9 @@ These are manual Godot/runtime checks. They are not marked complete by editing c
 
 ## Android CI and release pipeline — dev.11
 
+- [x] Run the first signed Android build in GitHub Actions: Godot headless validation, APK export, package/version/signature verification and SHA-256 checksum passed in [run 46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960).
+- [x] Upload and download the resulting Actions artifact; its APK checksum matches the embedded `SHA256SUMS.txt` file.
+- [ ] Re-run the artifact-only trigger after the release-flag guard fix and confirm it does not create/update a GitHub Release. The first test-trigger run exposed an override bug and unexpectedly published `v0.1.0-dev.11`.
 - [ ] Run `ruby scripts/build/version.rb --check` and confirm the Kotlin version source matches `project.godot`, `export_presets.cfg` and README.
 - [ ] Run `bundle exec fastlane android validate` and confirm Godot imports the project without parser or resource errors.
 - [ ] Open **Actions → Little World Android Build → Run workflow** and confirm the form shows Publish Release, Release Channel and optional Run Title.
@@ -155,7 +158,7 @@ These are manual Godot/runtime checks. They are not marked complete by editing c
 - [ ] Confirm a channel mismatch stops before keystore preparation or APK export.
 - [ ] Run once with Publish Release disabled; confirm the signed APK still uploads as an Actions artifact and no GitHub Release is created/updated.
 - [ ] Confirm Run Title changes only the Actions run-list title.
-- [ ] Run the GitHub Actions workflow with both signing secrets configured.
+- [x] Run the GitHub Actions workflow with both signing secrets configured.
 - [ ] Confirm push-triggered builds follow `version.kt` and publish the matching channel automatically.
 - [ ] Update only `.github/triggers/prerelease.trigger` with a dev/beta/rc version and confirm an automatic Pre-release build starts.
 - [ ] Update only `.github/triggers/release.trigger` with a stable version and confirm an automatic Stable build starts.
@@ -163,9 +166,9 @@ These are manual Godot/runtime checks. They are not marked complete by editing c
 - [ ] Confirm changing both explicit channel trigger files in one push is rejected.
 - [ ] Confirm the separate Auto Changelog workflow updates `CHANGELOG.md` after project commits, grouped by Malaysia date, without starting an Android build.
 - [ ] Confirm changelog-only and trigger-only commits are excluded from automatic changelog history.
-- [ ] Confirm the workflow discovers the private-key alias from the supplied keystore and creates a signed APK without requiring additional signing secrets.
-- [ ] Confirm the APK package is `com.lanzkila.littleworld` and its version matches `builtsrc/version.kt`.
-- [ ] Confirm `apksigner verify` succeeds and the SHA-256 checksum matches the downloaded artifact.
+- [x] Confirm the workflow discovers the private-key alias from the supplied keystore and creates a signed APK without requiring additional signing secrets.
+- [x] Confirm the APK package is `com.lanzkila.littleworld` and its version matches `builtsrc/version.kt`.
+- [x] Confirm `apksigner verify` succeeds and the SHA-256 checksum matches the downloaded artifact.
 - [ ] Download the artifact from GitHub Actions and install the APK on a physical Android device.
 - [ ] Confirm the app launches, saves locally, responds to touch controls and can be used offline.
 
