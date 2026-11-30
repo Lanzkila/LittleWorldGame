@@ -15,9 +15,9 @@ The game is split into local modules:
 - **Player:** movement, appearance and character state.
 - **Animals:** wildlife, companions, needs and habitat behaviours.
 - **Farming:** interactive plots, seed selection, crop growth, watering and harvest.
-- **Items:** reusable definitions for clothing, furniture, seeds, tools and decorations.
-- **Inventory and Store:** owned items, produce, crafted goods, prices, purchase validation and equip/use actions.
-- **Economy:** Coin and Diamond balance changes.
+- **Items:** data-driven definitions for clothing, furniture, seeds, tools, supplies, produce and crafted goods.
+- **Inventory and Store:** owned-item views, category filters, prices, purchase confirmation and ownership validation.
+- **Economy:** local Coin and Diamond balance changes and activity rewards.
 - **SaveManager:** versioned local save data in `user://little_world_save.json`.
 
 Gameplay systems should not call a remote API. Content definitions should be data-driven so adding an item does not require rewriting the Store.
@@ -26,7 +26,9 @@ Gameplay systems should not call a remote API. Content definitions should be dat
 
 The save is stored in the app's user-data directory. The save format includes a schema version so future updates can migrate old saves safely.
 
-SaveManager currently persists character appearance and name, wallet balances, companion records, wildlife discoveries, animal-care supplies, seed/produce/crafted-item counts, garden plot states and the selected seed. Schema version 4 adds inventory counts and garden state while retaining existing profile, character, wallet, animal, supply, world and settings fields. Older saves are filled with missing defaults instead of being replaced wholesale.
+SaveManager persists character appearance and name, wallet balances, companion records, wildlife discoveries, animal-care supplies, seed/produce/crafted-item counts, garden plot states, selected seed, owned wardrobe items, furniture and tools. Schema version 5 adds the item-category support while retaining existing profile, character, wallet, animal, supply, garden, world and settings fields. Older saves receive missing defaults instead of being replaced wholesale.
+
+Coin rewards are local: harvesting adds two Coins for each produce unit collected. A first-time wildlife discovery adds one Diamond. Repeated observations do not grant repeat Diamond rewards. Store purchases subtract the listed earned currency and add the owned item or stack quantity in the same local transaction.
 
 The offline-only game has no authoritative server-side anti-cheat. This is acceptable for the intended single-player experience.
 
@@ -41,6 +43,9 @@ Catalog files live in `data/catalogs/`:
 - `plants.json`
 - `store.json`
 - `recipes.json`
+- `items.json`
+
+`items.json` defines display names, categories, preview colours, descriptions and the save-data source used to count owned items. `store.json` lists fixed, local Store offers with stable offer IDs, target item IDs, currency, price and quantity. The Store does not use random offers, network services or real-money purchases.
 
 ## Future island expansion
 
@@ -58,7 +63,7 @@ The player scene contains an `AvatarVisual` Node3D that builds its low-poly prot
 
 SaveManager stores the selected character values in the local save and validates each value against an allowed option list. The Character Creator UI is reachable from the pause menu and applies changes to the in-world avatar immediately.
 
-This is a functional placeholder system, not final character art. Dedicated character meshes, animation, a front-facing preview stage, unlockable wardrobe inventory and store integration remain later tasks.
+This is a functional placeholder system, not final character art. Dedicated character meshes, animation, a front-facing preview stage, equipping purchased wardrobe items and furniture placement remain later tasks.
 
 ## Animal system
 
@@ -67,7 +72,7 @@ Animal instances use a reusable Area3D scene and `animal_agent.gd`. Each instanc
 - Wildlife and farm animals wander within a small local habitat radius.
 - Adoptable companions become saved local records and follow the player.
 - Pet snacks and farm feed are local supplies consumed by care interactions.
-- First-time wildlife observation records the species in the local discovery collection.
+- First-time wildlife observation records the species in the local discovery collection and grants one Diamond.
 - The pause-menu My Animals screen lists companions, displays care values and allows local renaming.
 
 ## Farming and crafting
@@ -76,6 +81,14 @@ Each starter garden plot is an Area3D interactable using `garden_plot.gd`. Four 
 
 Plant definitions in `plants.json` map crop IDs to seed IDs, produce IDs, harvest quantities and required watering interactions. Players select an available seed in Garden & Inventory, then use the in-world plot to plant, water and harvest. Growth is interaction-based rather than real-time: crops do not wilt, decay or impose deadlines while the player is away.
 
-Harvested produce and crafted goods are kept in local inventory dictionaries. `recipes.json` provides the first recipe, Veggie Basket, and crafting validates all ingredient counts before consuming them. SaveManager schema version 4 migrates older saves by adding the missing seed counts, inventory sections and garden data while preserving existing progress.
+Harvested produce and crafted goods are kept in local inventory dictionaries. `recipes.json` provides the first recipe, Veggie Basket, and crafting validates all ingredient counts before consuming them. Harvesting also grants two Coins per produce unit. SaveManager schema version 4 introduced garden data and preserves older progress.
 
-Crop visuals are low-poly meshes generated at runtime. Final models, animations, more recipes and a complete inventory grid remain future work.
+## Inventory and Store
+
+The pause menu exposes Inventory and Store separately from Garden & Inventory. Inventory builds a category-filtered grid from the item catalog and local ownership data. Preview swatches are generated from catalog colours; no remote image requests are required.
+
+Inventory categories include Wardrobe, Furniture, Tools, Seeds, Produce, Crafted, Supplies and Animals. Quantities are read from their corresponding saved arrays or dictionaries; companion and wildlife entries are built from local animal records.
+
+Store offers are loaded from the local `store.json` catalog. Every purchase requires a separate confirmation screen. SaveManager validates the offer ID, target item definition, currency, price, available balance and duplicate ownership before subtracting currency and granting the item. Stackable seed and supply bundles add their listed quantity. Schema version 5 adds the tools inventory section and keeps older saves intact.
+
+The current inventory uses text and colour swatches rather than final item artwork. Drag-and-drop, character equipment visuals, furniture placement in the 3D world and more Store items remain future work.
