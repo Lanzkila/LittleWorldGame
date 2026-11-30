@@ -60,6 +60,9 @@ func _physics_process(delta: float) -> void:
     _recover_if_fallen()
     _refresh_interaction_target()
 
+    if Input.is_action_just_pressed("interact"):
+        interact_with_current()
+
 func _keep_player_inside_island() -> void:
     var horizontal_position := Vector2(global_position.x, global_position.z)
     var distance_from_center := horizontal_position.length()
