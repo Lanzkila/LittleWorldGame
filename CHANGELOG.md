@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **fix(ci): install Android SDK packages as separate arguments** ([a5c674d](https://github.com/Lanzkila/LittleWorldGame/commit/a5c674d98248d24fc9270a415276b6765d4c0630)) — By **Lanz Magick**
+  - ✏️ Updated: .github/workflows/android.yml
+
 - **docs(android): document artifact-only test build** ([688e4bd](https://github.com/Lanzkila/LittleWorldGame/commit/688e4bdbb2e0b45db3ae1777f46a4d00daa989af)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
 
@@ -50,9 +53,6 @@
 
 - **docs: record Android workflow dispatch options** ([ce7d55f](https://github.com/Lanzkila/LittleWorldGame/commit/ce7d55f11b8dcc347fe7e441c390e3708f3001d0)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
-
-- **ci: add Android release workflow dispatch options** ([f03d0b8](https://github.com/Lanzkila/LittleWorldGame/commit/f03d0b8b2c2e1c92cd452abd961bbb3bb92a5fa1)) — By **Lanz Magick**
-  - ✏️ Updated: .github/workflows/android.yml
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
