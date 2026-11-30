@@ -24,7 +24,7 @@ func get_interaction_prompt() -> String:
     var definition := SaveManager.get_plant_definition(crop_id)
     var crop_name := str(definition.get("name", crop_id.capitalize()))
     var water_count := int(state.get("water_count", 0))
-    var required_waterings := max(1, int(definition.get("waterings_to_harvest", 2)))
+    var required_waterings: int = maxi(1, int(definition.get("waterings_to_harvest", 2)))
     if water_count >= required_waterings:
         return plot_name + " — Harvest " + crop_name
     return plot_name + " — Water " + crop_name + " (%d/%d)" % [water_count, required_waterings]
@@ -51,7 +51,7 @@ func interact() -> String:
 
     var crop_name := str(definition.get("name", crop_id.capitalize()))
     var water_count := int(state.get("water_count", 0))
-    var required_waterings := max(1, int(definition.get("waterings_to_harvest", 2)))
+    var required_waterings: int = maxi(1, int(definition.get("waterings_to_harvest", 2)))
 
     if water_count < required_waterings:
         if not SaveManager.water_garden_plot(plot_id):
@@ -122,7 +122,7 @@ func _refresh_crop_visual() -> void:
         return
 
     var water_count := int(state.get("water_count", 0))
-    var required_waterings := max(1, int(definition.get("waterings_to_harvest", 2)))
+    var required_waterings: int = maxi(1, int(definition.get("waterings_to_harvest", 2)))
     var stage := clampi(1 + water_count, 1, required_waterings + 1)
 
     var visual := Node3D.new()
