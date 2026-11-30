@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **assets: pin SHA-256 for all selected Gobkit GLBs** ([7378ae9](https://github.com/Lanzkila/LittleWorldGame/commit/7378ae96e2da0ec258922df7003b2713c48624e6)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/assets/fetch_gobkit_assets.sh
+
 - **docs: clarify remaining player rig milestone** ([65f1f20](https://github.com/Lanzkila/LittleWorldGame/commit/65f1f20186f83bfb9537774ec47cd22cd0d78291)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
 
@@ -50,9 +53,6 @@
 
 - **docs: prepare dev.18 rigged asset release notes before build** ([6e61115](https://github.com/Lanzkila/LittleWorldGame/commit/6e611153325fb8759dc072fc2d693afb8351dbbd)) — By **Lanz Magick**
   - ➕ Added: release notes/0.1.0-dev.18.md
-
-- **docs(roadmap): record dev17 validation milestone** ([d5da762](https://github.com/Lanzkila/LittleWorldGame/commit/d5da76251accaace0351b2d577580284907c5a56)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ROADMAP.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
