@@ -189,6 +189,22 @@ These are manual Godot/runtime checks. They are not marked complete by editing c
 These device checks remain open until the APK has been installed and measured on physical hardware. A successful headless build is not an FPS benchmark.
 
 
+## Full in-game visual polish — dev.17
+
+- [ ] Confirm the warm island HUD theme applies to wallet, interaction prompts, pause screen, inventory, Store, character creator and settings controls.
+- [ ] Confirm Player casual, overalls and dress styles show the intended stitching, pockets, buttons, trims and shoe soles; change appearance several times and confirm old outfit layers do not accumulate.
+- [ ] Confirm Mira and Kai have distinct themed accessories and clothing details and their nameplates remain readable.
+- [ ] Confirm cat, rabbit, chicken, squirrel and butterfly show their species details; check procedural idle animation stays anchored and does not drift vertically.
+- [ ] Confirm GLB dog, deer and fox continue using their imported animation clips.
+- [ ] Check the cottage chimney, door handle, lantern, window planters and flowers from the normal play camera.
+- [ ] Plant and water a daisy and sunflower; confirm the bloom petals and center appear only when the crop is ready.
+- [ ] Check the revised grass colour variation, flower/fern/bush placement and overall island readability.
+- [ ] On the target Android device, compare frame pacing and temperature with dev.16; make sure the extra decorative detail does not reintroduce stutter.
+- [ ] Confirm touch controls, collision, interactions, saving and offline operation remain unchanged.
+
+These visual checks remain open until reviewed in an installed Android build.
+
+
 ## Android CI and release pipeline — dev.13
 
 - [x] Run the first signed Android build in GitHub Actions: Godot headless validation, APK export, package/version/signature verification and SHA-256 checksum passed in [run 46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960).
