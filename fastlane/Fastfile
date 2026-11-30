@@ -41,7 +41,7 @@ platform :android do
     sh("godot --headless --quit-after 2 --path #{Shellwords.escape(PROJECT_ROOT)} #{Shellwords.escape(world_scene)} > #{Shellwords.escape(world_smoke_log)} 2>&1")
     world_output = File.read(world_smoke_log)
     UI.message(world_output)
-    batch_match = world_output.match(/NATURE_BATCH_PASS draw_batches=(\\d+) instances=(\\d+)/)
+    batch_match = world_output.match(/NATURE_BATCH_PASS draw_batches=(\d+) instances=(\d+)/)
     UI.user_error!("World startup did not report static MultiMesh batches") if batch_match.nil?
     batch_count = batch_match[1].to_i
     instance_count = batch_match[2].to_i
