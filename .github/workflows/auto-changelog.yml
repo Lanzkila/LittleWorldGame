@@ -7,6 +7,7 @@ on:
     paths-ignore:
       - "CHANGELOG.md"
       - ".github/triggers/**"
+      - ".github/scripts/**"
   workflow_dispatch:
 
 permissions:
@@ -14,7 +15,7 @@ permissions:
 
 concurrency:
   group: little-world-auto-changelog
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   changelog:
@@ -28,208 +29,37 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Generate recent commit history
+      - name: Generate and push the latest changelog safely
         shell: bash
         env:
           TZ: Asia/Kuala_Lumpur
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          from pathlib import Path
-          import os
-          import re
-          import subprocess
-
-          changelog = Path("CHANGELOG.md")
-          if not changelog.is_file():
-              raise SystemExit("CHANGELOG.md is missing; create the file with the Little World markers first.")
-
-          original = changelog.read_text(encoding="utf-8")
-          start_marker = "<!-- LITTLEWORLD-AUTO-CHANGELOG:START -->"
-          end_marker = "<!-- LITTLEWORLD-AUTO-CHANGELOG:END -->"
-
-          if start_marker not in original or end_marker not in original:
-              raise SystemExit("CHANGELOG.md is missing the auto-changelog markers.")
-
-          ignored_subject_prefixes = (
-              "chore(changelog):",
-              "Little World Auto Changelog:",
-              "Trigger Little World",
-              "Trigger Android build",
-          )
-
-          relevant_prefixes = (
-              "assets/",
-              "builtsrc/",
-              "data/",
-              "docs/",
-              "fastlane/",
-              "release notes/",
-              "scenes/",
-              "scripts/",
-              ".github/workflows/",
-          )
-          relevant_files = {
-              ".gitignore",
-              ".ruby-version",
-              "Gemfile",
-              "README.md",
-              "export_presets.cfg",
-              "project.godot",
-          }
-
-          def is_relevant(path):
-              if path == "CHANGELOG.md":
-                  return False
-              if path.startswith(".github/triggers/"):
-                  return False
-              if path == ".github/workflows/auto-changelog.yml":
-                  return False
-              return path.startswith(relevant_prefixes) or path in relevant_files
-
-          def git(*args):
-              return subprocess.check_output(["git", *args], text=True).strip()
-
-          raw_commits = git(
-              "log",
-              "-n", "250",
-              "--no-merges",
-              "--date=format-local:%Y-%m-%d",
-              "--pretty=format:%H%x1f%h%x1f%ad%x1f%s",
-          )
-
-          entries = []
-          for line in raw_commits.splitlines():
-              if not line.strip():
-                  continue
-
-              full_sha, short_sha, day, subject = line.split("\x1f", 3)
-              if subject.startswith(ignored_subject_prefixes):
-                  continue
-
-              raw_changes = subprocess.check_output(
-                  [
-                      "git", "diff-tree", "--root", "--no-commit-id",
-                      "--name-status", "-r", "-M", full_sha,
-                  ],
-                  text=True,
-              )
-
-              changes = []
-              for change in raw_changes.splitlines():
-                  columns = change.split("\t")
-                  if len(columns) < 2:
-                      continue
-
-                  status = columns[0]
-                  source = columns[1]
-                  destination = columns[2] if len(columns) > 2 else ""
-                  if status.startswith(("R", "C")):
-                      visible_paths = [source, destination]
-                  else:
-                      visible_paths = [source]
-
-                  if not any(is_relevant(path) for path in visible_paths if path):
-                      continue
-
-                  if status.startswith("A"):
-                      label, filename = "➕ Added", source
-                  elif status.startswith("D"):
-                      label, filename = "➖ Deleted", source
-                  elif status.startswith("R"):
-                      label, filename = "🔀 Renamed / moved", f"{source} → {destination}"
-                  elif status.startswith("C"):
-                      label, filename = "📑 Copied", f"{source} → {destination}"
-                  elif status.startswith("M"):
-                      label, filename = "✏️ Updated", source
-                  else:
-                      label, filename = "🔧 Changed", source
-
-                  changes.append((label, filename))
-
-              if changes:
-                  entries.append(
-                      {
-                          "sha": full_sha,
-                          "short": short_sha,
-                          "day": day,
-                          "subject": subject,
-                          "changes": changes[:12],
-                      }
-                  )
-              if len(entries) >= 20:
-                  break
-
-          lines = [start_marker]
-          if entries:
-              grouped = {}
-              for entry in entries:
-                  grouped.setdefault(entry["day"], []).append(entry)
-
-              for day in sorted(grouped.keys(), reverse=True):
-                  lines.extend([f"## {day}", "", "### ✦ Recent changes", ""])
-                  for entry in grouped[day]:
-                      commit_url = (
-                          f"https://github.com/{os.environ['GITHUB_REPOSITORY']}"
-                          f"/commit/{entry['sha']}"
-                      )
-                      lines.append(
-                          f"- **{entry['subject']}** "
-                          f"([{entry['short']}]({commit_url}))"
-                      )
-                      for label, filename in entry["changes"]:
-                          lines.append(f"  - {label}: {filename}")
-                      lines.append("")
-          else:
-              lines.extend(["", "_No relevant project changes were found yet._", ""])
-
-          lines.extend([end_marker, ""])
-          block = "\n".join(lines)
-
-          pattern = re.compile(
-              re.escape(start_marker) + r".*?" + re.escape(end_marker),
-              re.S,
-          )
-          updated, count = pattern.subn(lambda _: block.rstrip("\n"), original, count=1)
-          if count != 1:
-              raise SystemExit("Could not replace the generated changelog block safely.")
-
-          if updated != original:
-              changelog.write_text(updated.rstrip() + "\n", encoding="utf-8")
-              print(f"Updated CHANGELOG.md with {len(entries)} recent project commits.")
-          else:
-              print("CHANGELOG.md is already current.")
-          PY
-
-      - name: Commit and push changelog update
-        shell: bash
-        run: |
-          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add CHANGELOG.md
 
-          if git diff --cached --quiet; then
-            echo "No changelog changes to commit."
-            exit 0
-          fi
-
-          git commit -m "chore(changelog): sync recent Little World changes [skip ci]"
-
+          # Re-read main and regenerate after every rejected push. This avoids
+          # rebasing two generated CHANGELOG.md versions against each other.
           for attempt in 1 2 3; do
             git fetch origin main
-            if ! git rebase origin/main; then
-              git rebase --abort || true
-              echo "::error::Could not safely rebase the changelog update."
-              exit 1
+            git reset --hard origin/main
+            python3 .github/scripts/generate_changelog.py
+            git add CHANGELOG.md
+
+            if git diff --cached --quiet; then
+              echo "No changelog changes to commit."
+              exit 0
             fi
+
+            git commit -m "chore(changelog): sync recent Little World changes [skip ci]"
             if git push origin HEAD:main; then
               echo "CHANGELOG.md updated successfully."
               exit 0
             fi
-            echo "::warning::Changelog push attempt $attempt failed; retrying."
+
+            echo "::warning::Changelog push attempt $attempt failed; fetching main and regenerating."
             sleep 3
           done
 
-          echo "::error::Could not push CHANGELOG.md after three attempts."
+          echo "::error::Could not push CHANGELOG.md after three fresh attempts."
           exit 1
