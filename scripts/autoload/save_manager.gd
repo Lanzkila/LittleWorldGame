@@ -684,7 +684,7 @@ func harvest_garden_plot(plot_id: String) -> int:
     if definition.is_empty():
         return 0
 
-    var required_waterings := max(1, int(definition.get("waterings_to_harvest", 2)))
+    var required_waterings: int = maxi(1, int(definition.get("waterings_to_harvest", 2)))
     if int(state.get("water_count", 0)) < required_waterings:
         return 0
 
