@@ -104,8 +104,12 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 - [ ] Accessibility, localization and audio settings.
 - [ ] Save migration and backup/export checks.
 - [ ] Device compatibility, performance and memory testing.
-- [ ] Android export/signing setup.
+- [x] Add the versioned Android export preset, two-secret keystore workflow, Fastlane lanes and Ruby/Kotlin version synchronization.
+- [ ] Run the GitHub Actions Android build and verify its APK artifact/signature.
+- [ ] Install and test the signed APK on a real Android device.
 - [ ] Windows/PC export validation.
+
+**Build pipeline note:** The source configuration for Android export is present. The workflow has not yet been run, so APK build, signature and device checks remain open.
 
 ## Part 1 completion gate
 
