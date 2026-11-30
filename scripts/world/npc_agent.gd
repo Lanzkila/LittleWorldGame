@@ -26,6 +26,19 @@ func _process(delta: float) -> void:
     _idle_clock += delta
     _visual_root.position.y = sin(_idle_clock * 1.7) * 0.022
     _visual_root.rotation.y = sin(_idle_clock * 0.75) * 0.035
+    var idle_sway := sin(_idle_clock * 1.9) * 0.055
+    var left_arm := _visual_root.get_node_or_null("LeftArm") as MeshInstance3D
+    var right_arm := _visual_root.get_node_or_null("RightArm") as MeshInstance3D
+    var left_leg := _visual_root.get_node_or_null("LeftLeg") as MeshInstance3D
+    var right_leg := _visual_root.get_node_or_null("RightLeg") as MeshInstance3D
+    if is_instance_valid(left_arm):
+        left_arm.rotation.x = idle_sway
+    if is_instance_valid(right_arm):
+        right_arm.rotation.x = -idle_sway
+    if is_instance_valid(left_leg):
+        left_leg.rotation.x = sin(_idle_clock * 1.9 + PI) * 0.018
+    if is_instance_valid(right_leg):
+        right_leg.rotation.x = sin(_idle_clock * 1.9) * 0.018
 
 func get_interaction_prompt() -> String:
     return "Talk to " + display_name
@@ -89,11 +102,11 @@ func _build_visual() -> void:
     add_child(visual)
 
     # Rounded proportions replace the old cuboid Roblox-like body and limbs.
-    _add_capsule(visual, "Body", Vector3(0.0, 1.12, 0.0), 0.35, 1.02, shirt_color)
-    _add_capsule(visual, "LeftArm", Vector3(-0.43, 1.05, 0.0), 0.13, 0.82, shirt_color, Vector3(0.0, 0.0, -0.22))
-    _add_capsule(visual, "RightArm", Vector3(0.43, 1.05, 0.0), 0.13, 0.82, shirt_color, Vector3(0.0, 0.0, 0.22))
-    _add_capsule(visual, "LeftLeg", Vector3(-0.17, 0.37, 0.02), 0.14, 0.70, Color(0.22, 0.27, 0.36))
-    _add_capsule(visual, "RightLeg", Vector3(0.17, 0.37, 0.02), 0.14, 0.70, Color(0.22, 0.27, 0.36))
+    _add_capsule(visual, "Body", Vector3(0.0, 1.12, 0.0), 0.39, 1.04, shirt_color)
+    _add_capsule(visual, "LeftArm", Vector3(-0.46, 1.05, 0.0), 0.15, 0.82, shirt_color, Vector3(0.0, 0.0, -0.22))
+    _add_capsule(visual, "RightArm", Vector3(0.46, 1.05, 0.0), 0.15, 0.82, shirt_color, Vector3(0.0, 0.0, 0.22))
+    _add_capsule(visual, "LeftLeg", Vector3(-0.18, 0.37, 0.02), 0.15, 0.70, Color(0.22, 0.27, 0.36))
+    _add_capsule(visual, "RightLeg", Vector3(0.18, 0.37, 0.02), 0.15, 0.70, Color(0.22, 0.27, 0.36))
     _add_ellipsoid(visual, "LeftShoe", Vector3(-0.17, 0.11, -0.08), Vector3(0.19, 0.12, 0.28), Color(0.34, 0.25, 0.19))
     _add_ellipsoid(visual, "RightShoe", Vector3(0.17, 0.11, -0.08), Vector3(0.19, 0.12, 0.28), Color(0.34, 0.25, 0.19))
 
@@ -103,11 +116,22 @@ func _build_visual() -> void:
     _add_ellipsoid(visual, "HairLockLeft", Vector3(-0.39, 1.84, -0.03), Vector3(0.13, 0.31, 0.16), hair_color)
     _add_ellipsoid(visual, "HairLockRight", Vector3(0.39, 1.84, -0.03), Vector3(0.13, 0.31, 0.16), hair_color)
 
-    _add_ellipsoid(visual, "EyeWhiteLeft", Vector3(-0.15, 1.88, -0.405), Vector3(0.075, 0.095, 0.035), Color(1.0, 0.97, 0.88))
-    _add_ellipsoid(visual, "EyeWhiteRight", Vector3(0.15, 1.88, -0.405), Vector3(0.075, 0.095, 0.035), Color(1.0, 0.97, 0.88))
-    _add_ellipsoid(visual, "PupilLeft", Vector3(-0.15, 1.87, -0.438), Vector3(0.036, 0.054, 0.025), Color(0.12, 0.09, 0.08))
-    _add_ellipsoid(visual, "PupilRight", Vector3(0.15, 1.87, -0.438), Vector3(0.036, 0.054, 0.025), Color(0.12, 0.09, 0.08))
-    _add_ellipsoid(visual, "Nose", Vector3(0.0, 1.73, -0.444), Vector3(0.055, 0.045, 0.035), skin_color.darkened(0.06))
+    _add_ellipsoid(visual, "EyeWhiteLeft", Vector3(-0.15, 1.90, -0.405), Vector3(0.08, 0.10, 0.04), Color(1.0, 0.97, 0.88))
+    _add_ellipsoid(visual, "EyeWhiteRight", Vector3(0.15, 1.90, -0.405), Vector3(0.08, 0.10, 0.04), Color(1.0, 0.97, 0.88))
+    _add_ellipsoid(visual, "PupilLeft", Vector3(-0.15, 1.89, -0.438), Vector3(0.042, 0.060, 0.03), Color(0.12, 0.09, 0.08))
+    _add_ellipsoid(visual, "PupilRight", Vector3(0.15, 1.89, -0.438), Vector3(0.042, 0.060, 0.03), Color(0.12, 0.09, 0.08))
+    _add_ellipsoid(visual, "EyeHighlightLeft", Vector3(-0.165, 1.914, -0.456), Vector3(0.022, 0.025, 0.018), Color.WHITE)
+    _add_ellipsoid(visual, "EyeHighlightRight", Vector3(0.135, 1.914, -0.456), Vector3(0.022, 0.025, 0.018), Color.WHITE)
+    _add_ellipsoid(visual, "CheekLeft", Vector3(-0.255, 1.76, -0.355), Vector3(0.12, 0.06, 0.035), Color(0.94, 0.52, 0.48))
+    _add_ellipsoid(visual, "CheekRight", Vector3(0.255, 1.76, -0.355), Vector3(0.12, 0.06, 0.035), Color(0.94, 0.52, 0.48))
+    _add_ellipsoid(visual, "Nose", Vector3(0.0, 1.75, -0.444), Vector3(0.055, 0.045, 0.035), skin_color.darkened(0.06))
+    _add_ellipsoid(visual, "Mouth", Vector3(0.0, 1.68, -0.432), Vector3(0.10, 0.025, 0.018), Color(0.35, 0.16, 0.14))
+    _add_ellipsoid(visual, "Collar", Vector3(0.0, 1.52, -0.31), Vector3(0.36, 0.11, 0.10), Color(0.96, 0.88, 0.70))
+    if npc_id == "mira":
+        _add_ellipsoid(visual, "GardenApron", Vector3(0.0, 0.82, -0.32), Vector3(0.31, 0.40, 0.075), Color(0.94, 0.83, 0.64))
+        _add_ellipsoid(visual, "ApronPocket", Vector3(0.0, 0.78, -0.397), Vector3(0.15, 0.11, 0.025), Color(0.74, 0.57, 0.39))
+    else:
+        _add_ellipsoid(visual, "ExplorerPack", Vector3(0.0, 1.08, 0.29), Vector3(0.35, 0.42, 0.20), Color(0.44, 0.35, 0.24))
 
     var nameplate := Label3D.new()
     nameplate.name = "Nameplate"
@@ -162,5 +186,5 @@ func _add_ellipsoid(
 func _make_material(color: Color) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
     material.albedo_color = color
-    material.roughness = 0.95
+    material.roughness = 0.80
     return material
