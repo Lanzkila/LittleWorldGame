@@ -163,6 +163,8 @@ func _show_settings_menu() -> void:
     slider.step = 5.0
     slider.value = SaveManager.get_master_volume() * 100.0
     slider.value_changed.connect(_on_master_volume_changed)
+    slider.drag_ended.connect(_on_master_volume_drag_ended)
+    slider.focus_exited.connect(func(): SaveManager.save_game())
     pause_content.add_child(slider)
 
     var volume_value := Label.new()
@@ -204,6 +206,9 @@ func _save_and_exit() -> void:
 func _on_master_volume_changed(value: float) -> void:
     SaveManager.set_master_volume(value / 100.0)
     _apply_master_volume(value / 100.0)
+
+func _on_master_volume_drag_ended(_value_changed: bool) -> void:
+    SaveManager.save_game()
 
 func _apply_master_volume(value: float) -> void:
     var master_bus := AudioServer.get_bus_index("Master")

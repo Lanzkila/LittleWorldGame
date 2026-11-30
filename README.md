@@ -24,6 +24,7 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 ## Prototype controls
 
 - **PC:** WASD to move, E to interact, Esc to pause.
+- **Settings:** Adjust master volume from the pause menu; the value is saved locally.
 - **Android:** On-screen directional pad, Interact and Pause buttons are shown on mobile builds.
 - The camera follows the player from behind.
 

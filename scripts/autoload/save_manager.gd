@@ -66,6 +66,14 @@ func _ensure_required_sections() -> void:
     wallet["diamond"] = max(0, int(wallet.get("diamond", 0)))
     data["wallet"] = wallet
 
+    var settings_value: Variant = data.get("settings", {})
+    if not (settings_value is Dictionary):
+        data["settings"] = DEFAULT_DATA["settings"].duplicate(true)
+
+    var settings: Dictionary = data["settings"]
+    settings["master_volume"] = clampf(float(settings.get("master_volume", 0.8)), 0.0, 1.0)
+    data["settings"] = settings
+
 func save_game() -> void:
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
@@ -89,7 +97,6 @@ func set_master_volume(value: float) -> void:
     var settings: Dictionary = data.get("settings", {})
     settings["master_volume"] = clampf(value, 0.0, 1.0)
     data["settings"] = settings
-    save_game()
 
 func add_currency(currency_id: StringName, amount: int) -> bool:
     if amount <= 0:
