@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Replace distant island block silhouettes with organic landforms and model trees** ([f5317e1](https://github.com/Lanzkila/LittleWorldGame/commit/f5317e13cfe5c611f96b154ce52f24ee72567dde)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/locked_island_preview.gd
+
 - **Add subtle resident idle motion** ([13ec92f](https://github.com/Lanzkila/LittleWorldGame/commit/13ec92ff968739d024cadacd4ea99e80ce15826f)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/npc_agent.gd
 
@@ -50,9 +53,6 @@
 
 - **docs(android): document Android texture import requirement** ([7d380e3](https://github.com/Lanzkila/LittleWorldGame/commit/7d380e38ad7f764fd508f52bc0db7a227dab8519)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **docs(release): record Godot Android export fixes** ([2dffd12](https://github.com/Lanzkila/LittleWorldGame/commit/2dffd12f4dbde6ad421bc2e48416acff66701645)) — By **Lanz Magick**
-  - ✏️ Updated: release notes/0.1.0-dev.11.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
