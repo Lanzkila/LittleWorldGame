@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **test: add changelog and automatic build trigger checks** ([ef5afa4](https://github.com/Lanzkila/LittleWorldGame/commit/ef5afa428c70cab8b8fe47a44adccde1769d36bf))
+  - ✏️ Updated: docs/TESTING.md
+
 - **docs: explain automated build and changelog triggers** ([d9dbf7d](https://github.com/Lanzkila/LittleWorldGame/commit/d9dbf7d29db61356a2696d224139fa43513d25a3))
   - ✏️ Updated: docs/ANDROID_BUILD.md
 
@@ -83,9 +86,6 @@
 
 - **docs: document two-secret Android APK build workflow** ([38cddec](https://github.com/Lanzkila/LittleWorldGame/commit/38cddec32bc871eb23393d714b711634483b0e70))
   - ➕ Added: docs/ANDROID_BUILD.md
-
-- **docs: add dev.11 Android build workflow guidance** ([f233122](https://github.com/Lanzkila/LittleWorldGame/commit/f23312204f3ce5fb009fb194ea2cc160b79517fc))
-  - ✏️ Updated: docs/TESTING.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
