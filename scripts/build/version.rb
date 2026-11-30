@@ -34,53 +34,48 @@ def version_data
   base = "#{major}.#{minor}.#{patch}"
   name = channel == "stable" ? base : "#{base}-#{channel}.#{build}"
   code = major * 100_000_000 + minor * 1_000_000 + patch * 10_000 + build * 10 + variants.fetch(channel)
-
-  {
-    name: name,
-    code: code,
-    prerelease: channel != "stable"
-  }
+  { name: name, code: code, prerelease: channel != "stable" }
 end
 
-def replace_exactly_once(path, pattern, replacement)
-  text = File.read(path, encoding: "UTF-8")
-  matches = text.scan(pattern).length
-  abort("Expected one version marker in #{path}, found #{matches}") unless matches == 1
-  File.write(path, text.sub(pattern, replacement), encoding: "UTF-8")
+def replace_line(path, prefix, replacement)
+  lines = File.readlines(path, encoding: "UTF-8")
+  indexes = lines.each_index.select { |index| lines[index].start_with?(prefix) }
+  abort("Expected one '#{prefix}' marker in #{path}, found #{indexes.length}") unless indexes.length == 1
+  lines[indexes.first] = replacement + "\n"
+  File.write(path, lines.join, encoding: "UTF-8")
+end
+
+def expected_line?(path, prefix, expected)
+  lines = File.readlines(path, encoding: "UTF-8").map(&:chomp)
+  lines.count { |line| line.start_with?(prefix) && line == expected } == 1
 end
 
 def synchronize(data)
-  replace_exactly_once(PROJECT_FILE, /^; Project version: .+$/, "; Project version: #{data[:name]}")
-  replace_exactly_once(PROJECT_FILE, %r{^config/version="[^"]+"$}, "config/version=\"#{data[:name]}\"")
-  replace_exactly_once(PRESET_FILE, %r{^version/code=\\d+$}, "version/code=#{data[:code]}")
-  replace_exactly_once(PRESET_FILE, %r{^version/name="[^"]+"$}, "version/name=\"#{data[:name]}\"")
-  replace_exactly_once(
+  replace_line(PROJECT_FILE, "; Project version:", "; Project version: #{data[:name]}")
+  replace_line(PROJECT_FILE, "config/version=", "config/version=\"#{data[:name]}\"")
+  replace_line(PRESET_FILE, "version/code=", "version/code=#{data[:code]}")
+  replace_line(PRESET_FILE, "version/name=", "version/name=\"#{data[:name]}\"")
+  replace_line(
     README_FILE,
-    /^- \\*\\*Current development version:\\*\\* `[^`]+`.*$/,
+    "- **Current development version:**",
     "- **Current development version:** `#{data[:name]}` (Godot source; signed Android APK builds run through GitHub Actions)."
   )
 end
 
 def validate(data)
-  {
-    PROJECT_FILE => [
-      [/^; Project version: .+$/, "; Project version: #{data[:name]}"],
-      [%r{^config/version="[^"]+"$}, "config/version=\"#{data[:name]}\""]
-    ],
-    PRESET_FILE => [
-      [%r{^version/code=\\d+$}, "version/code=#{data[:code]}"],
-      [%r{^version/name="[^"]+"$}, "version/name=\"#{data[:name]}\""]
-    ]
-  }.each do |path, checks|
-    lines = File.readlines(path, encoding: "UTF-8").map(&:chomp)
-    checks.each do |pattern, expected_line|
-      abort("Version mismatch in #{path}; expected #{expected_line}") unless lines.count { |line| line.match?(pattern) && line == expected_line } == 1
-    end
+  checks = [
+    [PROJECT_FILE, "; Project version:", "; Project version: #{data[:name]}"],
+    [PROJECT_FILE, "config/version=", "config/version=\"#{data[:name]}\""],
+    [PRESET_FILE, "version/code=", "version/code=#{data[:code]}"],
+    [PRESET_FILE, "version/name=", "version/name=\"#{data[:name]}\""]
+  ]
+  checks.each do |path, prefix, expected|
+    abort("Version mismatch in #{path}; expected #{expected}") unless expected_line?(path, prefix, expected)
   end
 
   readme = File.read(README_FILE, encoding: "UTF-8")
-  current_version_line = readme.lines.find { |line| line.start_with?("- **Current development version:**") }
-  abort("README current version is not synchronized") unless current_version_line&.include?("`#{data[:name]}`")
+  current_line = readme.lines.find { |line| line.start_with?("- **Current development version:**") }
+  abort("README current version is not synchronized") unless current_line&.include?("`#{data[:name]}`")
 
   notes_path = File.join(ROOT, "release notes", "#{data[:name]}.md")
   abort("Release notes must be written before building: #{notes_path}") unless File.file?(notes_path) && File.size(notes_path).positive?
