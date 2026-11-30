@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Round NPC silhouettes and add facial details** ([8b79135](https://github.com/Lanzkila/LittleWorldGame/commit/8b79135c2821aad7999f4033967b2509ba9e8901)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/npc_agent.gd
+
 - **Correct grass terrain winding and importer-safe loop constants** ([90fd1da](https://github.com/Lanzkila/LittleWorldGame/commit/90fd1da844176be64abc8e0d72d3df40ab87c61f)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
@@ -50,9 +53,6 @@
 
 - **fix(game): add explicit integer types for variant-derived values** ([55ca793](https://github.com/Lanzkila/LittleWorldGame/commit/55ca793cb729b2ba3df4a03cd1bcbbcddc17a264)) — By **Lanz Magick**
   - ✏️ Updated: scripts/autoload/save_manager.gd
-
-- **docs(release): record Android CI compatibility fixes** ([5fdfa82](https://github.com/Lanzkila/LittleWorldGame/commit/5fdfa82a27bd5f24ff91f52654ec8b1347affb08)) — By **Lanz Magick**
-  - ✏️ Updated: release notes/0.1.0-dev.11.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
