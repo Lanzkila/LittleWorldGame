@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Write visual rework release notes before Android build** ([ae2f8b3](https://github.com/Lanzkila/LittleWorldGame/commit/ae2f8b33f99819bf8c73260cdbec2d87a010635d)) — By **Lanz Magick**
+  - ➕ Added: release notes/0.1.0-dev.12.md
+
 - **Correct ellipsoid dimensions on distant island scenery** ([4385e37](https://github.com/Lanzkila/LittleWorldGame/commit/4385e374a71a287d1553dbbb1181806757818fa8)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/locked_island_preview.gd
 
@@ -50,9 +53,6 @@
 
 - **docs(release): record successful first signed Android build** ([ef9359d](https://github.com/Lanzkila/LittleWorldGame/commit/ef9359d9c4479d0fe8da5c0e4bf18a7b02fa5763)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
-
-- **fix(ci): keep artifact-only Android trigger from publishing releases** ([b3e8e92](https://github.com/Lanzkila/LittleWorldGame/commit/b3e8e9280c14ae343f46949a94f2c5d87c831f28)) — By **Lanz Magick**
-  - ✏️ Updated: .github/workflows/android.yml
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
