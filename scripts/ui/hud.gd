@@ -150,6 +150,7 @@ func _show_pause_menu() -> void:
     _add_menu_button("Resume", _resume_game)
     _add_menu_button("Character Creator", _show_character_creator)
     _add_menu_button("My Animals", _show_animals_menu)
+    _add_menu_button("Garden & Inventory", _show_garden_menu)
     _add_menu_button("Settings", _show_settings_menu)
     _add_menu_button("Save and Exit", _save_and_exit)
 
@@ -360,6 +361,103 @@ func _show_animals_menu() -> void:
     pause_content.add_child(discovery_label)
 
     _add_menu_button("Back", _show_pause_menu)
+
+func _show_garden_menu() -> void:
+    _clear_pause_content()
+
+    var title := Label.new()
+    title.text = "Garden & Inventory"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 26)
+    pause_content.add_child(title)
+
+    var description := Label.new()
+    description.text = "Choose a seed, then interact with an empty garden plot. Water crops twice to grow them; nothing wilts while you are away."
+    description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_content.add_child(description)
+
+    var seed_title := Label.new()
+    seed_title.text = "Seeds"
+    pause_content.add_child(seed_title)
+
+    var selector := OptionButton.new()
+    selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var available_seeds: Array = SaveManager.get_available_seed_ids()
+    var selected_seed := SaveManager.get_selected_seed()
+    for index in available_seeds.size():
+        var seed_id := str(available_seeds[index])
+        selector.add_item("%s  × %d" % [
+            SaveManager.get_seed_display_name(seed_id),
+            int(SaveManager.get_seed_counts().get(seed_id, 0))
+        ])
+        selector.set_item_metadata(index, seed_id)
+        if seed_id == selected_seed:
+            selector.select(index)
+    if available_seeds.is_empty():
+        selector.add_item("No seeds available")
+        selector.disabled = true
+    pause_content.add_child(selector)
+
+    var selected_seed_label := Label.new()
+    if selected_seed.is_empty():
+        selected_seed_label.text = "Selected seed: none"
+    else:
+        selected_seed_label.text = "Selected seed: " + SaveManager.get_seed_display_name(selected_seed)
+    pause_content.add_child(selected_seed_label)
+
+    selector.item_selected.connect(func(index: int):
+        var seed_id := str(selector.get_item_metadata(index))
+        if SaveManager.set_selected_seed(seed_id):
+            selected_seed_label.text = "Selected seed: " + SaveManager.get_seed_display_name(seed_id)
+    )
+
+    var produce_title := Label.new()
+    produce_title.text = "Harvested produce"
+    pause_content.add_child(produce_title)
+
+    var produce_label := Label.new()
+    produce_label.text = _format_inventory_counts(SaveManager.get_produce_counts())
+    produce_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_content.add_child(produce_label)
+
+    var crafted_title := Label.new()
+    crafted_title.text = "Crafted items"
+    pause_content.add_child(crafted_title)
+
+    var crafted_label := Label.new()
+    crafted_label.text = _format_inventory_counts(SaveManager.get_crafted_counts())
+    crafted_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_content.add_child(crafted_label)
+
+    var recipe := SaveManager.get_recipe_definition("veggie_basket")
+    var recipe_name := str(recipe.get("name", "Veggie Basket"))
+    var recipe_info := Label.new()
+    recipe_info.text = recipe_name + "\nRequires: 2 Carrots + 2 Tomatoes"
+    recipe_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_content.add_child(recipe_info)
+
+    var craftable_count := SaveManager.get_recipe_craftable_count("veggie_basket")
+    var craft_button := Button.new()
+    craft_button.text = "Craft %s  (ready: %d)" % [recipe_name, craftable_count]
+    craft_button.custom_minimum_size = Vector2(250.0, 48.0)
+    craft_button.disabled = craftable_count <= 0
+    craft_button.pressed.connect(func():
+        if SaveManager.craft_item("veggie_basket"):
+            _show_garden_menu()
+    )
+    pause_content.add_child(craft_button)
+
+    _add_menu_button("Back", _show_pause_menu)
+
+func _format_inventory_counts(counts: Dictionary) -> String:
+    var entries: Array[String] = []
+    for item_id in counts:
+        var quantity := int(counts[item_id])
+        if quantity > 0:
+            entries.append("%s × %d" % [str(item_id).replace("_", " ").capitalize(), quantity])
+    if entries.is_empty():
+        return "None yet"
+    return ", ".join(entries)
 
 func _show_settings_menu() -> void:
     _clear_pause_content()
