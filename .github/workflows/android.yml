@@ -148,6 +148,7 @@ jobs:
           INPUT_RELEASE_CHANNEL: ${{ inputs.release_channel }}
           INPUT_PUBLISH_RELEASE: ${{ inputs.publish_release }}
           SOURCE_PRERELEASE: ${{ steps.version.outputs.prerelease }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
 
@@ -169,7 +170,11 @@ jobs:
 
             PUBLISH_RELEASE="$INPUT_PUBLISH_RELEASE"
           else
-            CHANGED_FILES="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA")"
+            if [[ -n "$BEFORE_SHA" && "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]]; then
+              CHANGED_FILES="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA")"
+            else
+              CHANGED_FILES="$(git diff-tree --root --no-commit-id --name-only -r "$GITHUB_SHA")"
+            fi
             STABLE_TRIGGER=false
             PRERELEASE_TRIGGER=false
             GENERIC_TRIGGER=false
