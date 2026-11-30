@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **Document strict Godot parse validation and animal GLB smoke test** ([a28b412](https://github.com/Lanzkila/LittleWorldGame/commit/a28b4129fc6101e87b0abc64a6afc1a49b149f3b)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ANDROID_BUILD.md
+
+- **Require parser-clean import and animated animal smoke test** ([93608e6](https://github.com/Lanzkila/LittleWorldGame/commit/93608e6a6cb4ebc95d1e6223e060dbc52f618180)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
 - **Add headless smoke test for imported animated animal GLBs** ([4247efd](https://github.com/Lanzkila/LittleWorldGame/commit/4247efd207fb19f5630971928524c6efbeb66d12)) — By **Lanz Magick**
   - ➕ Added: scripts/tests/animal_asset_smoke_test.gd
 
@@ -47,12 +53,6 @@
 
 - **Document animated animal model direction and remaining fauna placeholders** ([2135b2f](https://github.com/Lanzkila/LittleWorldGame/commit/2135b2f23a94af6bc04de54efe154cdc8b2781e3)) — By **Lanz Magick**
   - ✏️ Updated: docs/GAME_DESIGN.md
-
-- **Document animal GLB asset fetch in Android workflow** ([a02b775](https://github.com/Lanzkila/LittleWorldGame/commit/a02b77592156794fe99e33ecc42eaadbaa2984cd)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **Document the rigged animal model pack and fetch script** ([0be379d](https://github.com/Lanzkila/LittleWorldGame/commit/0be379d8bf8d7141819874baba02d316134d146b)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
