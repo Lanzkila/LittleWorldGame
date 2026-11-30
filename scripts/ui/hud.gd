@@ -27,6 +27,7 @@ func _ready() -> void:
 
     if _is_mobile:
         _build_touch_pad(screen)
+    _apply_hud_visual_theme(screen)
 
     if not SaveManager.wallet_changed.is_connected(_refresh_wallet):
         SaveManager.wallet_changed.connect(_refresh_wallet)
@@ -34,6 +35,98 @@ func _ready() -> void:
         SaveManager.activity_notification.connect(_on_activity_notification)
     _refresh_wallet(SaveManager.get_coin(), SaveManager.get_diamond())
     _apply_master_volume(SaveManager.get_master_volume())
+
+
+
+func _apply_hud_visual_theme(root: Control) -> void:
+    var visual_theme := Theme.new()
+    visual_theme.default_font_size = 17
+
+    var ink := Color(0.13, 0.20, 0.19)
+    var muted_ink := Color(0.36, 0.43, 0.39)
+    var cream := Color(0.98, 0.95, 0.86)
+    var leaf := Color(0.23, 0.46, 0.34)
+    var leaf_hover := Color(0.30, 0.56, 0.41)
+    var border := Color(0.70, 0.78, 0.64)
+
+    visual_theme.set_color("font_color", "Label", ink)
+    visual_theme.set_color("font_color", "Button", cream)
+    visual_theme.set_color("font_hover_color", "Button", Color.WHITE)
+    visual_theme.set_color("font_pressed_color", "Button", cream)
+    visual_theme.set_color("font_disabled_color", "Button", Color(0.76, 0.79, 0.72))
+    visual_theme.set_color("font_color", "LineEdit", ink)
+    visual_theme.set_color("font_placeholder_color", "LineEdit", muted_ink)
+    visual_theme.set_color("font_color", "OptionButton", cream)
+    visual_theme.set_color("font_hover_color", "OptionButton", Color.WHITE)
+    visual_theme.set_color("font_color", "PopupMenu", ink)
+    visual_theme.set_color("font_hover_color", "PopupMenu", Color.WHITE)
+    visual_theme.set_font_size("font_size", "Button", 17)
+    visual_theme.set_font_size("font_size", "OptionButton", 16)
+    visual_theme.set_font_size("font_size", "LineEdit", 16)
+
+    var panel_style := StyleBoxFlat.new()
+    panel_style.bg_color = Color(0.97, 0.94, 0.84, 0.96)
+    panel_style.border_color = border
+    panel_style.set_border_width_all(1)
+    panel_style.set_corner_radius_all(18)
+    panel_style.set_content_margin_all(14)
+    panel_style.shadow_color = Color(0.04, 0.10, 0.08, 0.22)
+    panel_style.shadow_size = 7
+    panel_style.shadow_offset = Vector2(0.0, 3.0)
+    visual_theme.set_stylebox("panel", "PanelContainer", panel_style)
+    visual_theme.set_stylebox("panel", "Panel", panel_style)
+
+    var button_normal := StyleBoxFlat.new()
+    button_normal.bg_color = leaf
+    button_normal.border_color = Color(0.15, 0.36, 0.27)
+    button_normal.set_border_width_all(1)
+    button_normal.set_corner_radius_all(14)
+    button_normal.set_content_margin_all(10)
+    button_normal.shadow_color = Color(0.04, 0.12, 0.08, 0.18)
+    button_normal.shadow_size = 3
+    button_normal.shadow_offset = Vector2(0.0, 2.0)
+
+    var button_hover := button_normal.duplicate() as StyleBoxFlat
+    button_hover.bg_color = leaf_hover
+    button_hover.border_color = Color(0.37, 0.64, 0.46)
+    button_hover.shadow_size = 5
+
+    var button_pressed := button_normal.duplicate() as StyleBoxFlat
+    button_pressed.bg_color = Color(0.16, 0.36, 0.27)
+    button_pressed.shadow_size = 0
+    button_pressed.content_margin_top = 12.0
+    button_pressed.content_margin_bottom = 8.0
+
+    var button_disabled := button_normal.duplicate() as StyleBoxFlat
+    button_disabled.bg_color = Color(0.58, 0.66, 0.58, 0.82)
+    button_disabled.border_color = Color(0.55, 0.63, 0.55)
+    button_disabled.shadow_size = 0
+
+    visual_theme.set_stylebox("normal", "Button", button_normal)
+    visual_theme.set_stylebox("hover", "Button", button_hover)
+    visual_theme.set_stylebox("pressed", "Button", button_pressed)
+    visual_theme.set_stylebox("disabled", "Button", button_disabled)
+    visual_theme.set_stylebox("focus", "Button", button_hover)
+
+    var input_style := StyleBoxFlat.new()
+    input_style.bg_color = Color(1.0, 0.99, 0.94)
+    input_style.border_color = border
+    input_style.set_border_width_all(1)
+    input_style.set_corner_radius_all(12)
+    input_style.set_content_margin_all(10)
+    visual_theme.set_stylebox("normal", "LineEdit", input_style)
+    var input_focus := input_style.duplicate() as StyleBoxFlat
+    input_focus.border_color = leaf_hover
+    input_focus.set_border_width_all(2)
+    visual_theme.set_stylebox("focus", "LineEdit", input_focus)
+
+    var popup_style := panel_style.duplicate() as StyleBoxFlat
+    popup_style.bg_color = Color(0.98, 0.96, 0.89, 0.99)
+    visual_theme.set_stylebox("panel", "PopupMenu", popup_style)
+
+    visual_theme.set_constant("separation", "VBoxContainer", 10)
+    visual_theme.set_constant("separation", "HBoxContainer", 8)
+    root.theme = visual_theme
 
 func _input(event: InputEvent) -> void:
     if event.is_action_pressed("pause") and not event.is_echo():
