@@ -301,10 +301,28 @@ func _apply_outfit_style(style: String, bottom_color: Color, top_color: Color) -
     if old_overlay != null:
         old_overlay.queue_free()
 
-    if style == "overalls":
-        var overlay := Node3D.new()
-        overlay.name = "OutfitOverlay"
-        add_child(overlay)
+    var overlay := Node3D.new()
+    overlay.name = "OutfitOverlay"
+    add_child(overlay)
+
+    var seam_color := top_color.lightened(0.18)
+    var shadow_color := top_color.darkened(0.18)
+    if style == "casual":
+        var pocket_mesh := SphereMesh.new()
+        pocket_mesh.radius = 0.5
+        pocket_mesh.height = 1.0
+        var pocket := _add_part(overlay, "ShirtPocket", pocket_mesh, Vector3(0.20, 1.16, -0.327), seam_color)
+        pocket.scale = Vector3(0.13, 0.16, 0.035)
+        var button_mesh := SphereMesh.new()
+        button_mesh.radius = 0.026
+        button_mesh.height = 0.052
+        for button_index in range(2):
+            _add_part(overlay, "ShirtButton", button_mesh, Vector3(0.0, 1.16 - float(button_index) * 0.11, -0.354), Color(0.96, 0.85, 0.59))
+        var seam := CapsuleMesh.new()
+        seam.radius = 0.022
+        seam.height = 0.26
+        _add_part(overlay, "ShirtSeam", seam, Vector3(0.0, 1.06, -0.33), seam_color)
+    elif style == "overalls":
         var bib_mesh := SphereMesh.new()
         bib_mesh.radius = 0.5
         bib_mesh.height = 1.0
@@ -315,15 +333,44 @@ func _apply_outfit_style(style: String, bottom_color: Color, top_color: Color) -
         strap_mesh.height = 0.42
         _add_part(overlay, "OverallStrapLeft", strap_mesh, Vector3(-0.20, 1.43, -0.28), bottom_color)
         _add_part(overlay, "OverallStrapRight", strap_mesh, Vector3(0.20, 1.43, -0.28), bottom_color)
+        var buckle_mesh := SphereMesh.new()
+        buckle_mesh.radius = 0.045
+        buckle_mesh.height = 0.07
+        _add_part(overlay, "OverallButtonLeft", buckle_mesh, Vector3(-0.20, 1.42, -0.34), Color(0.91, 0.75, 0.39))
+        _add_part(overlay, "OverallButtonRight", buckle_mesh, Vector3(0.20, 1.42, -0.34), Color(0.91, 0.75, 0.39))
+        var bib_pocket := SphereMesh.new()
+        bib_pocket.radius = 0.5
+        bib_pocket.height = 1.0
+        var pocket := _add_part(overlay, "OverallPocket", bib_pocket, Vector3(0.0, 1.15, -0.371), bottom_color.lightened(0.12))
+        pocket.scale = Vector3(0.18, 0.13, 0.035)
     elif style == "dress":
-        var overlay := Node3D.new()
-        overlay.name = "OutfitOverlay"
-        add_child(overlay)
         var skirt_mesh := CylinderMesh.new()
         skirt_mesh.top_radius = 0.20
         skirt_mesh.bottom_radius = 0.43
         skirt_mesh.height = 0.55
-        _add_part(overlay, "DressSkirt", skirt_mesh, Vector3(0.0, 0.72, 0.0), top_color)
+        skirt_mesh.radial_segments = 32
+        var skirt := _add_part(overlay, "DressSkirt", skirt_mesh, Vector3(0.0, 0.72, 0.0), top_color)
+        skirt.rotation.x = 0.03
+        var waistband := _add_part(overlay, "DressWaist", skirt_mesh, Vector3(0.0, 1.00, 0.0), top_color.darkened(0.12))
+        waistband.scale = Vector3(1.0, 0.22, 1.0)
+        var bow_mesh := SphereMesh.new()
+        bow_mesh.radius = 0.10
+        bow_mesh.height = 0.10
+        var bow := _add_part(overlay, "DressBow", bow_mesh, Vector3(0.0, 1.05, -0.35), seam_color)
+        bow.scale = Vector3(1.4, 0.6, 0.5)
+
+    var cuff_mesh := TorusMesh.new()
+    cuff_mesh.inner_radius = 0.12
+    cuff_mesh.outer_radius = 0.16
+    _add_part(overlay, "SleeveCuffLeft", cuff_mesh, Vector3(-0.46, 0.73, 0.0), shadow_color)
+    _add_part(overlay, "SleeveCuffRight", cuff_mesh, Vector3(0.46, 0.73, 0.0), shadow_color)
+    var shoe_trim_mesh := SphereMesh.new()
+    shoe_trim_mesh.radius = 0.5
+    shoe_trim_mesh.height = 1.0
+    var left_sole := _add_part(overlay, "LeftSole", shoe_trim_mesh, Vector3(-0.17, 0.035, -0.08), Color(0.18, 0.16, 0.15))
+    left_sole.scale = Vector3(0.34, 0.045, 0.43)
+    var right_sole := _add_part(overlay, "RightSole", shoe_trim_mesh, Vector3(0.17, 0.035, -0.08), Color(0.18, 0.16, 0.15))
+    right_sole.scale = Vector3(0.34, 0.045, 0.43)
 
 func _set_part_color(part_name: String, color: Color) -> void:
     var part: MeshInstance3D = _parts.get(part_name)
