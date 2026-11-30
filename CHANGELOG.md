@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **docs(release): record Godot Android export fixes** ([2dffd12](https://github.com/Lanzkila/LittleWorldGame/commit/2dffd12f4dbde6ad421bc2e48416acff66701645)) — By **Lanz Magick**
+  - ✏️ Updated: release notes/0.1.0-dev.11.md
+
 - **fix(android): enable ETC2 ASTC texture imports** ([ae5026e](https://github.com/Lanzkila/LittleWorldGame/commit/ae5026e41fb3866d35e108b493a4e95396129bbe)) — By **Lanz Magick**
   - ✏️ Updated: project.godot
 
@@ -50,9 +53,6 @@
 
 - **docs: record changelog and channel build triggers** ([c480812](https://github.com/Lanzkila/LittleWorldGame/commit/c480812c63d9ca7f2d4b7e9930e4c0c251eb593c)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
-
-- **test: add changelog and automatic build trigger checks** ([ef5afa4](https://github.com/Lanzkila/LittleWorldGame/commit/ef5afa428c70cab8b8fe47a44adccde1769d36bf)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
