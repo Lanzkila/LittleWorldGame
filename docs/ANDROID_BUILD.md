@@ -89,6 +89,8 @@ The separate [Little World Auto Changelog workflow](../.github/workflows/auto-ch
 
 The current export preset builds one APK containing **ARM64-v8a and ARMv7** support. Its package ID is `com.lanzkila.littleworld`. Keep this package ID and the release keystore stable after distributing a public APK; changing either can prevent in-place updates.
 
+The Godot project enables `rendering/textures/vram_compression/import_etc2_astc` so Android imports ETC2/ASTC texture formats. Keep this enabled for Android export; changing it requires re-importing textures in a clean Godot project cache.
+
 Successful runs upload a 30-day GitHub Actions artifact. When **Publish Release** is enabled (or the trigger is a push), the workflow also creates/updates the matching versioned GitHub Release. Versions with `CHANNEL = "dev"`, `"beta"` or `"rc"` are marked as pre-releases; `"stable"` becomes the latest release.
 
 ## Fastlane
