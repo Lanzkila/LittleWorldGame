@@ -101,13 +101,19 @@ func _build_base_character() -> void:
     leg_mesh_right.height = 0.70
     _parts["right_leg"] = _add_part(self, "RightLeg", leg_mesh_right, Vector3(0.17, 0.39, 0.0), Color.WHITE)
 
-    var shoe_mesh_left := BoxMesh.new()
-    shoe_mesh_left.size = Vector3(0.32, 0.16, 0.42)
-    _parts["left_shoe"] = _add_part(self, "LeftShoe", shoe_mesh_left, Vector3(-0.17, 0.08, -0.07), Color.WHITE)
+    var shoe_mesh_left := SphereMesh.new()
+    shoe_mesh_left.radius = 0.5
+    shoe_mesh_left.height = 1.0
+    var left_shoe := _add_part(self, "LeftShoe", shoe_mesh_left, Vector3(-0.17, 0.08, -0.07), Color.WHITE)
+    left_shoe.scale = Vector3(0.34, 0.16, 0.44)
+    _parts["left_shoe"] = left_shoe
 
-    var shoe_mesh_right := BoxMesh.new()
-    shoe_mesh_right.size = Vector3(0.32, 0.16, 0.42)
-    _parts["right_shoe"] = _add_part(self, "RightShoe", shoe_mesh_right, Vector3(0.17, 0.08, -0.07), Color.WHITE)
+    var shoe_mesh_right := SphereMesh.new()
+    shoe_mesh_right.radius = 0.5
+    shoe_mesh_right.height = 1.0
+    var right_shoe := _add_part(self, "RightShoe", shoe_mesh_right, Vector3(0.17, 0.08, -0.07), Color.WHITE)
+    right_shoe.scale = Vector3(0.34, 0.16, 0.44)
+    _parts["right_shoe"] = right_shoe
 
     var eye_white_mesh_left := SphereMesh.new()
     eye_white_mesh_left.radius = 0.055
@@ -207,9 +213,13 @@ func _build_accessory(accessory: String, hair_color: Color, clothing_color: Colo
             cap_mesh.bottom_radius = 0.39
             cap_mesh.height = 0.18
             _add_part(_accessory_root, "Cap", cap_mesh, Vector3(0.0, 2.31, 0.0), clothing_color)
-            var brim_mesh := BoxMesh.new()
-            brim_mesh.size = Vector3(0.58, 0.06, 0.34)
-            _add_part(_accessory_root, "CapBrim", brim_mesh, Vector3(0.0, 2.25, -0.25), clothing_color)
+            var brim_mesh := CylinderMesh.new()
+            brim_mesh.top_radius = 0.24
+            brim_mesh.bottom_radius = 0.32
+            brim_mesh.height = 0.06
+            brim_mesh.radial_segments = 24
+            var brim := _add_part(_accessory_root, "CapBrim", brim_mesh, Vector3(0.0, 2.25, -0.25), clothing_color)
+            brim.scale = Vector3(1.0, 1.0, 0.72)
         "flower_crown":
             var crown_mesh := TorusMesh.new()
             crown_mesh.inner_radius = 0.31
@@ -232,11 +242,14 @@ func _apply_outfit_style(style: String, bottom_color: Color, top_color: Color) -
         var overlay := Node3D.new()
         overlay.name = "OutfitOverlay"
         add_child(overlay)
-        var bib_mesh := BoxMesh.new()
-        bib_mesh.size = Vector3(0.40, 0.43, 0.10)
-        _add_part(overlay, "OverallBib", bib_mesh, Vector3(0.0, 1.25, -0.29), bottom_color)
-        var strap_mesh := BoxMesh.new()
-        strap_mesh.size = Vector3(0.09, 0.38, 0.10)
+        var bib_mesh := SphereMesh.new()
+        bib_mesh.radius = 0.5
+        bib_mesh.height = 1.0
+        var bib := _add_part(overlay, "OverallBib", bib_mesh, Vector3(0.0, 1.25, -0.29), bottom_color)
+        bib.scale = Vector3(0.40, 0.43, 0.10)
+        var strap_mesh := CapsuleMesh.new()
+        strap_mesh.radius = 0.055
+        strap_mesh.height = 0.42
         _add_part(overlay, "OverallStrapLeft", strap_mesh, Vector3(-0.20, 1.43, -0.28), bottom_color)
         _add_part(overlay, "OverallStrapRight", strap_mesh, Vector3(0.20, 1.43, -0.28), bottom_color)
     elif style == "dress":
