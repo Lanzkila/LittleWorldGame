@@ -77,19 +77,31 @@ func _build_visual() -> void:
     visual.name = "NPCVisual"
     add_child(visual)
 
-    _add_box(visual, "Body", Vector3(0.0, 1.00, 0.0), Vector3(0.74, 0.88, 0.42), shirt_color)
-    _add_box(visual, "LeftArm", Vector3(-0.49, 0.98, 0.0), Vector3(0.22, 0.78, 0.24), shirt_color, Vector3(0.0, 0.0, -0.12))
-    _add_box(visual, "RightArm", Vector3(0.49, 0.98, 0.0), Vector3(0.22, 0.78, 0.24), shirt_color, Vector3(0.0, 0.0, 0.12))
-    _add_box(visual, "LeftLeg", Vector3(-0.20, 0.34, 0.02), Vector3(0.25, 0.68, 0.30), Color(0.20, 0.25, 0.34))
-    _add_box(visual, "RightLeg", Vector3(0.20, 0.34, 0.02), Vector3(0.25, 0.68, 0.30), Color(0.20, 0.25, 0.34))
-    _add_sphere(visual, "Head", Vector3(0.0, 1.68, -0.02), Vector3(0.48, 0.54, 0.44), skin_color)
-    _add_sphere(visual, "Hair", Vector3(0.0, 1.92, 0.03), Vector3(0.51, 0.28, 0.47), hair_color)
-    _add_sphere(visual, "HairBack", Vector3(0.0, 1.64, 0.22), Vector3(0.46, 0.48, 0.28), hair_color)
+    # Rounded proportions replace the old cuboid Roblox-like body and limbs.
+    _add_capsule(visual, "Body", Vector3(0.0, 1.12, 0.0), 0.35, 1.02, shirt_color)
+    _add_capsule(visual, "LeftArm", Vector3(-0.43, 1.05, 0.0), 0.13, 0.82, shirt_color, Vector3(0.0, 0.0, -0.22))
+    _add_capsule(visual, "RightArm", Vector3(0.43, 1.05, 0.0), 0.13, 0.82, shirt_color, Vector3(0.0, 0.0, 0.22))
+    _add_capsule(visual, "LeftLeg", Vector3(-0.17, 0.37, 0.02), 0.14, 0.70, Color(0.22, 0.27, 0.36))
+    _add_capsule(visual, "RightLeg", Vector3(0.17, 0.37, 0.02), 0.14, 0.70, Color(0.22, 0.27, 0.36))
+    _add_ellipsoid(visual, "LeftShoe", Vector3(-0.17, 0.11, -0.08), Vector3(0.19, 0.12, 0.28), Color(0.34, 0.25, 0.19))
+    _add_ellipsoid(visual, "RightShoe", Vector3(0.17, 0.11, -0.08), Vector3(0.19, 0.12, 0.28), Color(0.34, 0.25, 0.19))
+
+    _add_ellipsoid(visual, "Head", Vector3(0.0, 1.83, -0.015), Vector3(0.48, 0.53, 0.45), skin_color)
+    _add_ellipsoid(visual, "HairCap", Vector3(0.0, 2.08, 0.035), Vector3(0.51, 0.29, 0.48), hair_color)
+    _add_ellipsoid(visual, "HairBack", Vector3(0.0, 1.72, 0.20), Vector3(0.45, 0.44, 0.30), hair_color)
+    _add_ellipsoid(visual, "HairLockLeft", Vector3(-0.39, 1.84, -0.03), Vector3(0.13, 0.31, 0.16), hair_color)
+    _add_ellipsoid(visual, "HairLockRight", Vector3(0.39, 1.84, -0.03), Vector3(0.13, 0.31, 0.16), hair_color)
+
+    _add_ellipsoid(visual, "EyeWhiteLeft", Vector3(-0.15, 1.88, -0.405), Vector3(0.075, 0.095, 0.035), Color(1.0, 0.97, 0.88))
+    _add_ellipsoid(visual, "EyeWhiteRight", Vector3(0.15, 1.88, -0.405), Vector3(0.075, 0.095, 0.035), Color(1.0, 0.97, 0.88))
+    _add_ellipsoid(visual, "PupilLeft", Vector3(-0.15, 1.87, -0.438), Vector3(0.036, 0.054, 0.025), Color(0.12, 0.09, 0.08))
+    _add_ellipsoid(visual, "PupilRight", Vector3(0.15, 1.87, -0.438), Vector3(0.036, 0.054, 0.025), Color(0.12, 0.09, 0.08))
+    _add_ellipsoid(visual, "Nose", Vector3(0.0, 1.73, -0.444), Vector3(0.055, 0.045, 0.035), skin_color.darkened(0.06))
 
     var nameplate := Label3D.new()
     nameplate.name = "Nameplate"
     nameplate.text = display_name
-    nameplate.position = Vector3(0.0, 2.35, 0.0)
+    nameplate.position = Vector3(0.0, 2.58, 0.0)
     nameplate.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     nameplate.fixed_size = true
     nameplate.font_size = 28
@@ -98,18 +110,33 @@ func _build_visual() -> void:
     nameplate.outline_modulate = Color(0.08, 0.12, 0.12, 1.0)
     visual.add_child(nameplate)
 
-func _add_box(parent: Node3D, part_name: String, part_position: Vector3, part_size: Vector3, color: Color, rotation_value: Vector3 = Vector3.ZERO) -> void:
+func _add_capsule(
+    parent: Node3D,
+    part_name: String,
+    part_position: Vector3,
+    radius: float,
+    height: float,
+    color: Color,
+    rotation_value: Vector3 = Vector3.ZERO
+) -> void:
     var mesh_instance := MeshInstance3D.new()
     mesh_instance.name = part_name
-    var mesh := BoxMesh.new()
-    mesh.size = part_size
+    var mesh := CapsuleMesh.new()
+    mesh.radius = radius
+    mesh.height = height
     mesh_instance.mesh = mesh
     mesh_instance.position = part_position
     mesh_instance.rotation = rotation_value
     mesh_instance.material_override = _make_material(color)
     parent.add_child(mesh_instance)
 
-func _add_sphere(parent: Node3D, part_name: String, part_position: Vector3, part_size: Vector3, color: Color) -> void:
+func _add_ellipsoid(
+    parent: Node3D,
+    part_name: String,
+    part_position: Vector3,
+    part_size: Vector3,
+    color: Color
+) -> void:
     var mesh_instance := MeshInstance3D.new()
     mesh_instance.name = part_name
     var mesh := SphereMesh.new()
