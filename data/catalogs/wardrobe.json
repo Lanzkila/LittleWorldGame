@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "category": "wardrobe",
   "items": [
     {
@@ -8,7 +8,8 @@
       "slot": "outfit",
       "currency": null,
       "price": 0,
-      "unlocked_by_default": true
+      "unlocked_by_default": true,
+      "tier": "common"
     },
     {
       "id": "sunny_cap",
@@ -16,7 +17,8 @@
       "slot": "hat",
       "currency": "coin",
       "price": 80,
-      "unlocked_by_default": false
+      "unlocked_by_default": false,
+      "tier": "common"
     },
     {
       "id": "garden_boots",
@@ -24,7 +26,8 @@
       "slot": "shoes",
       "currency": "coin",
       "price": 120,
-      "unlocked_by_default": false
+      "unlocked_by_default": false,
+      "tier": "uncommon"
     },
     {
       "id": "flower_crown",
@@ -32,7 +35,8 @@
       "slot": "accessory",
       "currency": "diamond",
       "price": 5,
-      "unlocked_by_default": false
+      "unlocked_by_default": false,
+      "tier": "epic"
     },
     {
       "id": "blue_raincoat",
@@ -40,7 +44,8 @@
       "slot": "top",
       "currency": "coin",
       "price": 180,
-      "unlocked_by_default": false
+      "unlocked_by_default": false,
+      "tier": "rare"
     }
   ]
 }
