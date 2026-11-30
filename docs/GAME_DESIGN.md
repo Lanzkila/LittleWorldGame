@@ -6,6 +6,14 @@ Little World is a gentle 3D island-life adventure. Players create a character, e
 
 The game should be approachable for players under 10 without feeling like a school exercise or a game made only for very young children. Its tone should remain enjoyable for older siblings, parents and other family members.
 
+## Visual direction
+
+Little World uses a **cozy stylized 3D** art direction: rounded silhouettes, readable proportions, lush natural spaces, textured foliage, warm daylight, soft shadows and bright but controlled colours. The visual quality bar should feel comparable to polished cozy life-simulation adventures, while the island layout, characters, interface and identity remain original.
+
+Avoid voxel/brick construction, block-limbed avatars, primitive cone-tree forests and flat placeholder scenery as the finished look. The island should feel organic and lived in: irregular planting groups, mixed tree silhouettes, flowers, shoreline detail, curved paths, small cottages and varied ground cover. Models must stay efficient enough for Android hardware; visual polish should come from cohesive shapes, materials, lighting and animation rather than excessive polygon counts.
+
+The current art pass replaces the first island's placeholder trees, rocks and path with selected textured models from Quaternius' CC0 Stylized Nature MegaKit. See [asset credits](ASSET_CREDITS.md). This is the environment-art foundation, not the final character/animal art pass.
+
 ## First release boundary
 
 The first playable milestone contains **one large island**. It is divided into themed areas that can be opened and developed over time:
@@ -44,7 +52,7 @@ The first achievement set recognises a first harvest, a larger harvest, wildlife
 
 These tasks are designed to be relaxed and finite. There are no daily quest resets, login streaks, real-world expiry timers, forced quest chains or penalties for ignoring an activity. Players can stop and return whenever they like.
 
-NPCs are stationary procedural low-poly placeholders. Schedules, branching conversations, voice acting, relationships, final character meshes and more island residents remain future work.
+Mira and Kai now use rounded procedural first-pass avatars with simple facial details and gentle idle motion rather than block-shaped bodies. These are still interim models: rigged character meshes, expressive animation, schedules, branching conversations, voice acting, relationships and more island residents remain future work.
 
 ## Animals
 
@@ -55,7 +63,7 @@ Animals have two roles:
 
 Animal interactions should be gentle. The game will not use frightening or graphic animal harm.
 
-The first animal prototype includes adoptable cats, dogs and rabbits; a farm chicken; and wildlife such as deer, foxes, squirrels and butterflies. Wildlife can be discovered and observed, pets can be adopted and followed, and farm animals can be fed. Pet snacks and farm feed are managed locally; there are no purchases or timers in this care loop. First-time discovery of a wildlife species grants one Diamond; repeated observations do not repeat the reward.
+The first animal prototype includes adoptable cats, dogs and rabbits; a farm chicken; and wildlife such as deer, foxes, squirrels and butterflies. Their current procedural shapes are gameplay placeholders; final textured animal models and species-specific idle, walk and interaction animations remain art tasks. Wildlife can be discovered and observed, pets can be adopted and followed, and farm animals can be fed. Pet snacks and farm feed are managed locally; there are no purchases or timers in this care loop. First-time discovery of a wildlife species grants one Diamond; repeated observations do not repeat the reward.
 
 ## Plants, gardening and crafting
 
