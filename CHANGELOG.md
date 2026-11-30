@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **docs: record published dev.18 APK and remaining device gate** ([9070603](https://github.com/Lanzkila/LittleWorldGame/commit/9070603a35129b3ea71d66fae8c54a4b4542f1f5)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
+- **docs: link dev.18 prerelease and final APK validation** ([1e3a676](https://github.com/Lanzkila/LittleWorldGame/commit/1e3a67635202ecd575399a35d2cb5183d70e6640)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
+- **docs: finalize dev.18 release validation and checksum** ([5a9faa3](https://github.com/Lanzkila/LittleWorldGame/commit/5a9faa31f81df24f6a46cdae5ec1414ce45afb21)) — By **Lanz Magick**
+  - ✏️ Updated: release notes/0.1.0-dev.18.md
+
 - **docs: mark dev.18 CI model and compile checks passed** ([726616c](https://github.com/Lanzkila/LittleWorldGame/commit/726616cb06a64a47b1d4bfc759ed909e19a166b3)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
 
@@ -44,15 +53,6 @@
 
 - **docs: record Gobkit CC0 model sources and licences** ([665026f](https://github.com/Lanzkila/LittleWorldGame/commit/665026f1a4d897ae4b688b3e9821e63c2e20990a)) — By **Lanz Magick**
   - ✏️ Updated: docs/ASSET_CREDITS.md
-
-- **docs: update dev.18 rigged asset overview** ([a2cdbf1](https://github.com/Lanzkila/LittleWorldGame/commit/a2cdbf1bf0ed01811fbb44cd3c5e0c7e048ef5ad)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
-
-- **build: import Gobkit rigs during Android validation** ([7b770ec](https://github.com/Lanzkila/LittleWorldGame/commit/7b770ec75228a1a360261867e5dde9049f373b24)) — By **Lanz Magick**
-  - ✏️ Updated: fastlane/Fastfile
-
-- **test: verify Gobkit rigs and idle walk animation clips** ([8138fa8](https://github.com/Lanzkila/LittleWorldGame/commit/8138fa8de8f8b9d23d024fde243d5558d9055c4c)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/tests/animal_asset_smoke_test.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
