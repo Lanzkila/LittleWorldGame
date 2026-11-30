@@ -1,5 +1,8 @@
 extends CharacterBody3D
 
+signal interaction_prompt_changed(prompt: String)
+signal interaction_feedback(message: String)
+
 @export var move_speed: float = 5.5
 @export var acceleration: float = 18.0
 @export var gravity: float = 18.0
@@ -8,8 +11,10 @@ extends CharacterBody3D
 
 @onready var body_visual: MeshInstance3D = $Body
 @onready var follow_camera: Camera3D = $SpringArm3D/Camera3D
+@onready var interaction_area: Area3D = $InteractionArea
 
 var _spawn_position: Vector3
+var _current_interactable: Area3D
 
 func _ready() -> void:
     _spawn_position = global_position
@@ -53,6 +58,7 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
     _keep_player_inside_island()
     _recover_if_fallen()
+    _refresh_interaction_target()
 
 func _keep_player_inside_island() -> void:
     var horizontal_position := Vector2(global_position.x, global_position.z)
@@ -76,3 +82,40 @@ func _recover_if_fallen() -> void:
 
     global_position = _spawn_position
     velocity = Vector3.ZERO
+
+func _refresh_interaction_target() -> void:
+    if interaction_area == null:
+        return
+
+    var nearest: Area3D
+    var nearest_distance := INF
+
+    for candidate in interaction_area.get_overlapping_areas():
+        if not candidate.is_in_group("interactable"):
+            continue
+        if not candidate.has_method("get_interaction_prompt"):
+            continue
+
+        var distance := global_position.distance_squared_to(candidate.global_position)
+        if distance < nearest_distance:
+            nearest_distance = distance
+            nearest = candidate
+
+    if nearest == _current_interactable:
+        return
+
+    _current_interactable = nearest
+    var prompt := ""
+    if is_instance_valid(_current_interactable):
+        prompt = _current_interactable.get_interaction_prompt()
+    interaction_prompt_changed.emit(prompt)
+
+func interact_with_current() -> void:
+    if not is_instance_valid(_current_interactable):
+        return
+    if not _current_interactable.has_method("interact"):
+        return
+
+    var message: Variant = _current_interactable.interact()
+    if message is String and not message.is_empty():
+        interaction_feedback.emit(message)

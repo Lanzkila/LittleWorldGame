@@ -21,6 +21,7 @@ const DEFAULT_DATA: Dictionary = {
     "settings": {
         "music_volume": 0.8,
         "sfx_volume": 0.8,
+        "master_volume": 0.8,
         "language": "en"
     }
 }
@@ -79,6 +80,16 @@ func get_coin() -> int:
 func get_diamond() -> int:
     var wallet: Dictionary = data.get("wallet", {})
     return int(wallet.get("diamond", 0))
+
+func get_master_volume() -> float:
+    var settings: Dictionary = data.get("settings", {})
+    return clampf(float(settings.get("master_volume", 0.8)), 0.0, 1.0)
+
+func set_master_volume(value: float) -> void:
+    var settings: Dictionary = data.get("settings", {})
+    settings["master_volume"] = clampf(value, 0.0, 1.0)
+    data["settings"] = settings
+    save_game()
 
 func add_currency(currency_id: StringName, amount: int) -> bool:
     if amount <= 0:

@@ -20,8 +20,12 @@ The order below prioritizes a small, testable offline game before expanding its 
 - [x] Add a circular movement limit and recovery if the player falls below the island.
 - [x] Add a simple control hint and mobile directional pad source.
 - [ ] Open the project in Godot and validate the scene, scripts and collisions.
-- [ ] Add interaction prompts and usable objects.
-- [ ] Add pause menu, settings and safe exit behaviour.
+- [x] Add a reusable interaction-area component and nearby-object prompt.
+- [x] Add welcome and garden information signs as the first usable objects.
+- [x] Add PC keyboard and mobile touch interaction input.
+- [x] Add a pause menu with Resume, Settings and Save and Exit.
+- [x] Add a locally saved master-volume setting.
+- [ ] Open the project in Godot and validate the scene, scripts and collisions.
 - [ ] Test on a modest Android device and profile performance.
 
 **Validation note:** Phase 1 source has been expanded, but its runtime checklist remains open until the project is run in Godot and tested on a device.

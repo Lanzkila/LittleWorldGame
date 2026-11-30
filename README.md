@@ -23,8 +23,8 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 
 ## Prototype controls
 
-- **PC:** WASD to move.
-- **Android:** A simple on-screen directional pad is shown on mobile builds.
+- **PC:** WASD to move, E to interact, Esc to pause.
+- **Android:** On-screen directional pad, Interact and Pause buttons are shown on mobile builds.
 - The camera follows the player from behind.
 
 ## Repository map
@@ -37,6 +37,6 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 
 ## Current status
 
-Early development. The project scaffold and expanded first-island blockout are committed, but the scene has **not yet been opened or run in the Godot editor**. Character creation, animal behaviour, farming, inventory and the Store are planned systems and are not implemented yet.
+Early development. The first interaction signs, pause menu and local master-volume setting have been added. The project has **not yet been opened or run in the Godot editor**. Character creation, animal behaviour, farming, inventory and the Store are still planned systems.
 
 See [the roadmap](docs/ROADMAP.md) for the current development order.

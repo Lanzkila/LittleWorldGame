@@ -2,6 +2,7 @@ extends Node3D
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const HUD_SCENE: PackedScene = preload("res://scenes/ui/hud.tscn")
+const INTERACTABLE_SCRIPT: Script = preload("res://scripts/world/interactable.gd")
 const ISLAND_RADIUS: float = 32.0
 
 func _ready() -> void:
@@ -21,6 +22,8 @@ func _ready() -> void:
 
     var hud := HUD_SCENE.instantiate()
     add_child(hud)
+    if hud.has_method("set_player"):
+        hud.set_player(player)
 
 func _create_environment() -> void:
     var world_environment := WorldEnvironment.new()
@@ -116,6 +119,52 @@ func _create_scenery() -> void:
         _create_rock(Vector3(point.x, 0.0, point.y))
 
     _create_small_cabin()
+    _create_interactive_sign(
+        Vector3(2.4, 0.0, 2.4),
+        "Welcome Board",
+        "Welcome to Little World!\n\nExplore the island, visit the village and discover friendly animals.\n\nTake your time and enjoy the journey."
+    )
+    _create_interactive_sign(
+        Vector3(11.0, 0.0, -3.0),
+        "Garden Guide",
+        "This is your starter garden.\n\nSoon you will be able to plant seeds, water crops and harvest produce here."
+    )
+
+func _create_interactive_sign(origin: Vector3, title: String, details: String) -> void:
+    var sign_area := Area3D.new()
+    sign_area.position = origin
+    sign_area.collision_layer = 1
+    sign_area.collision_mask = 1
+    sign_area.set_script(INTERACTABLE_SCRIPT)
+    sign_area.set("display_name", title)
+    sign_area.set("interaction_description", details)
+    add_child(sign_area)
+
+    var interaction_shape := CollisionShape3D.new()
+    var interaction_sphere := SphereShape3D.new()
+    interaction_sphere.radius = 3.0
+    interaction_shape.shape = interaction_sphere
+    interaction_shape.position = Vector3(0.0, 1.0, 0.0)
+    sign_area.add_child(interaction_shape)
+
+    var post := MeshInstance3D.new()
+    var post_mesh := CylinderMesh.new()
+    post_mesh.top_radius = 0.10
+    post_mesh.bottom_radius = 0.14
+    post_mesh.height = 1.8
+    post_mesh.radial_segments = 8
+    post.mesh = post_mesh
+    post.position = Vector3(0.0, 0.9, 0.0)
+    post.material_override = _make_material(Color(0.38, 0.24, 0.14), 1.0)
+    sign_area.add_child(post)
+
+    var board := MeshInstance3D.new()
+    var board_mesh := BoxMesh.new()
+    board_mesh.size = Vector3(2.0, 1.0, 0.16)
+    board.mesh = board_mesh
+    board.position = Vector3(0.0, 1.65, 0.0)
+    board.material_override = _make_material(Color(0.66, 0.43, 0.24), 1.0)
+    sign_area.add_child(board)
 
 func _create_tree(origin: Vector3, scale_factor: float) -> void:
     var tree_body := StaticBody3D.new()
