@@ -40,11 +40,13 @@ Animals have two roles:
 
 Animal interactions should be gentle. The game will not use frightening or graphic animal harm.
 
-The first animal prototype includes adoptable cats, dogs and rabbits; a farm chicken; and wildlife such as deer, foxes, squirrels and butterflies. Wildlife can be discovered and observed, pets can be adopted and followed, and farm animals can be fed. Pet snacks and farm feed are earned/managed locally for the prototype; there are no purchases or timers in this care loop.
+The first animal prototype includes adoptable cats, dogs and rabbits; a farm chicken; and wildlife such as deer, foxes, squirrels and butterflies. Wildlife can be discovered and observed, pets can be adopted and followed, and farm animals can be fed. Pet snacks and farm feed are managed locally; there are no purchases or timers in this care loop.
 
-## Plants and home life
+## Plants, gardening and crafting
 
-Planned activities include planting seeds, watering crops, harvesting produce, crafting simple decorations and arranging a personal home or garden.
+The starter garden contains four interactive plots. Players choose one of their available seeds from Garden & Inventory, plant it in an empty plot, water it twice and harvest the crop when it is ready. The initial plant catalog includes carrots, tomatoes, strawberries, sunflowers and daisies.
+
+Growth is based on friendly player interactions rather than real-world time. Crops do not wilt, disappear or decay when the player closes the game. Harvests are added to the local produce inventory. The first recipe combines two carrots and two tomatoes into a Veggie Basket. More crops, decorations, recipes and crafting stations can be added later.
 
 ## Store and currencies
 
@@ -55,7 +57,7 @@ The in-game Store will use two earn-only currencies:
 
 Currency is earned through play; there are no real-money top-ups, loot boxes, gambling mechanics, paid random rewards or purchase pressure. Store prices and item availability are controlled by local game data.
 
-The Store, inventory and purchase flow are planned systems. The current prototype only establishes a local save foundation and starter catalog data.
+The Store and a full inventory grid are still planned systems. The current Garden & Inventory screen is an early inventory view for seeds, produce and crafted goods.
 
 ## Child-friendly design principles
 
@@ -69,10 +71,9 @@ The Store, inventory and purchase flow are planned systems. The current prototyp
 
 ## Offline-first rule
 
-The core game must remain playable with the device in airplane mode. Player profile, wallet, inventory, discoveries and world progress are stored locally. No account, external hosting, backend or cloud service is required for the planned single-player experience.
+The core game must remain playable with the device in airplane mode. Player profile, wallet, inventory, discoveries, garden plots and animal companion progress are stored locally. No account, external hosting, backend or cloud service is required for the planned single-player experience.
 
 This means cloud sync, online multiplayer and remote content delivery are outside the first release scope. New content will be delivered through normal game updates.
-
 
 ## Distant island preview
 
