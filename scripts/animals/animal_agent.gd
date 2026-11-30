@@ -8,7 +8,16 @@ extends Area3D
 @export var wander_radius: float = 4.0
 @export var move_speed: float = 1.25
 
+const ANIMATED_ANIMAL_ROOT: String = "res://assets/external/quaternius/ultimate_animated_animals/"
+const ANIMATED_ANIMAL_MODELS: Dictionary = {
+    "dog": "ShibaInu",
+    "deer": "Deer",
+    "fox": "Fox"
+}
+
 var _visual_root: Node3D
+var _animal_animation_player: AnimationPlayer
+var _current_animal_animation: String = ""
 var _nameplate: Label3D
 var _origin: Vector3
 var _wander_target: Vector3
@@ -53,29 +62,95 @@ func _build_visual() -> void:
     _visual_root.name = "AnimalVisual"
     add_child(_visual_root)
 
-    match species_id:
-        "cat":
-            _build_cat()
-        "dog":
-            _build_dog()
-        "rabbit":
-            _build_rabbit()
-        "chicken":
-            _build_chicken()
-        "deer":
-            _build_deer()
-        "fox":
-            _build_fox()
-        "squirrel":
-            _build_squirrel()
-        "butterfly":
-            _build_butterfly()
-        _:
-            _add_ellipsoid("Body", Vector3(0.0, 0.55, 0.0), Vector3(0.55, 0.4, 0.72), Color(0.65, 0.64, 0.58))
+    if not _build_animated_animal_model():
+        match species_id:
+            "cat":
+                _build_cat()
+            "dog":
+                _build_dog()
+            "rabbit":
+                _build_rabbit()
+            "chicken":
+                _build_chicken()
+            "deer":
+                _build_deer()
+            "fox":
+                _build_fox()
+            "squirrel":
+                _build_squirrel()
+            "butterfly":
+                _build_butterfly()
+            _:
+                _add_ellipsoid("Body", Vector3(0.0, 0.55, 0.0), Vector3(0.55, 0.4, 0.72), Color(0.65, 0.64, 0.58))
 
     if _is_companion:
         add_to_group("adopted_companions")
         _ensure_nameplate()
+
+func _build_animated_animal_model() -> bool:
+    var model_name: String = str(ANIMATED_ANIMAL_MODELS.get(species_id, ""))
+    if model_name.is_empty():
+        return false
+
+    var model_path := ANIMATED_ANIMAL_ROOT + model_name + ".glb"
+    var packed_scene := ResourceLoader.load(model_path) as PackedScene
+    if packed_scene == null:
+        push_warning("Animated animal model is missing or could not be imported: " + model_path)
+        return false
+
+    var model_instance := packed_scene.instantiate() as Node3D
+    if model_instance == null:
+        push_warning("Animated animal model root is not Node3D: " + model_path)
+        return false
+
+    model_instance.name = "AnimatedAnimalModel"
+    model_instance.scale = Vector3.ONE * _get_animated_animal_scale(species_id)
+    _visual_root.add_child(model_instance)
+
+    _animal_animation_player = _find_animation_player(model_instance)
+    if _animal_animation_player != null:
+        _play_animal_animation(["Idle", "Idle_2", "Idle_Headlow", "Idle_2_HeadLow"])
+    else:
+        push_warning("Animated animal has no AnimationPlayer: " + model_path)
+
+    return true
+
+func _get_animated_animal_scale(animal_species: String) -> float:
+    match animal_species:
+        "dog":
+            return 0.76
+        "deer":
+            return 0.62
+        "fox":
+            return 0.72
+    return 0.7
+
+func _find_animation_player(node: Node) -> AnimationPlayer:
+    if node is AnimationPlayer:
+        return node as AnimationPlayer
+    for child in node.get_children():
+        var found := _find_animation_player(child)
+        if found != null:
+            return found
+    return null
+
+func _play_animal_animation(preferred_names: Array[String]) -> void:
+    if _animal_animation_player == null:
+        return
+    for animation_name in preferred_names:
+        if _animal_animation_player.has_animation(animation_name):
+            if _current_animal_animation != animation_name:
+                _animal_animation_player.play(animation_name)
+                _current_animal_animation = animation_name
+            return
+
+func _set_animal_moving(is_moving: bool) -> void:
+    if _animal_animation_player == null:
+        return
+    if is_moving:
+        _play_animal_animation(["Walk", "Gallop"])
+    else:
+        _play_animal_animation(["Idle", "Idle_2", "Idle_Headlow", "Idle_2_HeadLow"])
 
 func _ensure_nameplate() -> void:
     if is_instance_valid(_nameplate) or _visual_root == null:
@@ -273,9 +348,11 @@ func _update_wandering(delta: float) -> void:
     _wander_timer -= delta
     var distance := Vector2(global_position.x - _wander_target.x, global_position.z - _wander_target.z).length()
     if _wander_timer <= 0.0 or distance < 0.25:
+        _set_animal_moving(false)
         _choose_wander_target()
         return
 
+    _set_animal_moving(true)
     var direction := _wander_target - global_position
     direction.y = 0.0
     if direction.length_squared() <= 0.001:
@@ -293,9 +370,12 @@ func _update_companion_follow(delta: float) -> void:
     target.y = global_position.y
     var distance := global_position.distance_to(target)
     if distance > 2.2:
+        _set_animal_moving(true)
         var direction := target - global_position
         _face_direction(direction, delta)
         global_position = global_position.move_toward(target, 3.1 * delta)
+    else:
+        _set_animal_moving(false)
 
 func _face_direction(direction: Vector3, delta: float) -> void:
     if _visual_root == null or direction.length_squared() <= 0.001:
