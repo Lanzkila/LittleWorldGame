@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **feat(character): add layered clothing details and footwear trim** ([d8ebc98](https://github.com/Lanzkila/LittleWorldGame/commit/d8ebc98c5f1c1ab152f5ccc346e0ad597b275937)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/player/character_visual.gd
+
 - **feat(ui): apply warm island theme to HUD and menus** ([e1c3ff4](https://github.com/Lanzkila/LittleWorldGame/commit/e1c3ff457ae018c38dbaf9e91b1ba9a16a3293c2)) — By **Lanz Magick**
   - ✏️ Updated: scripts/ui/hud.gd
 
@@ -50,9 +53,6 @@
 
 - **test(android): run gameplay world performance smoke test** ([38387c9](https://github.com/Lanzkila/LittleWorldGame/commit/38387c92a0d5683c9d176d14e47515978b42dea0)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
-
-- **test(world): verify batched scenery and lightweight terrain collision** ([69cff54](https://github.com/Lanzkila/LittleWorldGame/commit/69cff5400077ab7209175810e575752ec96a5ace)) — By **Lanz Magick**
-  - ➕ Added: scripts/tests/world_perf_smoke_test.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
