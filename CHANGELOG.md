@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **docs: record dev.18 CI validation results** ([c018472](https://github.com/Lanzkila/LittleWorldGame/commit/c018472ab534d9c1e51cc671e24409a63248b262)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
+- **docs: record dev.18 rigged asset validation success** ([ebea131](https://github.com/Lanzkila/LittleWorldGame/commit/ebea131921cf5e62045d03a7dc3832eda03df965)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
+- **docs: record successful dev.18 asset CI and APK test** ([fd839bf](https://github.com/Lanzkila/LittleWorldGame/commit/fd839bf860baff1d5c5218b197389b0e6c2072d7)) — By **Lanz Magick**
+  - ✏️ Updated: release notes/0.1.0-dev.18.md
+
 - **assets: pin SHA-256 for all selected Gobkit GLBs** ([7378ae9](https://github.com/Lanzkila/LittleWorldGame/commit/7378ae96e2da0ec258922df7003b2713c48624e6)) — By **Lanz Magick**
   - ✏️ Updated: scripts/assets/fetch_gobkit_assets.sh
 
@@ -44,15 +53,6 @@
 
 - **assets: add CC0 Gobkit rigged character and animal downloader** ([2d55088](https://github.com/Lanzkila/LittleWorldGame/commit/2d550883e3e4957382f40fb53cd012eca74bbc4d)) — By **Lanz Magick**
   - ➕ Added: scripts/assets/fetch_gobkit_assets.sh
-
-- **art: replace Mira and Kai placeholders with rigged Gobkit NPCs** ([cae7cfa](https://github.com/Lanzkila/LittleWorldGame/commit/cae7cfa7d30c5729bb326243dd46cab6b5d3bd58)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/npc_agent.gd
-
-- **art: use rigged Gobkit animal models and animation clips** ([6b557cf](https://github.com/Lanzkila/LittleWorldGame/commit/6b557cf46e8f8817d5f4772f0cac0e130de803e4)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/animals/animal_agent.gd
-
-- **docs: prepare dev.18 rigged asset release notes before build** ([6e61115](https://github.com/Lanzkila/LittleWorldGame/commit/6e611153325fb8759dc072fc2d693afb8351dbbd)) — By **Lanz Magick**
-  - ➕ Added: release notes/0.1.0-dev.18.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
