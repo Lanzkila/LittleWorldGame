@@ -34,7 +34,7 @@ func _ready() -> void:
     if role == "companion" and not _is_companion:
         _choose_wander_target()
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
     if _is_companion:
         _update_companion_follow(delta)
     elif role == "wildlife" or role == "farm" or role == "companion":

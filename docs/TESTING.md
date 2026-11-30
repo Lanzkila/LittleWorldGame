@@ -60,7 +60,7 @@ The current avatar is made from primitive meshes for the first playable prototyp
 - [ ] Approach a companion and confirm the Adopt prompt appears.
 - [ ] Adopt a companion and confirm it follows the player.
 - [ ] Open Pause → My Animals and confirm the new companion is listed.
-- [ ] Rename a companion and confirm the nameplate and list update after re-entering the world.
+- [ ] Rename a companion and confirm the nameplate and list update immediately, then persist after relaunch.
 - [ ] Feed a companion and confirm pet-food count decreases and hunger/happiness increase.
 - [ ] Confirm a companion remains adopted after closing and relaunching the game.
 - [ ] Confirm deer, fox, squirrel and butterfly wander within their habitat areas.

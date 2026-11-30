@@ -325,6 +325,23 @@ func _show_animals_menu() -> void:
             rename_row.add_child(save_name_button)
             pause_content.add_child(rename_row)
 
+    var farm_care_counts: Dictionary = SaveManager.get_farm_care_counts()
+    var farm_care_text := "Farm care: "
+    if farm_care_counts.is_empty():
+        farm_care_text += "none yet"
+    else:
+        var first_farm_animal := true
+        for species_id in farm_care_counts:
+            if not first_farm_animal:
+                farm_care_text += ", "
+            farm_care_text += "%s (%d)" % [str(species_id).capitalize(), int(farm_care_counts[species_id])]
+            first_farm_animal = false
+
+    var farm_care_label := Label.new()
+    farm_care_label.text = farm_care_text
+    farm_care_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_content.add_child(farm_care_label)
+
     var discovered: Array = SaveManager.get_discovered_animals()
     var discovered_text := "Wildlife discovered: "
     if discovered.is_empty():

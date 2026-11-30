@@ -307,6 +307,11 @@ func get_animal_feed_count() -> int:
     var supplies: Dictionary = data.get("supplies", {})
     return int(supplies.get("animal_feed", 0))
 
+func get_farm_care_counts() -> Dictionary:
+    var animal_data: Dictionary = data.get("animal_data", {})
+    var care_counts: Dictionary = animal_data.get("farm_care_counts", {})
+    return care_counts.duplicate(true)
+
 func save_game() -> void:
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
