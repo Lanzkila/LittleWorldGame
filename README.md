@@ -10,7 +10,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 - **Play style:** Single-player, exploration, gentle quests, collecting, gardening, crafting, decorating and caring for animals.
 - **Player:** Create and customize your own character.
 - **Animals:** Wildlife lives in natural habitats; companion animals can be adopted and cared for.
-- **Economy:** Earn-only Coins and Diamonds, spent in an in-game Store. No real-money purchases, loot boxes or paid currency.
+- **Economy:** Earn-only Coins and Diamonds in a fixed offline Store. No real-money purchases, loot boxes or paid currency.
 - **Connectivity:** The core game is designed to work offline. No external server, hosting or backend is required.
 
 ## Open the project
@@ -19,14 +19,17 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 2. Import this repository by selecting its `project.godot` file.
 3. Press **F6** to run the current scene, or **F5** to run the project.
 
-The current scene is an early blockout prototype with a sandy shoreline, grassy center, solid trees and rocks, a path to the starter cabin and four interactive garden plots. The island and crop visuals use generated 3D shapes, not final art assets.
+The current scene is an early blockout prototype with a sandy shoreline, grassy center, solid trees and rocks, a path to the starter cabin and four interactive garden plots. The island, animal and crop visuals use generated 3D shapes, not final art assets.
 
 ## Prototype controls
 
 - **PC:** WASD to move, E to interact, Esc to pause.
-- **Pause menu:** Character Creator, My Animals, Garden & Inventory and Settings.
+- **Pause menu:** Character Creator, My Animals, Garden & Inventory, Inventory, Store and Settings.
 - **Garden:** Choose a seed in Garden & Inventory, approach an empty plot and press E (or Interact on mobile) to plant. Water a crop twice, then harvest it.
 - **Crafting:** Harvest two carrots and two tomatoes to craft a Veggie Basket from Garden & Inventory.
+- **Inventory:** Browse owned wardrobe, furniture, tools, seeds, produce, crafted items, supplies and animals.
+- **Store:** Buy fixed catalog items with earned Coin or Diamond. Every purchase has a confirmation screen; the Store has no real-money transactions.
+- **Rewards:** Harvesting grants two Coins per produce unit. First-time discovery of a wildlife species grants one Diamond.
 - **Android:** On-screen directional pad, Interact and Pause buttons are shown on mobile builds.
 - The camera follows the player from behind.
 
@@ -34,14 +37,14 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 
 - `scenes/` — Godot scenes.
 - `scripts/` — gameplay and UI scripts.
-- `data/catalogs/` — starter data definitions for wardrobe, animals, plants, recipes and the Store.
+- `data/catalogs/` — starter data definitions for wardrobe, animals, plants, recipes, items and the Store.
 - `docs/` — design, architecture and roadmap.
 - `release notes/` — project change history.
 
 ## Current status
 
-Early development. The project includes the first island blockout, local character creator, companion and wildlife prototype, and four locally saved garden plots with planting, watering and harvesting. Seed, produce and crafted-item counts are stored offline. A first recipe crafts a Veggie Basket from carrots and tomatoes. Island 02 remains a distant locked visual preview only.
+Early development. The project includes the first island blockout, local character creator, companion and wildlife prototype, four locally saved garden plots, a first crafting recipe, a category-filtered inventory and an offline Store. Seed, produce, crafted-item counts, ownership and balances are stored locally. Coin is earned from harvesting and Diamond from first-time wildlife discoveries. Island 02 remains a distant locked visual preview only.
 
-The project has **not yet been opened or run in the Godot editor** in the current development environment. Runtime parsing, Android device testing and APK export are still pending. Crop and animal visuals remain procedural placeholders; the full inventory grid and Store are future phases.
+The project has **not yet been opened or run in the Godot editor** in the current development environment. Runtime parsing, Android device testing and APK export are still pending. Crop, animal and item previews remain procedural or colour-based placeholders; character equipment visuals and furniture placement are future work.
 
 See [the roadmap](docs/ROADMAP.md) for the current development order.
