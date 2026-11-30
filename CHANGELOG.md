@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Document pinned 3D asset setup in Android build** ([aa5e13d](https://github.com/Lanzkila/LittleWorldGame/commit/aa5e13de74b7ae294c7983ff540e63bf1b970153)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ANDROID_BUILD.md
+
 - **Document the stylized environment art foundation** ([e601d07](https://github.com/Lanzkila/LittleWorldGame/commit/e601d078c895c4c7406b3a7747487165321acc34)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -50,9 +53,6 @@
 
 - **Replace island blockout with stylized nature assets and organic scenery** ([431ad49](https://github.com/Lanzkila/LittleWorldGame/commit/431ad49507551536dc4fb38eb685a3195ed3dcf8)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
-
-- **Fetch verified CC0 nature assets before Godot import** ([17e155e](https://github.com/Lanzkila/LittleWorldGame/commit/17e155ebd38afe97c99e3f92fd8b79ddc0965c8b)) — By **Lanz Magick**
-  - ✏️ Updated: fastlane/Fastfile
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
