@@ -10,7 +10,10 @@ func _ready() -> void:
     _create_island_ground()
     _create_scenery()
 
-    var player := PLAYER_SCENE.instantiate()
+    var player := PLAYER_SCENE.instantiate() as CharacterBody3D
+    if player == null:
+        push_error("The player scene could not be instantiated as CharacterBody3D.")
+        return
     player.position = Vector3(0.0, 0.05, 4.0)
     add_child(player)
 
