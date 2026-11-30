@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Record verified dev12 Godot import and signed APK build** ([863b1cb](https://github.com/Lanzkila/LittleWorldGame/commit/863b1cb9f04428a143d761318f73787d8e808c8b)) — By **Lanz Magick**
+  - ✏️ Updated: release notes/0.1.0-dev.12.md
+
 - **Synchronize Godot config version to dev12** ([7835cd2](https://github.com/Lanzkila/LittleWorldGame/commit/7835cd26cf69d96cbcd38b27e3c1b2a8e2685c9a)) — By **Lanz Magick**
   - ✏️ Updated: project.godot
 
@@ -50,9 +53,6 @@
 
 - **Replace distant island block silhouettes with organic landforms and model trees** ([f5317e1](https://github.com/Lanzkila/LittleWorldGame/commit/f5317e13cfe5c611f96b154ce52f24ee72567dde)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/locked_island_preview.gd
-
-- **Add subtle resident idle motion** ([13ec92f](https://github.com/Lanzkila/LittleWorldGame/commit/13ec92ff968739d024cadacd4ea99e80ce15826f)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/npc_agent.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
