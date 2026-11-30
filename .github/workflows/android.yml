@@ -1,7 +1,27 @@
 name: Little World Android Build
+run-name: ${{ inputs.run_title != '' && inputs.run_title || (github.event_name == 'workflow_dispatch' && format('Little World {0} Build', inputs.release_channel == 'prerelease' && 'Pre-release' || 'Stable') || github.event.head_commit.message || 'Little World Android Build') }}
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish the signed build as a GitHub Release after all checks pass"
+        required: true
+        default: true
+        type: boolean
+      release_channel:
+        description: "Choose the channel that matches CHANNEL in builtsrc/version.kt"
+        required: true
+        default: "prerelease"
+        type: choice
+        options:
+          - stable
+          - prerelease
+      run_title:
+        description: "Optional custom title shown in the GitHub Actions run list only"
+        required: false
+        default: ""
+        type: string
   push:
     branches:
       - main
@@ -118,6 +138,64 @@ jobs:
           }
           echo "Release notes validated: $NOTES"
 
+      - name: Resolve release options
+        id: release_options
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_RELEASE_CHANNEL: ${{ inputs.release_channel }}
+          INPUT_PUBLISH_RELEASE: ${{ inputs.publish_release }}
+          SOURCE_PRERELEASE: ${{ steps.version.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            case "$INPUT_RELEASE_CHANNEL" in
+              stable) SELECTED_PRERELEASE=false ;;
+              prerelease) SELECTED_PRERELEASE=true ;;
+              *)
+                echo "::error::Unsupported release channel: $INPUT_RELEASE_CHANNEL"
+                exit 1
+                ;;
+            esac
+
+            if [[ "$SELECTED_PRERELEASE" != "$SOURCE_PRERELEASE" ]]; then
+              echo "::error::Selected channel '$INPUT_RELEASE_CHANNEL' does not match builtsrc/version.kt."
+              echo "::error::Use Stable only with CHANNEL = stable and BUILD = 0; use Pre-release with CHANNEL = dev, beta or rc."
+              exit 1
+            fi
+
+            PUBLISH_RELEASE="$INPUT_PUBLISH_RELEASE"
+          else
+            # Trigger-file pushes publish automatically and follow version.kt.
+            PUBLISH_RELEASE=true
+          fi
+
+          if [[ "$SOURCE_PRERELEASE" == "true" ]]; then
+            CHANNEL=prerelease
+            PRERELEASE=true
+            MAKE_LATEST=false
+          else
+            CHANNEL=stable
+            PRERELEASE=false
+            MAKE_LATEST=true
+          fi
+
+          [[ "$PUBLISH_RELEASE" == "true" || "$PUBLISH_RELEASE" == "false" ]] || {
+            echo "::error::publish_release must be true or false"
+            exit 1
+          }
+
+          {
+            echo "channel=$CHANNEL"
+            echo "prerelease=$PRERELEASE"
+            echo "make_latest=$MAKE_LATEST"
+            echo "publish_release=$PUBLISH_RELEASE"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Release channel: $CHANNEL"
+          echo "Publish GitHub Release: $PUBLISH_RELEASE"
+
       - name: Prepare release keystore (two secrets only)
         shell: bash
         env:
@@ -194,7 +272,7 @@ jobs:
       - name: Upload signed APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: LittleWorld-Android-${{ steps.version.outputs.version }}-${{ github.run_number }}
+          name: LittleWorld-Android-${{ steps.release_options.outputs.channel }}-${{ steps.version.outputs.version }}-${{ github.run_number }}
           path: |
             ${{ steps.assets.outputs.apk_path }}
             ${{ steps.assets.outputs.checksum_path }}
@@ -203,13 +281,14 @@ jobs:
           compression-level: 0
 
       - name: Publish or update the versioned GitHub Release
+        if: ${{ steps.release_options.outputs.publish_release == 'true' }}
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.version.outputs.version }}
           name: Little World v${{ steps.version.outputs.version }}
           body_path: ${{ steps.version.outputs.release_notes_path }}
-          prerelease: ${{ steps.version.outputs.prerelease }}
-          make_latest: ${{ steps.version.outputs.prerelease == 'true' && 'false' || 'true' }}
+          prerelease: ${{ steps.release_options.outputs.prerelease }}
+          make_latest: ${{ steps.release_options.outputs.make_latest }}
           overwrite_files: true
           fail_on_unmatched_files: true
           files: |
