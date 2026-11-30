@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **docs(roadmap): record successful Android APK build** ([b423996](https://github.com/Lanzkila/LittleWorldGame/commit/b423996ac285281c210207fcf339bafa48fd514f)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
+- **docs(testing): record first Android build verification** ([1c5e9be](https://github.com/Lanzkila/LittleWorldGame/commit/1c5e9bed0117211f91d2fdbb89de28478edfeb70)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
+- **docs(android): clarify artifact-only trigger release guard** ([f544081](https://github.com/Lanzkila/LittleWorldGame/commit/f5440814250ba5c2ee3d465f82c7b18f37530877)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ANDROID_BUILD.md
+
 - **docs(release): record successful first signed Android build** ([ef9359d](https://github.com/Lanzkila/LittleWorldGame/commit/ef9359d9c4479d0fe8da5c0e4bf18a7b02fa5763)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
 
@@ -44,15 +53,6 @@
 
 - **docs(android): document artifact-only test build** ([688e4bd](https://github.com/Lanzkila/LittleWorldGame/commit/688e4bdbb2e0b45db3ae1777f46a4d00daa989af)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **docs(release): record artifact-only Android test trigger** ([febb744](https://github.com/Lanzkila/LittleWorldGame/commit/febb7440d4ebb3018a3e84b8a656b48ed309e5dd)) — By **Lanz Magick**
-  - ✏️ Updated: release notes/0.1.0-dev.11.md
-
-- **ci(android): add artifact-only test build trigger** ([5ab7859](https://github.com/Lanzkila/LittleWorldGame/commit/5ab78590f08c3143e69a2a0fa91c463dc7176c7d)) — By **Lanz Magick**
-  - ✏️ Updated: .github/workflows/android.yml
-
-- **docs: record prepared Android signing key** ([20be625](https://github.com/Lanzkila/LittleWorldGame/commit/20be62551e19c5db90dc9308c95a485782946a34)) — By **Lanz Magick**
-  - ✏️ Updated: release notes/0.1.0-dev.11.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
