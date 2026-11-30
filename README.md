@@ -6,7 +6,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 
 - **First target:** Android, with the project structured for a later Windows/PC build.
 - **Engine:** Godot 4.x.
-- **Current development version:** `0.1.0-dev.16` (Godot source; signed Android APK builds run through GitHub Actions).
+- **Current development version:** `0.1.0-dev.17` (Godot source; signed Android APK builds run through GitHub Actions).
 - **World plan:** Build and stabilize one large island first. Additional islands are a later expansion, not part of the first milestone. A distant, locked Island 02 landmark is visible from the main island but cannot be reached.
 - **Play style:** Single-player, exploration, gentle quests, collecting, gardening, crafting, decorating and caring for animals.
 - **Player:** Create and customize your own character.
@@ -77,4 +77,4 @@ Version source: `builtsrc/version.kt`. Write `release notes/<version>.md` **befo
 
 Recent commit history is generated separately in [CHANGELOG.md](CHANGELOG.md) by [Little World Auto Changelog](.github/workflows/auto-changelog.yml), so changelog updates do not start APK builds.
 
-The `0.1.0-dev.16` build improves mobile rendering by batching static nature into MultiMesh instances, using a lower-resolution terrain collision mesh, caching terrain generation vertices, reducing water shader subdivisions and limiting shadow distance. Godot world/performance smoke tests, Android export, signature verification and GitHub Pre-release publication are pending. Physical-device FPS, heat and memory checks remain open.
+The `0.1.0-dev.17` visual pass gives the in-game HUD a warm island theme, adds layered cottage and garden details, strengthens the island colour palette, gives Mira and Kai distinct accessories, refines the player outfits, and adds more expressive details and idle movement to the animals. It builds on dev.16 mobile rendering optimisations. Godot validation, Android export, signature checks and Pre-release publication are pending; physical-device FPS, heat, memory and appearance checks remain open.
