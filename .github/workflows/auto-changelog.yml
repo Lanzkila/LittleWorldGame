@@ -175,10 +175,10 @@ jobs:
                       )
                       lines.append(
                           f"- **{entry['subject']}** "
-                          f"([\`{entry['short']}\`]({commit_url}))"
+                          f"([{entry['short']}]({commit_url}))"
                       )
                       for label, filename in entry["changes"]:
-                          lines.append(f"  - {label}: \`{filename}\`")
+                          lines.append(f"  - {label}: {filename}")
                       lines.append("")
           else:
               lines.extend(["", "_No relevant project changes were found yet._", ""])
