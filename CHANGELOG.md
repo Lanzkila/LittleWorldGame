@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **chore(version): bump Little World to 0.1.0-dev.15** ([27c357a](https://github.com/Lanzkila/LittleWorldGame/commit/27c357a0697fbd6dcbc500e7224e92ffeb6b7298)) — By **Lanz Magick**
+  - ✏️ Updated: builtsrc/version.kt
+
+- **docs(release): prepare Little World dev15 visual overhaul notes** ([e115295](https://github.com/Lanzkila/LittleWorldGame/commit/e1152951b5c010058d1d7b9b32590c70a50f2e52)) — By **Lanz Magick**
+  - ➕ Added: release notes/0.1.0-dev.15.md
+
 - **feat(npc): add character expressions and idle movement** ([5cf905b](https://github.com/Lanzkila/LittleWorldGame/commit/5cf905b53317ad4ed4112eff841628f7a1cfee26)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/npc_agent.gd
 
@@ -47,12 +53,6 @@
 
 - **Document release-only APK distribution without duplicate Actions artifacts** ([f8e7eeb](https://github.com/Lanzkila/LittleWorldGame/commit/f8e7eeb857d39e7d4b6b88acaf96a079d0fed912)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **Skip Actions artifact upload when publishing a GitHub Release** ([4e5e55e](https://github.com/Lanzkila/LittleWorldGame/commit/4e5e55eee962c30b70b13cd2634b8817889ccd1e)) — By **Lanz Magick**
-  - ✏️ Updated: .github/workflows/android.yml
-
-- **Record dev13 animated animals and verified artifact status** ([90f9dae](https://github.com/Lanzkila/LittleWorldGame/commit/90f9dae1daac7b85b148e57ad99c10311991a1d7)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
