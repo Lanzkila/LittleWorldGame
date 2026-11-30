@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **docs(release): record Android CI compatibility fixes** ([5fdfa82](https://github.com/Lanzkila/LittleWorldGame/commit/5fdfa82a27bd5f24ff91f52654ec8b1347affb08)) — By **Lanz Magick**
+  - ✏️ Updated: release notes/0.1.0-dev.11.md
+
 - **fix(fastlane): resolve project files from repository root** ([643c5b9](https://github.com/Lanzkila/LittleWorldGame/commit/643c5b979daacfa4a04f1985b1716ff6abdb0833)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
 
@@ -50,9 +53,6 @@
 
 - **docs: document changelog and Android build triggers** ([2a0fd0d](https://github.com/Lanzkila/LittleWorldGame/commit/2a0fd0da7d73a6869cac0a195e0d50bb9939af46)) — By **Lanz Magick**
   - ✏️ Updated: README.md
-
-- **ci: add stable and prerelease APK trigger files** ([b18526b](https://github.com/Lanzkila/LittleWorldGame/commit/b18526bf96415a70e698f76654ffb0e3317c6fdd)) — By **Lanz Magick**
-  - ✏️ Updated: .github/workflows/android.yml
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
