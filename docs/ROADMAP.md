@@ -63,6 +63,20 @@ Validation note: Code and a headless world-performance smoke test are prepared f
 
 Validation note: The dev.16 headless world startup check passed with 10 MultiMesh draw batches, 152 static nature instances and a ConcavePolygonShape3D terrain collider. The dev.17 build passed Godot import, all 14 GDScript compile checks, three rigged-animal animation smoke tests, main-island startup with 10 MultiMesh batches / 166 static nature instances / terrain collider, signed APK export and direct Pre-release publication in run [46519447998](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46519447998). Physical-device review and performance measurements remain open.
 
+## Phase 1 — Rigged residents and animal art pass (dev.18)
+
+- [x] Select CC0 rigged GLB models that fit the cozy island theme rather than unrelated superhero/fantasy assets.
+- [x] Replace Mira and Kai's procedural NPC visuals with FarmOwner and FarmHand while retaining their quest/dialogue scripts and interaction areas.
+- [x] Replace dog, deer, fox, rabbit, chicken and squirrel placeholder visuals with Corgi, Doe, Fox, Hare, Chick and Squirrel.
+- [x] Match the Gobkit humanoid and animal animation clip names case-insensitively and retain procedural fallbacks for missing assets.
+- [x] Keep the player Character Creator, cat and butterfly implementations intact.
+- [x] Download the selected GLBs during validation/import and bundle them into the offline APK, with source/licence details documented.
+- [ ] Pass Godot import and the expanded 8-model idle/walk smoke test in GitHub Actions.
+- [ ] Verify each model's camera-facing direction, ground contact, size, animation playback and gameplay interactions in the Android build.
+- [ ] Measure frame pacing, RAM, heat and storage impact on the target phone.
+
+Validation note: This art pass uses eight selected Gobkit CC0 GLBs. Headless import, animation clip checks and Android packaging must pass before the version is published; physical-device visual and performance checks remain open.
+
 ## Phase 2 — Character creator
 
 - [x] Replace the temporary capsule visual with a rounded, customizable procedural avatar; remove box-shaped shoes and outfit details.
@@ -87,10 +101,10 @@ Validation note: The dev.16 headless world startup check passed with 10 MultiMes
 - [x] Add a My Animals pause-menu screen with rename and care-status overview.
 - [x] Assign collection tiers to every animal species and display them in My Animals and the animal collection.
 - [ ] Validate animal collisions, wandering, adoption and save restoration in Godot.
-- [x] Replace the deer, fox and dog procedural meshes with pinned Quaternius rigged GLB models and select idle/locomotion animations at runtime.
-- [x] Verify Deer, Fox and Shiba Inu GLB imports and their AnimationPlayer clips in a headless smoke test.
+- [x] Replace dog, deer, fox, rabbit, chicken and squirrel placeholders with selected Gobkit rigged GLB models and select idle/walk animations at runtime.
+- [x] Add a headless smoke test for the six animal GLBs and the two rigged NPC GLBs, including idle/walk clip presence.
 - [x] Compile all 14 gameplay/UI GDScripts during strict CI validation so parser errors block an Android build.
-- [ ] Replace remaining cat, rabbit, chicken, squirrel and butterfly placeholders with cohesive final models.
+- [ ] Replace the remaining cat and butterfly placeholders with cohesive final models.
 - [ ] Verify animal animation clip names, scale, facing, collisions and performance in the Android build.
 - [ ] Add richer habitat behaviour and species-specific interactions.
 
@@ -127,7 +141,7 @@ Validation note: The dev.16 headless world startup check passed with 10 MultiMes
 
 ## Phase 6 — NPCs, quests and island activities
 
-- [x] Add two friendly NPCs, Mira and Kai, with rounded first-pass appearances, subtle idle motion and interaction prompts.
+- [x] Add two friendly NPCs, Mira and Kai, with rigged Gobkit models, idle animation and interaction prompts.
 - [x] Add optional quests that begin by talking to the relevant NPC.
 - [x] Track crop harvest, Veggie Basket crafting, wildlife discovery and companion adoption objectives.
 - [x] Award one-time Coin or Diamond quest rewards.
