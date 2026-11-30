@@ -34,6 +34,21 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 
 **Validation note:** The first stylized environment-art pass and pinned model importer passed a clean Godot 4.7.2 headless import in Actions run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892). In-editor visual review, actual gameplay and Android device tests remain open.
 
+## Phase 1 — Mobile rendering performance follow-up (dev.16)
+
+- [x] Batch repeated static nature meshes with MultiMesh rendering to reduce per-prop scene nodes and draw calls.
+- [x] Preserve tree and rock collision while rendering their visible meshes through the shared static batches.
+- [x] Keep the high-detail terrain mesh while generating a separate, lighter collision mesh for mobile physics.
+- [x] Cache shared terrain ring vertices during generation and smooth terrain/cliff normals after indexing.
+- [x] Reduce animated water mesh subdivisions and fragment/vertex shader work.
+- [x] Shorten directional shadow distance and disable small ground-cover shadows.
+- [ ] Confirm terrain collision fidelity and prop collisions in actual gameplay.
+- [ ] Measure frame rate, frame-time consistency, memory and temperature on the target Android phone.
+- [ ] Compare the visual result on-device and adjust vegetation density, camera and material quality without reintroducing lag.
+
+Validation note: Code and a headless world-performance smoke test are prepared for version 0.1.0-dev.16. Device performance has not yet been benchmarked.
+
+
 ## Phase 2 — Character creator
 
 - [x] Replace the temporary capsule visual with a rounded, customizable procedural avatar; remove box-shaped shoes and outfit details.
