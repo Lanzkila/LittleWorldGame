@@ -83,13 +83,40 @@ func _build_plot() -> void:
     var soil_mesh := BoxMesh.new()
     soil_mesh.size = Vector3(2.3, 0.18, 1.5)
     soil.mesh = soil_mesh
-    soil.material_override = _make_material(Color(0.32, 0.20, 0.12))
+    soil.material_override = _make_material(Color(0.34, 0.22, 0.13))
     add_child(soil)
 
-    _add_border_piece(Vector3(2.48, 0.14, 0.12), Vector3(0.0, -0.08, -0.81))
-    _add_border_piece(Vector3(2.48, 0.14, 0.12), Vector3(0.0, -0.08, 0.81))
-    _add_border_piece(Vector3(0.12, 0.14, 1.5), Vector3(-1.18, -0.08, 0.0))
-    _add_border_piece(Vector3(0.12, 0.14, 1.5), Vector3(1.18, -0.08, 0.0))
+    var soil_mound := MeshInstance3D.new()
+    var mound_mesh := SphereMesh.new()
+    mound_mesh.radius = 0.5
+    mound_mesh.height = 1.0
+    soil_mound.mesh = mound_mesh
+    soil_mound.scale = Vector3(2.08, 0.12, 1.26)
+    soil_mound.position.y = 0.095
+    soil_mound.material_override = _make_material(Color(0.27, 0.16, 0.09))
+    add_child(soil_mound)
+
+    var inner_soil := MeshInstance3D.new()
+    var inner_soil_mesh := BoxMesh.new()
+    inner_soil_mesh.size = Vector3(2.08, 0.055, 1.24)
+    inner_soil.mesh = inner_soil_mesh
+    inner_soil.position.y = 0.105
+    inner_soil.material_override = _make_material(Color(0.40, 0.27, 0.16))
+    add_child(inner_soil)
+
+    _add_border_piece(Vector3(2.48, 0.18, 0.14), Vector3(0.0, -0.06, -0.81))
+    _add_border_piece(Vector3(2.48, 0.18, 0.14), Vector3(0.0, -0.06, 0.81))
+    _add_border_piece(Vector3(0.14, 0.18, 1.5), Vector3(-1.18, -0.06, 0.0))
+    _add_border_piece(Vector3(0.14, 0.18, 1.5), Vector3(1.18, -0.06, 0.0))
+
+    for rail_z in [-0.81, 0.81]:
+        var rail_highlight := MeshInstance3D.new()
+        var rail_mesh := BoxMesh.new()
+        rail_mesh.size = Vector3(2.32, 0.035, 0.025)
+        rail_highlight.mesh = rail_mesh
+        rail_highlight.position = Vector3(0.0, 0.035, rail_z - 0.012)
+        rail_highlight.material_override = _make_material(Color(0.72, 0.53, 0.32))
+        add_child(rail_highlight)
 
     var interaction_shape := CollisionShape3D.new()
     var interaction_box := BoxShape3D.new()
@@ -158,19 +185,46 @@ func _refresh_crop_visual() -> void:
 
     if stage >= required_waterings + 1:
         var fruit_color := _get_crop_color(crop_id)
-        var fruit_count := 3 if str(definition.get("category", "")) == "flower" else 2
-        for index in fruit_count:
-            var fruit := MeshInstance3D.new()
-            var fruit_mesh := SphereMesh.new()
-            fruit_mesh.radius = 0.17 if stage < 3 else 0.23
-            fruit_mesh.height = fruit_mesh.radius * 2.0
-            fruit_mesh.radial_segments = 8
-            fruit_mesh.rings = 4
-            fruit.mesh = fruit_mesh
-            var angle := TAU * float(index) / float(fruit_count)
-            fruit.position = Vector3(cos(angle) * 0.16, stem_height + 0.05, sin(angle) * 0.16)
-            fruit.material_override = _make_material(fruit_color)
-            visual.add_child(fruit)
+        var is_flower := str(definition.get("category", "")) == "flower"
+        if is_flower:
+            var petal_color := Color(0.98, 0.94, 0.80) if crop_id == "daisy" else Color(1.0, 0.72, 0.18)
+            for petal_index in range(8):
+                var angle := TAU * float(petal_index) / 8.0
+                var petal := MeshInstance3D.new()
+                var petal_mesh := SphereMesh.new()
+                petal_mesh.radius = 0.5
+                petal_mesh.height = 1.0
+                petal.mesh = petal_mesh
+                petal.scale = Vector3(0.11, 0.075, 0.19)
+                petal.position = Vector3(cos(angle) * 0.13, stem_height + 0.12, sin(angle) * 0.13)
+                petal.rotation.y = -angle
+                petal.material_override = _make_material(petal_color)
+                visual.add_child(petal)
+
+            var flower_center := MeshInstance3D.new()
+            var center_mesh := SphereMesh.new()
+            center_mesh.radius = 0.11
+            center_mesh.height = 0.14
+            flower_center.mesh = center_mesh
+            flower_center.position.y = stem_height + 0.14
+            flower_center.material_override = _make_material(
+                Color(0.94, 0.65, 0.17) if crop_id == "daisy" else Color(0.52, 0.30, 0.12)
+            )
+            visual.add_child(flower_center)
+        else:
+            var fruit_count := 3 if crop_id == "strawberry" else 2
+            for index in fruit_count:
+                var fruit := MeshInstance3D.new()
+                var fruit_mesh := SphereMesh.new()
+                fruit_mesh.radius = 0.17 if stage < 3 else 0.23
+                fruit_mesh.height = fruit_mesh.radius * 2.0
+                fruit_mesh.radial_segments = 12
+                fruit_mesh.rings = 6
+                fruit.mesh = fruit_mesh
+                var angle := TAU * float(index) / float(fruit_count)
+                fruit.position = Vector3(cos(angle) * 0.16, stem_height + 0.05, sin(angle) * 0.16)
+                fruit.material_override = _make_material(fruit_color)
+                visual.add_child(fruit)
 
 func _get_crop_color(crop_id: String) -> Color:
     match crop_id:
@@ -190,5 +244,5 @@ func _get_crop_color(crop_id: String) -> Color:
 func _make_material(color: Color) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
     material.albedo_color = color
-    material.roughness = 1.0
+    material.roughness = 0.94
     return material
