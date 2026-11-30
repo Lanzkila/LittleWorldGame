@@ -5,6 +5,8 @@ signal activity_notification(message: String)
 
 const SAVE_PATH: String = "user://little_world_save.json"
 const PLANTS_CATALOG_PATH: String = "res://data/catalogs/plants.json"
+const ANIMALS_CATALOG_PATH: String = "res://data/catalogs/animals.json"
+const TIERS_CATALOG_PATH: String = "res://data/catalogs/tiers.json"
 const RECIPES_CATALOG_PATH: String = "res://data/catalogs/recipes.json"
 const ITEMS_CATALOG_PATH: String = "res://data/catalogs/items.json"
 const STORE_CATALOG_PATH: String = "res://data/catalogs/store.json"
@@ -88,6 +90,9 @@ const MAX_COMPANIONS: int = 12
 
 var data: Dictionary = {}
 var _plant_definitions: Dictionary = {}
+var _animal_definitions: Dictionary = {}
+var _tier_definitions: Dictionary = {}
+var _tier_order: Array[String] = []
 var _recipe_definitions: Dictionary = {}
 var _item_definitions: Dictionary = {}
 var _store_items: Array[Dictionary] = []
@@ -101,6 +106,9 @@ func _ready() -> void:
 
 func _load_catalogs() -> void:
     _plant_definitions.clear()
+    _animal_definitions.clear()
+    _tier_definitions.clear()
+    _tier_order.clear()
     _recipe_definitions.clear()
     _item_definitions.clear()
     _store_items.clear()
@@ -115,6 +123,30 @@ func _load_catalogs() -> void:
                 var plant_id := str(value.get("id", ""))
                 if not plant_id.is_empty():
                     _plant_definitions[plant_id] = value.duplicate(true)
+
+    var animals_catalog := _read_json_catalog(ANIMALS_CATALOG_PATH)
+    var animals: Variant = animals_catalog.get("animals", [])
+    if animals is Array:
+        for value in animals:
+            if value is Dictionary:
+                var animal_id := str(value.get("id", ""))
+                if not animal_id.is_empty():
+                    _animal_definitions[animal_id] = value.duplicate(true)
+
+    var tiers_catalog := _read_json_catalog(TIERS_CATALOG_PATH)
+    var tiers: Variant = tiers_catalog.get("tiers", [])
+    if tiers is Array:
+        for value in tiers:
+            if value is Dictionary:
+                var tier_id := str(value.get("id", ""))
+                if not tier_id.is_empty():
+                    _tier_definitions[tier_id] = value.duplicate(true)
+    var tier_order: Variant = tiers_catalog.get("order", [])
+    if tier_order is Array:
+        for tier_id in tier_order:
+            var normalized_tier := str(tier_id)
+            if _tier_definitions.has(normalized_tier):
+                _tier_order.append(normalized_tier)
 
     var recipes_catalog := _read_json_catalog(RECIPES_CATALOG_PATH)
     var recipes: Variant = recipes_catalog.get("recipes", [])
@@ -480,6 +512,37 @@ func get_farm_care_counts() -> Dictionary:
 func get_plant_definition(crop_id: String) -> Dictionary:
     var definition: Dictionary = _plant_definitions.get(crop_id, {})
     return definition.duplicate(true)
+
+func get_plant_catalog_records() -> Array:
+    var records: Array = []
+    for crop_id in _plant_definitions:
+        records.append(_plant_definitions[crop_id].duplicate(true))
+    return records
+
+func get_animal_definition(species_id: String) -> Dictionary:
+    var definition: Dictionary = _animal_definitions.get(species_id, {})
+    return definition.duplicate(true)
+
+func get_animal_catalog_records() -> Array:
+    var records: Array = []
+    for species_id in _animal_definitions:
+        records.append(_animal_definitions[species_id].duplicate(true))
+    return records
+
+func get_tier_definition(tier_id: String) -> Dictionary:
+    var definition: Dictionary = _tier_definitions.get(tier_id, {})
+    return definition.duplicate(true)
+
+func get_tier_name(tier_id: String) -> String:
+    var definition := get_tier_definition(tier_id)
+    return str(definition.get("name", tier_id.replace("_", " ").capitalize()))
+
+func get_tier_color(tier_id: String) -> Color:
+    var definition := get_tier_definition(tier_id)
+    return Color.from_string(str(definition.get("color", "#AEB7C2")), Color(0.68, 0.72, 0.76))
+
+func get_tier_ids() -> Array:
+    return _tier_order.duplicate()
 
 func get_seed_display_name(seed_id: String) -> String:
     for crop_id in _plant_definitions:
@@ -901,22 +964,27 @@ func get_inventory_items(category_filter: String = "All") -> Array:
 
     if category_filter == "All" or category_filter == "Animals":
         for companion in get_companions():
+            var companion_species_id := str(companion.get("species_id", ""))
+            var companion_definition := get_animal_definition(companion_species_id)
             var companion_view: Dictionary = {
                 "id": str(companion.get("id", "")),
                 "name": str(companion.get("name", "Companion")),
                 "category": "Animals",
-                "description": str(companion.get("species_id", "Animal")).capitalize() + " companion",
+                "description": str(companion_definition.get("name", companion_species_id.capitalize())) + " companion",
                 "color": "#9AC6A0",
+                "tier": str(companion_definition.get("tier", "common")),
                 "quantity": 1
             }
             results.append(companion_view)
         for species_id in get_discovered_animals():
+            var wildlife_definition := get_animal_definition(str(species_id))
             var wildlife_view: Dictionary = {
                 "id": "wildlife_" + str(species_id),
-                "name": str(species_id).capitalize(),
+                "name": str(wildlife_definition.get("name", str(species_id).capitalize())),
                 "category": "Animals",
                 "description": "Wildlife discovered on the island.",
                 "color": "#83B6A0",
+                "tier": str(wildlife_definition.get("tier", "common")),
                 "quantity": 1
             }
             results.append(wildlife_view)
