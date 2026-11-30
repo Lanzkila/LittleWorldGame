@@ -8,11 +8,14 @@ extends Area3D
 @export var wander_radius: float = 4.0
 @export var move_speed: float = 1.25
 
-const ANIMATED_ANIMAL_ROOT: String = "res://assets/external/quaternius/ultimate_animated_animals/"
+const ANIMATED_ANIMAL_ROOT: String = "res://assets/external/gobkit/animals/"
 const ANIMATED_ANIMAL_MODELS: Dictionary = {
-    "dog": "ShibaInu",
-    "deer": "Deer",
-    "fox": "Fox"
+    "dog": "Corgi",
+    "deer": "Doe",
+    "fox": "Fox",
+    "rabbit": "Hare",
+    "chicken": "Chick",
+    "squirrel": "Squirrel"
 }
 
 var _visual_root: Node3D
@@ -124,34 +127,44 @@ func _build_animated_animal_model() -> bool:
     var model_path := ANIMATED_ANIMAL_ROOT + model_name + ".glb"
     var packed_scene := ResourceLoader.load(model_path) as PackedScene
     if packed_scene == null:
-        push_warning("Animated animal model is missing or could not be imported: " + model_path)
+        push_warning("Gobkit animal model is missing or could not be imported: " + model_path)
         return false
 
     var model_instance := packed_scene.instantiate() as Node3D
     if model_instance == null:
-        push_warning("Animated animal model root is not Node3D: " + model_path)
+        push_warning("Gobkit animal root is not Node3D: " + model_path)
+        return false
+
+    var animation_player := _find_animation_player(model_instance)
+    if animation_player == null or animation_player.get_animation_list().is_empty():
+        push_warning("Gobkit animal has no usable AnimationPlayer clips: " + model_path)
+        model_instance.free()
         return false
 
     model_instance.name = "AnimatedAnimalModel"
     model_instance.scale = Vector3.ONE * _get_animated_animal_scale(species_id)
+    # Little World's movement-facing code uses -Z as forward; Gobkit models are authored +Z.
+    model_instance.rotation.y = PI
     _visual_root.add_child(model_instance)
 
-    _animal_animation_player = _find_animation_player(model_instance)
-    if _animal_animation_player != null:
-        _play_animal_animation(["AnimalArmature|Idle", "AnimalArmature|Idle_2", "AnimalArmature|Idle_Headlow", "AnimalArmature|Idle_2_HeadLow"])
-    else:
-        push_warning("Animated animal has no AnimationPlayer: " + model_path)
-
+    _animal_animation_player = animation_player
+    _play_animal_animation(["idle"])
     return true
 
 func _get_animated_animal_scale(animal_species: String) -> float:
     match animal_species:
         "dog":
-            return 0.76
-        "deer":
-            return 0.62
-        "fox":
             return 0.72
+        "deer":
+            return 0.68
+        "fox":
+            return 0.68
+        "rabbit":
+            return 0.58
+        "chicken":
+            return 0.62
+        "squirrel":
+            return 0.58
     return 0.7
 
 func _find_animation_player(node: Node) -> AnimationPlayer:
@@ -166,28 +179,36 @@ func _find_animation_player(node: Node) -> AnimationPlayer:
 func _play_animal_animation(preferred_names: Array[String]) -> void:
     if _animal_animation_player == null:
         return
-    for animation_name in preferred_names:
-        if _animal_animation_player.has_animation(animation_name):
-            if _current_animal_animation != animation_name:
-                _animal_animation_player.play(animation_name)
-                _current_animal_animation = animation_name
-            return
+
+    var available := _animal_animation_player.get_animation_list()
+    for preferred_name in preferred_names:
+        var expected := preferred_name.to_lower()
+        for clip_name in available:
+            var normalized := str(clip_name).to_lower()
+            var separator := maxi(normalized.rfind("|"), normalized.rfind("/"))
+            if separator >= 0:
+                normalized = normalized.substr(separator + 1)
+            if normalized == expected:
+                if _current_animal_animation != str(clip_name):
+                    _animal_animation_player.play(str(clip_name))
+                    _current_animal_animation = str(clip_name)
+                return
 
 func _set_animal_moving(is_moving: bool) -> void:
     _procedural_moving = is_moving
     if _animal_animation_player == null:
         return
     if is_moving:
-        _play_animal_animation(["AnimalArmature|Walk", "AnimalArmature|Gallop"])
+        _play_animal_animation(["walk", "run", "gallop"])
     else:
-        _play_animal_animation(["Idle", "Idle_2", "Idle_Headlow", "Idle_2_HeadLow"])
+        _play_animal_animation(["idle"])
 
 func _ensure_nameplate() -> void:
     if is_instance_valid(_nameplate) or _visual_root == null:
         return
     _nameplate = Label3D.new()
     _nameplate.text = display_name
-    _nameplate.position = Vector3(0.0, 1.75, 0.0)
+    _nameplate.position = Vector3(0.0, _get_nameplate_height(), 0.0)
     _nameplate.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     _nameplate.fixed_size = true
     _nameplate.font_size = 24
@@ -195,6 +216,18 @@ func _ensure_nameplate() -> void:
     _nameplate.outline_size = 8
     _nameplate.outline_modulate = Color(0.08, 0.12, 0.12, 1.0)
     _visual_root.add_child(_nameplate)
+
+func _get_nameplate_height() -> float:
+    match species_id:
+        "dog":
+            return 1.55
+        "rabbit":
+            return 1.45
+        "chicken":
+            return 1.25
+        "squirrel":
+            return 1.45
+    return 1.75
 
 func update_companion_name(companion_id: String, new_name: String) -> void:
     if companion_id != _companion_id:
