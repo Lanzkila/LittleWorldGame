@@ -71,11 +71,11 @@ Validation note: The dev.16 headless world startup check passed with 10 MultiMes
 - [x] Match the Gobkit humanoid and animal animation clip names case-insensitively and retain procedural fallbacks for missing assets.
 - [x] Keep the player Character Creator, cat and butterfly implementations intact.
 - [x] Download the selected GLBs during validation/import and bundle them into the offline APK, with source/licence details documented.
-- [ ] Pass Godot import and the expanded 8-model idle/walk smoke test in GitHub Actions.
+- [x] Pass Godot import and the expanded 8-model idle/walk smoke test in GitHub Actions run [46528889619](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46528889619).
 - [ ] Verify each model's camera-facing direction, ground contact, size, animation playback and gameplay interactions in the Android build.
 - [ ] Measure frame pacing, RAM, heat and storage impact on the target phone.
 
-Validation note: This art pass uses eight selected Gobkit CC0 GLBs. Headless import, animation clip checks and Android packaging must pass before the version is published; physical-device visual and performance checks remain open.
+Validation note: Actions run [46528889619](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46528889619) passed all eight pinned model SHA-256 checks, Godot 4.7.2 model imports, idle/walk clip smoke tests, 14 GDScript compiles, main-island startup with 10 MultiMesh batches / 166 static instances / ConcavePolygonShape3D terrain collider, signed Android APK export and signature verification. The test APK was uploaded as an Actions artifact only; the actual prerelease is published separately. Physical-device visual and performance checks remain open.
 
 ## Phase 2 — Character creator
 
