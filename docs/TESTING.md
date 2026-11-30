@@ -131,3 +131,17 @@ NPCs are stationary and use procedural low-poly placeholders. Dialogue is short 
 - [ ] Load an existing schema-6 save and confirm no wallet, inventory, animal, garden, quest or achievement progress changes; tier data must load from catalogs without a save migration.
 
 These are manual Godot/runtime checks. They are not marked complete by editing catalog files alone.
+
+
+## Android CI and release pipeline — dev.11
+
+- [ ] Run `ruby scripts/build/version.rb --check` and confirm the Kotlin version source matches `project.godot`, `export_presets.cfg` and README.
+- [ ] Run `bundle exec fastlane android validate` and confirm Godot imports the project without parser or resource errors.
+- [ ] Run the GitHub Actions workflow **Little World Android Build** with both signing secrets configured.
+- [ ] Confirm the workflow discovers the private-key alias from the supplied keystore and creates a signed APK without requiring additional signing secrets.
+- [ ] Confirm the APK package is `com.lanzkila.littleworld` and its version matches `builtsrc/version.kt`.
+- [ ] Confirm `apksigner verify` succeeds and the SHA-256 checksum matches the downloaded artifact.
+- [ ] Download the artifact from GitHub Actions and install the APK on a physical Android device.
+- [ ] Confirm the app launches, saves locally, responds to touch controls and can be used offline.
+
+These checks are intentionally unchecked until a workflow run and device test provide evidence. Setup steps and secret requirements are in [Android Build](ANDROID_BUILD.md).
