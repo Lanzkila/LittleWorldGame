@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Skip Actions artifact upload when publishing a GitHub Release** ([4e5e55e](https://github.com/Lanzkila/LittleWorldGame/commit/4e5e55eee962c30b70b13cd2634b8817889ccd1e)) — By **Lanz Magick**
+  - ✏️ Updated: .github/workflows/android.yml
+
 - **Record dev13 animated animals and verified artifact status** ([90f9dae](https://github.com/Lanzkila/LittleWorldGame/commit/90f9dae1daac7b85b148e57ad99c10311991a1d7)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -50,9 +53,6 @@
 
 - **Require parser-clean import and animated animal smoke test** ([93608e6](https://github.com/Lanzkila/LittleWorldGame/commit/93608e6a6cb4ebc95d1e6223e060dbc52f618180)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
-
-- **Add headless smoke test for imported animated animal GLBs** ([4247efd](https://github.com/Lanzkila/LittleWorldGame/commit/4247efd207fb19f5630971928524c6efbeb66d12)) — By **Lanz Magick**
-  - ➕ Added: scripts/tests/animal_asset_smoke_test.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
