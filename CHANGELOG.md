@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **chore(version): bump Little World to 0.1.0-dev.16** ([f504ad6](https://github.com/Lanzkila/LittleWorldGame/commit/f504ad64f19e223ca715861256bc5797d38041c6)) — By **Lanz Magick**
+  - ✏️ Updated: builtsrc/version.kt
+
 - **docs(release): prepare Little World dev16 performance polish notes** ([46ed228](https://github.com/Lanzkila/LittleWorldGame/commit/46ed22815d7a2651dcb6408fb523775225da44c4)) — By **Lanz Magick**
   - ➕ Added: release notes/0.1.0-dev.16.md
 
@@ -54,9 +57,6 @@
 
 - **feat(camera): frame the island with a higher third-person view** ([fdb5719](https://github.com/Lanzkila/LittleWorldGame/commit/fdb57190c72e02908872ada4e9c8023be92fecce)) — By **Lanz Magick**
   - ✏️ Updated: scenes/player/player.tscn
-
-- **feat(player): drive avatar stride animation from movement** ([c2df714](https://github.com/Lanzkila/LittleWorldGame/commit/c2df714325a0381f42b5fd963e4f6d9bd6cda999)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/player/player_controller.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
