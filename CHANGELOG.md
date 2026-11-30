@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **Fix remaining GDScript types and match imported animal animation names** ([e70c4d2](https://github.com/Lanzkila/LittleWorldGame/commit/e70c4d2498399dfc08d8b91ca26c1510844df5d5)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/animals/animal_agent.gd
+
+- **Fix remaining GDScript types and match imported animal animation names** ([732a868](https://github.com/Lanzkila/LittleWorldGame/commit/732a8688280ad9bfcb567c150ee3c9685ba40db5)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/npc_agent.gd
+
+- **Fix remaining GDScript types and match imported animal animation names** ([a8564bd](https://github.com/Lanzkila/LittleWorldGame/commit/a8564bd639e8823f2d42ff5830923335fd4f51a8)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/garden_plot.gd
+
 - **Document strict Godot parse validation and animal GLB smoke test** ([a28b412](https://github.com/Lanzkila/LittleWorldGame/commit/a28b4129fc6101e87b0abc64a6afc1a49b149f3b)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
 
@@ -44,15 +53,6 @@
 
 - **Document both nature and animated animal fetch scripts** ([84a4bc9](https://github.com/Lanzkila/LittleWorldGame/commit/84a4bc9f004af63efc805a2ec645933eea73a4a6)) — By **Lanz Magick**
   - ✏️ Updated: README.md
-
-- **Track animated animal asset pass and remaining art tasks** ([c0bc30c](https://github.com/Lanzkila/LittleWorldGame/commit/c0bc30c195c47c9ac7592749e88f86291e955fd8)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ROADMAP.md
-
-- **Add rigged animated animal integration test coverage** ([14d61ab](https://github.com/Lanzkila/LittleWorldGame/commit/14d61ab8ac0fdcdb3481bfb980e19590bf051876)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
-
-- **Document animated animal model direction and remaining fauna placeholders** ([2135b2f](https://github.com/Lanzkila/LittleWorldGame/commit/2135b2f23a94af6bc04de54efe154cdc8b2781e3)) — By **Lanz Magick**
-  - ✏️ Updated: docs/GAME_DESIGN.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
