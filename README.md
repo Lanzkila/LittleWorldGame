@@ -41,7 +41,7 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 
 - `scenes/` — Godot scenes.
 - `scripts/` — gameplay and UI scripts.
-- `data/catalogs/` — starter data definitions for wardrobe, animals, plants, shared tiers, recipes, items, quests, achievements and the Store.
+- `data/catalogs/` — data definitions for wardrobe, animals, plants, the shared six-tier catalog, recipes, items, quests, achievements and the Store.
 - `docs/` — design, architecture and roadmap.
 - `release notes/` — project change history.
 
@@ -51,4 +51,9 @@ Early development. The project includes the first island blockout, local charact
 
 Wardrobe pieces, animal species and crops now carry a shared collection tier (Common through Mythic); the rarity label is descriptive and does not change the offline, earn-only economy. The project has **not yet been opened or run in the Godot editor** in the current development environment. Runtime parsing, Android device testing and APK export are still pending. NPCs, crop and animal models remain procedural placeholders; dialogue is linear, and NPC schedules, character equipment visuals and furniture placement are future work.
 
-See [the roadmap](docs/ROADMAP.md) for the current development order.
+See [Roadmap Part 1](docs/ROADMAP.md) for the current scope and its completion gate. [Roadmap Part 2](docs/ROADMAP_PART_2.md) records future gameplay logic and remains blocked until Part 1 is validated.
+
+
+### Collection tiers
+
+All current wardrobe pieces, animal species and crops have a tier: Common, Uncommon, Rare, Epic, Legendary or Mythic. Tier labels are shown in the relevant collection views and are descriptive only; they do not add paid random rewards or online requirements.
