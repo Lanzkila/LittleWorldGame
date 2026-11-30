@@ -42,7 +42,7 @@ func _create_water() -> void:
     var water_mesh := PlaneMesh.new()
     water_mesh.size = Vector2(180.0, 180.0)
     water.mesh = water_mesh
-    water.position.y = -1.25
+    water.position.y = -0.25
     water.material_override = _make_material(Color(0.12, 0.48, 0.68), 0.28)
     add_child(water)
 
@@ -58,8 +58,19 @@ func _create_island_ground() -> void:
     cylinder_mesh.height = 1.2
     cylinder_mesh.radial_segments = 64
     ground_mesh.mesh = cylinder_mesh
-    ground_mesh.material_override = _make_material(Color(0.32, 0.58, 0.30), 0.95)
+    ground_mesh.material_override = _make_material(Color(0.82, 0.72, 0.52), 0.98)
     ground_body.add_child(ground_mesh)
+
+    var grass_mesh_instance := MeshInstance3D.new()
+    var grass_mesh := CylinderMesh.new()
+    grass_mesh.top_radius = ISLAND_RADIUS - 3.5
+    grass_mesh.bottom_radius = ISLAND_RADIUS - 3.5
+    grass_mesh.height = 0.08
+    grass_mesh.radial_segments = 64
+    grass_mesh_instance.mesh = grass_mesh
+    grass_mesh_instance.position.y = 0.56
+    grass_mesh_instance.material_override = _make_material(Color(0.32, 0.58, 0.30), 0.95)
+    ground_body.add_child(grass_mesh_instance)
 
     var collision := CollisionShape3D.new()
     var cylinder_shape := CylinderShape3D.new()
