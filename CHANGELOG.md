@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Bump Little World to 0.1.0-dev.12** ([6d9369e](https://github.com/Lanzkila/LittleWorldGame/commit/6d9369e28c1310cd5967a94d73a423c5c5f7d098)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
 - **Bump Little World to 0.1.0-dev.12** ([15be6a5](https://github.com/Lanzkila/LittleWorldGame/commit/15be6a5fdc50eecf431fad0a4bf0a9bc92abd3aa)) — By **Lanz Magick**
   - ✏️ Updated: export_presets.cfg
 
@@ -50,9 +53,6 @@
 
 - **Add pinned Quaternius stylized nature asset fetcher** ([87a86d1](https://github.com/Lanzkila/LittleWorldGame/commit/87a86d10bd62df37c5a10ec53256a50a1cb76940)) — By **Lanz Magick**
   - ➕ Added: scripts/assets/fetch_quaternius_nature.sh
-
-- **docs(roadmap): record successful Android APK build** ([b423996](https://github.com/Lanzkila/LittleWorldGame/commit/b423996ac285281c210207fcf339bafa48fd514f)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ROADMAP.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
