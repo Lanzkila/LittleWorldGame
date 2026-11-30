@@ -101,3 +101,19 @@ This means cloud sync, online multiplayer and remote content delivery are outsid
 A second island is visible from the north-facing side of the first island as a distant locked landmark. In the first release it is only a visual silhouette with cliffs, a green summit, a few tree shapes and a locked beacon label. It has no collision, interaction, transport or playable terrain. The preview must never replace or distract from the first-island playable boundary.
 
 The blueprint ID is `island_02`. Its future planned biomes are coastal cliffs, pinewood, high meadow and a hidden cove. The second island can only become playable after the main island is stable and the expansion is developed.
+
+
+## Collection tiers
+
+Wardrobe pieces, island animals and crops use the same ordered collection tiers:
+
+1. Common
+2. Uncommon
+3. Rare
+4. Epic
+5. Legendary
+6. Mythic
+
+Every currently defined wardrobe item, animal species and crop has one tier ID in its local catalog. The tier is shown as a coloured label in the relevant collection screens. Legendary and Mythic are part of the shared system and can be used by future entries; current content is not artificially promoted just to fill every tier.
+
+Tiers are only a way to describe collection entries. They do not create drop-rate rolls, loot boxes, paid unlocks, limited-time pressure, or gameplay penalties. All collection and discovery remains offline and child-friendly.
