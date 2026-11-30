@@ -17,7 +17,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 ## Open the project
 
 1. Install Godot 4.7.2 and Git.
-2. From Git Bash (Windows) or a terminal in the repository, run `bash scripts/assets/fetch_quaternius_nature.sh` to fetch the pinned, hash-verified environment models.
+2. From Git Bash (Windows) or a terminal in the repository, run `bash scripts/assets/fetch_quaternius_nature.sh` and `bash scripts/assets/fetch_quaternius_animals.sh` to fetch the pinned, hash-verified environment and animated animal models.
 3. Import this repository by selecting its `project.godot` file and let Godot finish importing the models.
 4. Press **F6** to run the current scene, or **F5** to run the project.
 
