@@ -1,5 +1,5 @@
 ; Little World - Godot project configuration
-; Project version: 0.1.0-dev.13
+; Project version: 0.1.0-dev.14
 
 config_version=5
 
@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Little World"
 config/description="A cozy offline island adventure for the whole family."
-config/version="0.1.0-dev.13"
+config/version="0.1.0-dev.14"
 run/main_scene="res://scenes/ui/intro.tscn"
 
 [autoload]
