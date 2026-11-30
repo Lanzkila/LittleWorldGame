@@ -3,6 +3,7 @@ extends Node3D
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const HUD_SCENE: PackedScene = preload("res://scenes/ui/hud.tscn")
 const INTERACTABLE_SCRIPT: Script = preload("res://scripts/world/interactable.gd")
+const GARDEN_PLOT_SCRIPT: Script = preload("res://scripts/world/garden_plot.gd")
 const ANIMAL_SCENE: PackedScene = preload("res://scenes/animals/animal.tscn")
 const ISLAND_02_PREVIEW_SCENE: PackedScene = preload("res://scenes/world/island_02_preview.tscn")
 const ISLAND_RADIUS: float = 32.0
@@ -205,7 +206,7 @@ func _create_scenery() -> void:
     _create_interactive_sign(
         Vector3(11.0, 0.0, -3.0),
         "Garden Guide",
-        "This is your starter garden.\n\nSoon you will be able to plant seeds, water crops and harvest produce here."
+        "This is your starter garden.\n\nChoose a seed in Pause → Garden & Inventory, then interact with an empty plot to plant it. Water a crop twice and harvest it when it is ready."
     )
 
 func _create_interactive_sign(origin: Vector3, title: String, details: String) -> void:
@@ -357,28 +358,16 @@ func _create_path_to_home() -> void:
         add_child(segment)
 
 func _create_starter_garden() -> void:
-    var soil_material := _make_material(Color(0.32, 0.20, 0.12), 1.0)
-    var border_material := _make_material(Color(0.48, 0.31, 0.18), 1.0)
-
+    var plot_number := 1
     for row in 2:
         for column in 2:
-            var bed_position := Vector3(8.0 + float(column) * 3.0, 0.12, -5.0 + float(row) * 2.2)
-
-            var soil := MeshInstance3D.new()
-            var soil_mesh := BoxMesh.new()
-            soil_mesh.size = Vector3(2.3, 0.18, 1.5)
-            soil.mesh = soil_mesh
-            soil.position = bed_position
-            soil.material_override = soil_material
-            add_child(soil)
-
-            var border := MeshInstance3D.new()
-            var border_mesh := BoxMesh.new()
-            border_mesh.size = Vector3(2.45, 0.10, 1.65)
-            border.mesh = border_mesh
-            border.position = bed_position + Vector3(0.0, -0.10, 0.0)
-            border.material_override = border_material
-            add_child(border)
+            var plot := Area3D.new()
+            plot.set_script(GARDEN_PLOT_SCRIPT)
+            plot.set("plot_id", "garden_plot_%02d" % plot_number)
+            plot.set("plot_name", "Garden Plot %d" % plot_number)
+            plot.position = Vector3(8.0 + float(column) * 3.0, 0.12, -5.0 + float(row) * 2.2)
+            add_child(plot)
+            plot_number += 1
 
 func _make_material(color: Color, roughness_value: float) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
