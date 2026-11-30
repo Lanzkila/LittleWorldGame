@@ -1,10 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
-radius = 0.42
-height = 1.8
+[ext_resource type="Script" path="res://scripts/player/character_visual.gd" id="2_avatar"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.42
@@ -17,9 +14,8 @@ radius = 3.2
 floor_snap_length = 0.2
 script = ExtResource("1_player")
 
-[node name="Body" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.95, 0)
-mesh = SubResource("CapsuleMesh_player")
+[node name="AvatarVisual" type="Node3D" parent="."]
+script = ExtResource("2_avatar")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.9, 0)

@@ -1,0 +1,277 @@
+extends Node3D
+
+const SKIN_COLORS: Dictionary = {
+    "light": Color(0.95, 0.76, 0.62),
+    "warm": Color(0.78, 0.54, 0.39),
+    "tan": Color(0.62, 0.39, 0.26),
+    "deep": Color(0.36, 0.22, 0.17)
+}
+const HAIR_COLORS: Dictionary = {
+    "dark_brown": Color(0.16, 0.09, 0.07),
+    "black": Color(0.035, 0.03, 0.035),
+    "blonde": Color(0.88, 0.67, 0.30),
+    "auburn": Color(0.48, 0.16, 0.09),
+    "pink": Color(0.82, 0.34, 0.48)
+}
+const CLOTHING_COLORS: Dictionary = {
+    "ocean_blue": Color(0.20, 0.48, 0.78),
+    "coral": Color(0.90, 0.38, 0.32),
+    "leaf_green": Color(0.28, 0.58, 0.34),
+    "sunshine_yellow": Color(0.95, 0.72, 0.22),
+    "lavender": Color(0.58, 0.46, 0.78)
+}
+const BOTTOM_COLORS: Dictionary = {
+    "navy": Color(0.12, 0.20, 0.36),
+    "denim": Color(0.25, 0.40, 0.58),
+    "sand": Color(0.70, 0.57, 0.39),
+    "plum": Color(0.38, 0.20, 0.38)
+}
+
+var _parts: Dictionary = {}
+var _hair_root: Node3D
+var _accessory_root: Node3D
+
+func _ready() -> void:
+    _build_base_character()
+    apply_appearance(SaveManager.get_character_appearance())
+
+func apply_appearance(appearance: Dictionary) -> void:
+    var skin_id := str(appearance.get("skin_tone", "warm"))
+    var hair_id := str(appearance.get("hair_color", "dark_brown"))
+    var top_id := str(appearance.get("top_color", "ocean_blue"))
+    var bottom_id := str(appearance.get("bottom_color", "denim"))
+
+    var skin_color: Color = SKIN_COLORS.get(skin_id, SKIN_COLORS["warm"])
+    var hair_color: Color = HAIR_COLORS.get(hair_id, HAIR_COLORS["dark_brown"])
+    var top_color: Color = CLOTHING_COLORS.get(top_id, CLOTHING_COLORS["ocean_blue"])
+    var bottom_color: Color = BOTTOM_COLORS.get(bottom_id, BOTTOM_COLORS["denim"])
+
+    _set_part_color("head", skin_color)
+    _set_part_color("neck", skin_color)
+    _set_part_color("left_arm", skin_color)
+    _set_part_color("right_arm", skin_color)
+    _set_part_color("torso", top_color)
+    _set_part_color("left_leg", bottom_color)
+    _set_part_color("right_leg", bottom_color)
+    _set_part_color("left_shoe", Color(0.22, 0.20, 0.18))
+    _set_part_color("right_shoe", Color(0.22, 0.20, 0.18))
+    _set_part_color("left_eye_white", Color(1.0, 0.98, 0.92))
+    _set_part_color("right_eye_white", Color(1.0, 0.98, 0.92))
+    _set_part_color("left_pupil", Color(0.10, 0.08, 0.07))
+    _set_part_color("right_pupil", Color(0.10, 0.08, 0.07))
+
+    _build_hair(str(appearance.get("hair_style", "short")), hair_color)
+    _build_accessory(str(appearance.get("accessory", "none")), hair_color, top_color)
+    _apply_outfit_style(str(appearance.get("outfit", "casual")), bottom_color)
+
+func _build_base_character() -> void:
+    var torso_mesh := CapsuleMesh.new()
+    torso_mesh.radius = 0.32
+    torso_mesh.height = 0.92
+    _parts["torso"] = _add_part(self, "Torso", torso_mesh, Vector3(0.0, 1.08, 0.0), Color.WHITE)
+
+    var neck_mesh := CylinderMesh.new()
+    neck_mesh.top_radius = 0.13
+    neck_mesh.bottom_radius = 0.15
+    neck_mesh.height = 0.22
+    _parts["neck"] = _add_part(self, "Neck", neck_mesh, Vector3(0.0, 1.59, 0.0), Color.WHITE)
+
+    var head_mesh := SphereMesh.new()
+    head_mesh.radius = 0.36
+    head_mesh.height = 0.72
+    _parts["head"] = _add_part(self, "Head", head_mesh, Vector3(0.0, 1.91, 0.0), Color.WHITE)
+
+    var arm_mesh_left := CapsuleMesh.new()
+    arm_mesh_left.radius = 0.12
+    arm_mesh_left.height = 0.72
+    _parts["left_arm"] = _add_part(self, "LeftArm", arm_mesh_left, Vector3(-0.43, 1.08, 0.0), Color.WHITE, Vector3(0.0, 0.0, -0.16))
+
+    var arm_mesh_right := CapsuleMesh.new()
+    arm_mesh_right.radius = 0.12
+    arm_mesh_right.height = 0.72
+    _parts["right_arm"] = _add_part(self, "RightArm", arm_mesh_right, Vector3(0.43, 1.08, 0.0), Color.WHITE, Vector3(0.0, 0.0, 0.16))
+
+    var leg_mesh_left := CapsuleMesh.new()
+    leg_mesh_left.radius = 0.14
+    leg_mesh_left.height = 0.70
+    _parts["left_leg"] = _add_part(self, "LeftLeg", leg_mesh_left, Vector3(-0.17, 0.39, 0.0), Color.WHITE)
+
+    var leg_mesh_right := CapsuleMesh.new()
+    leg_mesh_right.radius = 0.14
+    leg_mesh_right.height = 0.70
+    _parts["right_leg"] = _add_part(self, "RightLeg", leg_mesh_right, Vector3(0.17, 0.39, 0.0), Color.WHITE)
+
+    var shoe_mesh_left := BoxMesh.new()
+    shoe_mesh_left.size = Vector3(0.32, 0.16, 0.42)
+    _parts["left_shoe"] = _add_part(self, "LeftShoe", shoe_mesh_left, Vector3(-0.17, 0.08, -0.07), Color.WHITE)
+
+    var shoe_mesh_right := BoxMesh.new()
+    shoe_mesh_right.size = Vector3(0.32, 0.16, 0.42)
+    _parts["right_shoe"] = _add_part(self, "RightShoe", shoe_mesh_right, Vector3(0.17, 0.08, -0.07), Color.WHITE)
+
+    var eye_white_mesh_left := SphereMesh.new()
+    eye_white_mesh_left.radius = 0.055
+    eye_white_mesh_left.height = 0.11
+    _parts["left_eye_white"] = _add_part(self, "LeftEyeWhite", eye_white_mesh_left, Vector3(-0.13, 1.94, -0.315), Color.WHITE)
+
+    var eye_white_mesh_right := SphereMesh.new()
+    eye_white_mesh_right.radius = 0.055
+    eye_white_mesh_right.height = 0.11
+    _parts["right_eye_white"] = _add_part(self, "RightEyeWhite", eye_white_mesh_right, Vector3(0.13, 1.94, -0.315), Color.WHITE)
+
+    var pupil_mesh_left := SphereMesh.new()
+    pupil_mesh_left.radius = 0.027
+    pupil_mesh_left.height = 0.054
+    _parts["left_pupil"] = _add_part(self, "LeftPupil", pupil_mesh_left, Vector3(-0.13, 1.94, -0.362), Color.WHITE)
+
+    var pupil_mesh_right := SphereMesh.new()
+    pupil_mesh_right.radius = 0.027
+    pupil_mesh_right.height = 0.054
+    _parts["right_pupil"] = _add_part(self, "RightPupil", pupil_mesh_right, Vector3(0.13, 1.94, -0.362), Color.WHITE)
+
+func _build_hair(style: String, color: Color) -> void:
+    if is_instance_valid(_hair_root):
+        _hair_root.queue_free()
+
+    _hair_root = Node3D.new()
+    _hair_root.name = "Hair"
+    add_child(_hair_root)
+
+    var crown_mesh := SphereMesh.new()
+    crown_mesh.radius = 0.37
+    crown_mesh.height = 0.38
+    _add_part(_hair_root, "HairCap", crown_mesh, Vector3(0.0, 2.20, 0.02), color)
+
+    match style:
+        "bob":
+            _add_hair_back(color, 0.48)
+            _add_hair_lock(color, -0.30)
+            _add_hair_lock(color, 0.30)
+        "long":
+            _add_hair_back(color, 0.78)
+            _add_hair_lock(color, -0.35)
+            _add_hair_lock(color, 0.35)
+        "curly":
+            for point in [
+                Vector3(-0.24, 2.28, -0.02),
+                Vector3(0.0, 2.34, -0.04),
+                Vector3(0.24, 2.28, -0.02),
+                Vector3(-0.13, 2.17, 0.20),
+                Vector3(0.13, 2.17, 0.20)
+            ]:
+                var curl_mesh := SphereMesh.new()
+                curl_mesh.radius = 0.18
+                curl_mesh.height = 0.22
+                _add_part(_hair_root, "Curl", curl_mesh, point, color)
+        "ponytail":
+            _add_hair_lock(color, 0.0)
+            var tail_mesh := CapsuleMesh.new()
+            tail_mesh.radius = 0.13
+            tail_mesh.height = 0.62
+            _add_part(_hair_root, "Ponytail", tail_mesh, Vector3(0.0, 1.73, 0.36), color, Vector3(-0.45, 0.0, 0.0))
+        _:
+            _add_hair_back(color, 0.22)
+
+func _add_hair_back(color: Color, length: float) -> void:
+    var back_mesh := SphereMesh.new()
+    back_mesh.radius = 0.34
+    back_mesh.height = length
+    _add_part(_hair_root, "HairBack", back_mesh, Vector3(0.0, 1.89 - length * 0.18, 0.19), color)
+
+func _add_hair_lock(color: Color, side: float) -> void:
+    var lock_mesh := CapsuleMesh.new()
+    lock_mesh.radius = 0.12
+    lock_mesh.height = 0.56
+    _add_part(
+        _hair_root,
+        "HairLock",
+        lock_mesh,
+        Vector3(side, 1.80, -0.02),
+        color,
+        Vector3(0.0, 0.0, side * 0.35)
+    )
+
+func _build_accessory(accessory: String, hair_color: Color, clothing_color: Color) -> void:
+    if is_instance_valid(_accessory_root):
+        _accessory_root.queue_free()
+
+    _accessory_root = Node3D.new()
+    _accessory_root.name = "Accessory"
+    add_child(_accessory_root)
+
+    match accessory:
+        "cap":
+            var cap_mesh := CylinderMesh.new()
+            cap_mesh.top_radius = 0.23
+            cap_mesh.bottom_radius = 0.39
+            cap_mesh.height = 0.18
+            _add_part(_accessory_root, "Cap", cap_mesh, Vector3(0.0, 2.31, 0.0), clothing_color)
+            var brim_mesh := BoxMesh.new()
+            brim_mesh.size = Vector3(0.58, 0.06, 0.34)
+            _add_part(_accessory_root, "CapBrim", brim_mesh, Vector3(0.0, 2.25, -0.25), clothing_color)
+        "flower_crown":
+            var crown_mesh := TorusMesh.new()
+            crown_mesh.inner_radius = 0.31
+            crown_mesh.outer_radius = 0.39
+            _add_part(_accessory_root, "FlowerCrown", crown_mesh, Vector3(0.0, 2.20, 0.0), Color(0.94, 0.68, 0.75))
+            for point in [Vector3(-0.22, 2.24, -0.20), Vector3(0.0, 2.28, -0.28), Vector3(0.22, 2.24, -0.20)]:
+                var flower_mesh := SphereMesh.new()
+                flower_mesh.radius = 0.09
+                flower_mesh.height = 0.10
+                _add_part(_accessory_root, "Flower", flower_mesh, point, Color(0.98, 0.78, 0.33))
+        _:
+            pass
+
+func _apply_outfit_style(style: String, bottom_color: Color) -> void:
+    var old_overlay := get_node_or_null("OutfitOverlay")
+    if old_overlay != null:
+        old_overlay.queue_free()
+
+    if style == "overalls":
+        var overlay := Node3D.new()
+        overlay.name = "OutfitOverlay"
+        add_child(overlay)
+        var bib_mesh := BoxMesh.new()
+        bib_mesh.size = Vector3(0.40, 0.43, 0.10)
+        _add_part(overlay, "OverallBib", bib_mesh, Vector3(0.0, 1.25, -0.29), bottom_color)
+        var strap_mesh := BoxMesh.new()
+        strap_mesh.size = Vector3(0.09, 0.38, 0.10)
+        _add_part(overlay, "OverallStrapLeft", strap_mesh, Vector3(-0.20, 1.43, -0.28), bottom_color)
+        _add_part(overlay, "OverallStrapRight", strap_mesh, Vector3(0.20, 1.43, -0.28), bottom_color)
+    elif style == "dress":
+        var overlay := Node3D.new()
+        overlay.name = "OutfitOverlay"
+        add_child(overlay)
+        var skirt_mesh := CylinderMesh.new()
+        skirt_mesh.top_radius = 0.20
+        skirt_mesh.bottom_radius = 0.43
+        skirt_mesh.height = 0.55
+        _add_part(overlay, "DressSkirt", skirt_mesh, Vector3(0.0, 0.72, 0.0), Color(0.92, 0.48, 0.58))
+
+func _set_part_color(part_name: String, color: Color) -> void:
+    var part: MeshInstance3D = _parts.get(part_name)
+    if is_instance_valid(part):
+        part.material_override = _make_material(color)
+
+func _add_part(
+    parent: Node3D,
+    part_name: String,
+    mesh: Mesh,
+    position: Vector3,
+    color: Color,
+    rotation_value: Vector3 = Vector3.ZERO
+) -> MeshInstance3D:
+    var part := MeshInstance3D.new()
+    part.name = part_name
+    part.mesh = mesh
+    part.position = position
+    part.rotation = rotation_value
+    part.material_override = _make_material(color)
+    parent.add_child(part)
+    return part
+
+func _make_material(color: Color) -> StandardMaterial3D:
+    var material := StandardMaterial3D.new()
+    material.albedo_color = color
+    material.roughness = 0.82
+    return material

@@ -4,8 +4,18 @@ signal wallet_changed(coin: int, diamond: int)
 
 const SAVE_PATH: String = "user://little_world_save.json"
 const DEFAULT_DATA: Dictionary = {
-    "schema_version": 1,
+    "schema_version": 2,
     "profile": {"display_name": "Island Friend"},
+    "character": {
+        "display_name": "Island Friend",
+        "skin_tone": "warm",
+        "hair_style": "short",
+        "hair_color": "dark_brown",
+        "outfit": "casual",
+        "top_color": "ocean_blue",
+        "bottom_color": "denim",
+        "accessory": "none"
+    },
     "wallet": {"coin": 250, "diamond": 10},
     "inventory": {
         "wardrobe": ["starter_field_outfit"],
@@ -24,6 +34,16 @@ const DEFAULT_DATA: Dictionary = {
         "master_volume": 0.8,
         "language": "en"
     }
+}
+
+const CHARACTER_OPTIONS: Dictionary = {
+    "skin_tone": ["light", "warm", "tan", "deep"],
+    "hair_style": ["short", "bob", "long", "curly", "ponytail"],
+    "hair_color": ["dark_brown", "black", "blonde", "auburn", "pink"],
+    "outfit": ["casual", "overalls", "dress"],
+    "top_color": ["ocean_blue", "coral", "leaf_green", "sunshine_yellow", "lavender"],
+    "bottom_color": ["navy", "denim", "sand", "plum"],
+    "accessory": ["none", "cap", "flower_crown"]
 }
 
 var data: Dictionary = {}
@@ -73,6 +93,55 @@ func _ensure_required_sections() -> void:
     var settings: Dictionary = data["settings"]
     settings["master_volume"] = clampf(float(settings.get("master_volume", 0.8)), 0.0, 1.0)
     data["settings"] = settings
+
+    var character_value: Variant = data.get("character", {})
+    if not (character_value is Dictionary):
+        data["character"] = DEFAULT_DATA["character"].duplicate(true)
+
+    var character: Dictionary = data["character"]
+    for key in DEFAULT_DATA["character"]:
+        if not character.has(key):
+            character[key] = DEFAULT_DATA["character"][key]
+    for key in CHARACTER_OPTIONS:
+        var allowed_values: Array = CHARACTER_OPTIONS[key]
+        if not allowed_values.has(str(character.get(key, ""))):
+            character[key] = DEFAULT_DATA["character"][key]
+    character["display_name"] = _sanitize_character_name(str(character.get("display_name", "Island Friend")))
+    data["character"] = character
+    data["schema_version"] = 2
+
+func get_character_appearance() -> Dictionary:
+    var character: Dictionary = data.get("character", {})
+    return character.duplicate(true)
+
+func set_character_appearance(appearance: Dictionary) -> void:
+    var current := get_character_appearance()
+    for key in CHARACTER_OPTIONS:
+        var candidate := str(appearance.get(key, current.get(key, "")))
+        var allowed_values: Array = CHARACTER_OPTIONS[key]
+        if allowed_values.has(candidate):
+            current[key] = candidate
+    data["character"] = current
+    save_game()
+
+func get_character_name() -> String:
+    var character: Dictionary = data.get("character", {})
+    return str(character.get("display_name", "Island Friend"))
+
+func set_character_name(value: String) -> void:
+    var character := get_character_appearance()
+    character["display_name"] = _sanitize_character_name(value)
+    data["character"] = character
+    var profile: Dictionary = data.get("profile", {})
+    profile["display_name"] = character["display_name"]
+    data["profile"] = profile
+    save_game()
+
+func _sanitize_character_name(value: String) -> String:
+    var cleaned := value.strip_edges()
+    if cleaned.is_empty():
+        return "Island Friend"
+    return cleaned.substr(0, 18)
 
 func save_game() -> void:
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)

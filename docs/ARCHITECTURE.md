@@ -51,3 +51,12 @@ Each island should eventually be a separate scene with a stable island ID. The s
 The distant second-island landmark is an independent scene at `scenes/world/island_02_preview.tscn`, driven by `scripts/world/locked_island_preview.gd`. It is instantiated by the main island scene but deliberately has no physics bodies, colliders, interactable groups, player spawn or travel logic.
 
 Its metadata lives in `data/islands/island_02.json`. When the expansion is ready, the preview can be replaced by a separate playable scene using the stable ID `island_02`. Do not implement travel or unlock behaviour in the first-island milestone.
+
+
+## Character appearance
+
+The player scene contains an `AvatarVisual` Node3D that builds its low-poly prototype appearance from primitive meshes. Appearance is data-driven and applied through `apply_appearance()`. The current options include skin tone, hairstyle, hair colour, outfit style, top colour, bottom colour and accessory.
+
+SaveManager stores the selected character values in the local save and validates each value against an allowed option list. The Character Creator UI is reachable from the pause menu and applies changes to the in-world avatar immediately.
+
+This is a functional placeholder system, not final character art. Dedicated character meshes, animation, a front-facing preview stage, unlockable wardrobe inventory and store integration remain later tasks.

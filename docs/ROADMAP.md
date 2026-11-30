@@ -31,9 +31,14 @@ The order below prioritizes a small, testable offline game before expanding its 
 
 ## Phase 2 — Character creator
 
-- [ ] Create the initial character model and appearance options.
-- [ ] Add wardrobe slots and equip/unequip behaviour.
-- [ ] Save and restore the player's appearance.
+- [x] Replace the temporary capsule visual with a modular low-poly character made from local primitive meshes.
+- [x] Add skin tone, hairstyle, hair colour, outfit style, top colour, bottom colour and accessory choices.
+- [x] Add a Character Creator screen reachable from the pause menu.
+- [x] Apply appearance changes to the live player model.
+- [x] Save and restore character appearance and character name locally.
+- [ ] Validate all appearance combinations and the creator UI in Godot.
+- [ ] Add proper final character models, animations and a dedicated preview camera.
+- [ ] Add unlockable wardrobe pieces and connect them to the inventory/Store system.
 
 ## Phase 3 — Animals
 

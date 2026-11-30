@@ -29,7 +29,7 @@ Players will be able to create and customize their own character. Planned option
 - Bags and friendly accessories.
 - Saved outfit presets.
 
-The initial prototype uses a temporary capsule character. Character creation is not implemented yet.
+The first Character Creator prototype replaces the temporary capsule with a modular low-poly avatar. Players can choose a display name, skin tone, hairstyle, hair colour, outfit style, clothing colours and a simple accessory. The selected appearance updates the in-world avatar and is saved locally. Final character art, animations, wardrobe unlocks and a dedicated preview room remain future work.
 
 ## Animals
 

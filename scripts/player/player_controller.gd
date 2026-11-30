@@ -9,7 +9,7 @@ signal interaction_feedback(message: String)
 @export var island_limit_radius: float = 29.2
 @export var fall_recovery_height: float = -8.0
 
-@onready var body_visual: MeshInstance3D = $Body
+@onready var body_visual: Node3D = $AvatarVisual
 @onready var follow_camera: Camera3D = $SpringArm3D/Camera3D
 @onready var interaction_area: Area3D = $InteractionArea
 
@@ -112,6 +112,10 @@ func _refresh_interaction_target() -> void:
     if is_instance_valid(_current_interactable):
         prompt = _current_interactable.get_interaction_prompt()
     interaction_prompt_changed.emit(prompt)
+
+func apply_character_appearance(appearance: Dictionary) -> void:
+    if body_visual != null and body_visual.has_method("apply_appearance"):
+        body_visual.apply_appearance(appearance)
 
 func interact_with_current() -> void:
     if not is_instance_valid(_current_interactable):

@@ -38,6 +38,6 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 
 ## Current status
 
-Early development. The first interaction signs, pause menu, local master-volume setting and a distant locked Island 02 visual preview have been added. The project has **not yet been opened or run in the Godot editor**. Character creation, animal behaviour, farming, inventory and the Store are still planned systems.
+Early development. The first interaction signs, pause menu, local master-volume setting and a distant locked Island 02 visual preview have been added. The project has **not yet been opened or run in the Godot editor**. A first Character Creator now changes the player's low-poly avatar and saves appearance choices locally. Animal behaviour, farming, inventory and the Store are still planned systems.
 
 See [the roadmap](docs/ROADMAP.md) for the current development order.

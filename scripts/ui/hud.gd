@@ -126,12 +126,18 @@ func _build_pause_ui(parent: Control) -> void:
     pause_overlay.add_child(center)
 
     var panel := PanelContainer.new()
-    panel.custom_minimum_size = Vector2(340.0, 280.0)
+    panel.custom_minimum_size = Vector2(500.0, 590.0)
     center.add_child(panel)
 
+    var scroll := ScrollContainer.new()
+    scroll.custom_minimum_size = Vector2(460.0, 550.0)
+    scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    panel.add_child(scroll)
+
     pause_content = VBoxContainer.new()
+    pause_content.custom_minimum_size = Vector2(430.0, 0.0)
     pause_content.add_theme_constant_override("separation", 12)
-    panel.add_child(pause_content)
+    scroll.add_child(pause_content)
 
 func _show_pause_menu() -> void:
     _clear_pause_content()
@@ -142,8 +148,112 @@ func _show_pause_menu() -> void:
     pause_content.add_child(title)
 
     _add_menu_button("Resume", _resume_game)
+    _add_menu_button("Character Creator", _show_character_creator)
     _add_menu_button("Settings", _show_settings_menu)
     _add_menu_button("Save and Exit", _save_and_exit)
+
+func _show_character_creator() -> void:
+    _clear_pause_content()
+
+    var title := Label.new()
+    title.text = "Character Creator"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 26)
+    pause_content.add_child(title)
+
+    var description := Label.new()
+    description.text = "Choose a look that feels like you."
+    description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_content.add_child(description)
+
+    var name_label := Label.new()
+    name_label.text = "Character name"
+    pause_content.add_child(name_label)
+
+    var name_field := LineEdit.new()
+    name_field.placeholder_text = "Enter a name"
+    name_field.max_length = 18
+    name_field.text = SaveManager.get_character_name()
+    pause_content.add_child(name_field)
+
+    _add_character_picker("Skin tone", "skin_tone", [
+        {"id": "light", "label": "Light"},
+        {"id": "warm", "label": "Warm"},
+        {"id": "tan", "label": "Tan"},
+        {"id": "deep", "label": "Deep"}
+    ])
+    _add_character_picker("Hairstyle", "hair_style", [
+        {"id": "short", "label": "Short"},
+        {"id": "bob", "label": "Bob"},
+        {"id": "long", "label": "Long"},
+        {"id": "curly", "label": "Curly"},
+        {"id": "ponytail", "label": "Ponytail"}
+    ])
+    _add_character_picker("Hair colour", "hair_color", [
+        {"id": "dark_brown", "label": "Dark brown"},
+        {"id": "black", "label": "Black"},
+        {"id": "blonde", "label": "Blonde"},
+        {"id": "auburn", "label": "Auburn"},
+        {"id": "pink", "label": "Pink"}
+    ])
+    _add_character_picker("Outfit style", "outfit", [
+        {"id": "casual", "label": "Casual"},
+        {"id": "overalls", "label": "Overalls"},
+        {"id": "dress", "label": "Dress"}
+    ])
+    _add_character_picker("Top colour", "top_color", [
+        {"id": "ocean_blue", "label": "Ocean blue"},
+        {"id": "coral", "label": "Coral"},
+        {"id": "leaf_green", "label": "Leaf green"},
+        {"id": "sunshine_yellow", "label": "Sunshine yellow"},
+        {"id": "lavender", "label": "Lavender"}
+    ])
+    _add_character_picker("Bottom colour", "bottom_color", [
+        {"id": "navy", "label": "Navy"},
+        {"id": "denim", "label": "Denim"},
+        {"id": "sand", "label": "Sand"},
+        {"id": "plum", "label": "Plum"}
+    ])
+    _add_character_picker("Accessory", "accessory", [
+        {"id": "none", "label": "None"},
+        {"id": "cap", "label": "Cap"},
+        {"id": "flower_crown", "label": "Flower crown"}
+    ])
+
+    _add_menu_button("Save name and finish", func():
+        SaveManager.set_character_name(name_field.text)
+        _resume_game()
+    )
+    _add_menu_button("Back", _show_pause_menu)
+
+func _add_character_picker(label_text: String, key: String, options: Array) -> void:
+    var label := Label.new()
+    label.text = label_text
+    pause_content.add_child(label)
+
+    var selector := OptionButton.new()
+    selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var appearance := SaveManager.get_character_appearance()
+    var current_value := str(appearance.get(key, ""))
+
+    for index in options.size():
+        var option: Dictionary = options[index]
+        selector.add_item(str(option.get("label", option.get("id", ""))))
+        selector.set_item_metadata(index, str(option.get("id", "")))
+        if str(option.get("id", "")) == current_value:
+            selector.select(index)
+
+    selector.item_selected.connect(func(index: int):
+        _on_character_option_changed(key, str(selector.get_item_metadata(index)))
+    )
+    pause_content.add_child(selector)
+
+func _on_character_option_changed(key: String, value: String) -> void:
+    var appearance := SaveManager.get_character_appearance()
+    appearance[key] = value
+    SaveManager.set_character_appearance(appearance)
+    if is_instance_valid(player_ref) and player_ref.has_method("apply_character_appearance"):
+        player_ref.apply_character_appearance(SaveManager.get_character_appearance())
 
 func _show_settings_menu() -> void:
     _clear_pause_content()
