@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Compile every gameplay and UI GDScript in CI validation** ([7823589](https://github.com/Lanzkila/LittleWorldGame/commit/782358961cc10d3a84c3f83d7dd20f570061e0fe)) — By **Lanz Magick**
+  - ✏️ Updated: fastlane/Fastfile
+
 - **Add headless compiler smoke test for every gameplay and UI script** ([6df9538](https://github.com/Lanzkila/LittleWorldGame/commit/6df95385209ccf62c6e47ae3a3b2e03641bc4cd8)) — By **Lanz Magick**
   - ➕ Added: scripts/tests/gdscript_compile_smoke_test.gd
 
@@ -50,9 +53,6 @@
 
 - **Bump Little World to 0.1.0-dev.13** ([da7191e](https://github.com/Lanzkila/LittleWorldGame/commit/da7191e66edd7e9e496895af1c0338e70fc35586)) — By **Lanz Magick**
   - ✏️ Updated: project.godot
-
-- **Bump Little World to 0.1.0-dev.13** ([9db31cd](https://github.com/Lanzkila/LittleWorldGame/commit/9db31cdb0b232a345003c9a5b60020a029bc2be0)) — By **Lanz Magick**
-  - ✏️ Updated: builtsrc/version.kt
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
