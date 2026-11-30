@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Record successful dev12 Godot import and artifact-only APK build** ([3e836c0](https://github.com/Lanzkila/LittleWorldGame/commit/3e836c00f3070dd71145bea9bdad637aa5733ce2)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
 - **Record verified dev12 import and signed Android artifact status** ([f42a59a](https://github.com/Lanzkila/LittleWorldGame/commit/f42a59a08dab32e64d7f19bfc65855defbdabe74)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -50,9 +53,6 @@
 
 - **Bump Little World to 0.1.0-dev.12** ([09be6e3](https://github.com/Lanzkila/LittleWorldGame/commit/09be6e36dcd4caad44fe7732fa53d5b847d006ce)) — By **Lanz Magick**
   - ✏️ Updated: builtsrc/version.kt
-
-- **Write visual rework release notes before Android build** ([ae2f8b3](https://github.com/Lanzkila/LittleWorldGame/commit/ae2f8b33f99819bf8c73260cdbec2d87a010635d)) — By **Lanz Magick**
-  - ➕ Added: release notes/0.1.0-dev.12.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
