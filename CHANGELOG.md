@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Add pinned animated animal GLB asset fetcher** ([27be94c](https://github.com/Lanzkila/LittleWorldGame/commit/27be94c134cfbafc3259aa2f09a893477bcbf4e0)) — By **Lanz Magick**
+  - ➕ Added: scripts/assets/fetch_quaternius_animals.sh
+
 - **Write dev13 animated animal model release notes before build** ([d5795db](https://github.com/Lanzkila/LittleWorldGame/commit/d5795dbf42ced9e5245ebbb3bdee99af20941314)) — By **Lanz Magick**
   - ➕ Added: release notes/0.1.0-dev.13.md
 
@@ -50,9 +53,6 @@
 
 - **Bump Little World to 0.1.0-dev.12** ([15be6a5](https://github.com/Lanzkila/LittleWorldGame/commit/15be6a5fdc50eecf431fad0a4bf0a9bc92abd3aa)) — By **Lanz Magick**
   - ✏️ Updated: export_presets.cfg
-
-- **Bump Little World to 0.1.0-dev.12** ([cc4bc4d](https://github.com/Lanzkila/LittleWorldGame/commit/cc4bc4dc8899b9f39482fe3c83a3e48d5e04c52d)) — By **Lanz Magick**
-  - ✏️ Updated: project.godot
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
