@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **test(world): verify batched scenery and lightweight terrain collision** ([69cff54](https://github.com/Lanzkila/LittleWorldGame/commit/69cff5400077ab7209175810e575752ec96a5ace)) — By **Lanz Magick**
+  - ➕ Added: scripts/tests/world_perf_smoke_test.gd
+
+- **tune(world): balance terrain collision fidelity and mobile performance** ([a852746](https://github.com/Lanzkila/LittleWorldGame/commit/a852746897403efb811030c54d15aaf56f3fcf8d)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
 - **perf(world): batch static nature and reduce mobile physics load** ([79f9801](https://github.com/Lanzkila/LittleWorldGame/commit/79f98015838bb70e3c34b9c869fb6128728895b8)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
@@ -51,12 +57,6 @@
 
 - **feat(world): replace flat island disc with rolling coastal terrain** ([d9fad72](https://github.com/Lanzkila/LittleWorldGame/commit/d9fad72f842e8e319834138db11dc4f409139a62)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
-
-- **docs(readme): prepare dev14 release instructions and status** ([8dd909f](https://github.com/Lanzkila/LittleWorldGame/commit/8dd909faf2a20a95ea5badefa4e4fdb66780ef12)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
-
-- **chore(version): sync Android export preset to dev14** ([91c93fd](https://github.com/Lanzkila/LittleWorldGame/commit/91c93fd051eb3eb3483f3344f94991b01047604e)) — By **Lanz Magick**
-  - ✏️ Updated: export_presets.cfg
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
