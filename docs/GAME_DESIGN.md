@@ -29,7 +29,7 @@ Players will be able to create and customize their own character. Planned option
 - Bags and friendly accessories.
 - Saved outfit presets.
 
-The first Character Creator prototype replaces the temporary capsule with a modular low-poly avatar. Players can choose a display name, skin tone, hairstyle, hair colour, outfit style, clothing colours and a simple accessory. The selected appearance updates the in-world avatar and is saved locally. Final character art, animations, wardrobe unlocks and a dedicated preview room remain future work.
+The first Character Creator prototype replaces the temporary capsule with a modular low-poly avatar. Players can choose a display name, skin tone, hairstyle, hair colour, outfit style, clothing colours and a simple accessory. The selected appearance updates the in-world avatar and is saved locally. Final character art, animations, wardrobe equipment visuals and a dedicated preview room remain future work.
 
 ## Animals
 
@@ -40,24 +40,30 @@ Animals have two roles:
 
 Animal interactions should be gentle. The game will not use frightening or graphic animal harm.
 
-The first animal prototype includes adoptable cats, dogs and rabbits; a farm chicken; and wildlife such as deer, foxes, squirrels and butterflies. Wildlife can be discovered and observed, pets can be adopted and followed, and farm animals can be fed. Pet snacks and farm feed are managed locally; there are no purchases or timers in this care loop.
+The first animal prototype includes adoptable cats, dogs and rabbits; a farm chicken; and wildlife such as deer, foxes, squirrels and butterflies. Wildlife can be discovered and observed, pets can be adopted and followed, and farm animals can be fed. Pet snacks and farm feed are managed locally; there are no purchases or timers in this care loop. First-time discovery of a wildlife species grants one Diamond; repeated observations do not repeat the reward.
 
 ## Plants, gardening and crafting
 
 The starter garden contains four interactive plots. Players choose one of their available seeds from Garden & Inventory, plant it in an empty plot, water it twice and harvest the crop when it is ready. The initial plant catalog includes carrots, tomatoes, strawberries, sunflowers and daisies.
 
-Growth is based on friendly player interactions rather than real-world time. Crops do not wilt, disappear or decay when the player closes the game. Harvests are added to the local produce inventory. The first recipe combines two carrots and two tomatoes into a Veggie Basket. More crops, decorations, recipes and crafting stations can be added later.
+Growth is based on friendly player interactions rather than real-world time. Crops do not wilt, disappear or decay when the player closes the game. Harvests are added to the local produce inventory and grant two Coins per produce unit. The first recipe combines two carrots and two tomatoes into a Veggie Basket. More crops, decorations, recipes and crafting stations can be added later.
+
+## Inventory and Store
+
+The Inventory screen groups owned items into Wardrobe, Furniture, Tools, Seeds, Produce, Crafted, Supplies and Animals. Each entry has a generated colour preview, a description and an owned quantity. The Store uses fixed catalog entries and requires a confirmation before currency is spent.
+
+Players earn Coin from harvesting and Diamond from first-time wildlife discoveries in this prototype. Future activities and quests can add more reward sources.
+
+The Store is entirely offline. It does not use real-money payments, ads, random paid rewards, loot boxes or external services. Purchased wardrobe and furniture entries are stored locally; applying outfits to the character and placing furniture in the 3D world are later features.
 
 ## Store and currencies
 
-The in-game Store will use two earn-only currencies:
+The in-game Store uses two earn-only currencies:
 
-- **Coin:** Common currency earned from activities such as harvesting, helping residents and completing quests.
-- **Diamond:** Special currency earned through milestones, discoveries and selected challenges.
+- **Coin:** Common currency earned from activities such as harvesting, helping residents and completing quests. The current harvest reward is two Coins per produce unit.
+- **Diamond:** Special currency earned through milestones, discoveries and selected challenges. The current first-time wildlife discovery reward is one Diamond.
 
 Currency is earned through play; there are no real-money top-ups, loot boxes, gambling mechanics, paid random rewards or purchase pressure. Store prices and item availability are controlled by local game data.
-
-The Store and a full inventory grid are still planned systems. The current Garden & Inventory screen is an early inventory view for seeds, produce and crafted goods.
 
 ## Child-friendly design principles
 
