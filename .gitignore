@@ -20,3 +20,6 @@ Thumbs.db
 keystore.properties
 .bundle/
 vendor/bundle/
+
+# CC0 3D nature models fetched and hash-verified before Godot import
+assets/external/
