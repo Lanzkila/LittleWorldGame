@@ -3,7 +3,7 @@ extends Area3D
 @export var npc_id: String = "npc"
 @export var display_name: String = "Island Friend"
 @export_multiline var greeting: String = "Hello! It is lovely to see you."
-@export var quest_ids: Array[String] = []
+@export var quest_ids: Array = []
 @export var shirt_color: Color = Color(0.24, 0.58, 0.72)
 @export var hair_color: Color = Color(0.24, 0.17, 0.12)
 @export var skin_color: Color = Color(0.82, 0.61, 0.46)
