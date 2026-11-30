@@ -108,7 +108,7 @@ func _add_border_piece(piece_size: Vector3, piece_position: Vector3) -> void:
 func _refresh_crop_visual() -> void:
     var existing := get_node_or_null("CropVisual")
     if existing != null:
-        existing.queue_free()
+        existing.free()
 
     var state := SaveManager.get_garden_plot_state(plot_id)
     var crop_id := str(state.get("crop_id", ""))
