@@ -151,6 +151,8 @@ func _show_pause_menu() -> void:
     _add_menu_button("Character Creator", _show_character_creator)
     _add_menu_button("My Animals", _show_animals_menu)
     _add_menu_button("Garden & Inventory", _show_garden_menu)
+    _add_menu_button("Inventory", func(): _show_inventory_menu())
+    _add_menu_button("Store", func(): _show_store_menu())
     _add_menu_button("Settings", _show_settings_menu)
     _add_menu_button("Save and Exit", _save_and_exit)
 
@@ -448,6 +450,247 @@ func _show_garden_menu() -> void:
     pause_content.add_child(craft_button)
 
     _add_menu_button("Back", _show_pause_menu)
+
+
+func _show_inventory_menu(category_filter: String = "All") -> void:
+    _clear_pause_content()
+
+    var title := Label.new()
+    title.text = "Inventory"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 26)
+    pause_content.add_child(title)
+
+    var balance := Label.new()
+    balance.text = "Coin: %d    Diamond: %d" % [SaveManager.get_coin(), SaveManager.get_diamond()]
+    balance.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_content.add_child(balance)
+
+    var category_selector := OptionButton.new()
+    category_selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var categories: Array = SaveManager.get_inventory_categories()
+    for index in categories.size():
+        var category := str(categories[index])
+        category_selector.add_item(category)
+        category_selector.set_item_metadata(index, category)
+        if category == category_filter:
+            category_selector.select(index)
+    category_selector.item_selected.connect(func(index: int):
+        _show_inventory_menu(str(category_selector.get_item_metadata(index)))
+    )
+    pause_content.add_child(category_selector)
+
+    var items: Array = SaveManager.get_inventory_items(category_filter)
+    if items.is_empty():
+        var empty_label := Label.new()
+        empty_label.text = "Nothing in this category yet. Visit the Store or explore the island to collect more items."
+        empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        pause_content.add_child(empty_label)
+    else:
+        var grid := GridContainer.new()
+        grid.columns = 2
+        grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        grid.add_theme_constant_override("h_separation", 10)
+        grid.add_theme_constant_override("v_separation", 10)
+        pause_content.add_child(grid)
+
+        for item in items:
+            var card := PanelContainer.new()
+            card.custom_minimum_size = Vector2(180.0, 122.0)
+            grid.add_child(card)
+
+            var card_content := VBoxContainer.new()
+            card_content.add_theme_constant_override("separation", 5)
+            card.add_child(card_content)
+
+            var preview_row := HBoxContainer.new()
+            card_content.add_child(preview_row)
+
+            var preview := ColorRect.new()
+            preview.custom_minimum_size = Vector2(34.0, 34.0)
+            preview.color = Color.from_string(str(item.get("color", "#91B8A1")), Color(0.55, 0.72, 0.62))
+            preview_row.add_child(preview)
+
+            var item_name := Label.new()
+            item_name.text = str(item.get("name", item.get("id", "Item")))
+            item_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            item_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            card_content.add_child(item_name)
+
+            var quantity := Label.new()
+            quantity.text = "Owned: %d" % int(item.get("quantity", 1))
+            card_content.add_child(quantity)
+
+            var description := Label.new()
+            description.text = str(item.get("description", ""))
+            description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            description.add_theme_font_size_override("font_size", 12)
+            card_content.add_child(description)
+
+    _add_menu_button("Back", _show_pause_menu)
+
+func _show_store_menu(category_filter: String = "All", feedback_message: String = "") -> void:
+    _clear_pause_content()
+
+    var title := Label.new()
+    title.text = "Island Store"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 26)
+    pause_content.add_child(title)
+
+    var balance := Label.new()
+    balance.text = "Coin: %d    Diamond: %d" % [SaveManager.get_coin(), SaveManager.get_diamond()]
+    balance.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_content.add_child(balance)
+
+    var description := Label.new()
+    description.text = "Use Coin and Diamond earned in the game. Every purchase asks for confirmation; no real-money payments are used."
+    description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_content.add_child(description)
+
+    if not feedback_message.is_empty():
+        var feedback := Label.new()
+        feedback.text = feedback_message
+        feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        pause_content.add_child(feedback)
+
+    var category_selector := OptionButton.new()
+    category_selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var categories: Array = SaveManager.get_store_categories()
+    for index in categories.size():
+        var category := str(categories[index])
+        category_selector.add_item(category)
+        category_selector.set_item_metadata(index, category)
+        if category == category_filter:
+            category_selector.select(index)
+    category_selector.item_selected.connect(func(index: int):
+        _show_store_menu(str(category_selector.get_item_metadata(index)))
+    )
+    pause_content.add_child(category_selector)
+
+    var store_items: Array = SaveManager.get_store_items(category_filter)
+    if store_items.is_empty():
+        var empty_label := Label.new()
+        empty_label.text = "There are no items in this category."
+        pause_content.add_child(empty_label)
+    else:
+        var grid := GridContainer.new()
+        grid.columns = 2
+        grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        grid.add_theme_constant_override("h_separation", 10)
+        grid.add_theme_constant_override("v_separation", 10)
+        pause_content.add_child(grid)
+
+        for store_item in store_items:
+            var store_id := str(store_item.get("id", ""))
+            var target_item_id := str(store_item.get("item_id", ""))
+            var card := PanelContainer.new()
+            card.custom_minimum_size = Vector2(180.0, 168.0)
+            grid.add_child(card)
+
+            var card_content := VBoxContainer.new()
+            card_content.add_theme_constant_override("separation", 5)
+            card.add_child(card_content)
+
+            var preview := ColorRect.new()
+            preview.custom_minimum_size = Vector2(34.0, 34.0)
+            var item_definition := SaveManager.get_item_definition(target_item_id)
+            preview.color = Color.from_string(
+                str(item_definition.get("color", "#91B8A1")),
+                Color(0.55, 0.72, 0.62)
+            )
+            card_content.add_child(preview)
+
+            var item_name := Label.new()
+            item_name.text = str(store_item.get("name", target_item_id))
+            item_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            card_content.add_child(item_name)
+
+            var currency := str(store_item.get("currency", "coin"))
+            var price := int(store_item.get("price", 0))
+            var quantity := max(1, int(store_item.get("quantity", 1)))
+            var price_label := Label.new()
+            price_label.text = "%s %d  •  Qty %d" % [currency.capitalize(), price, quantity]
+            card_content.add_child(price_label)
+
+            var item_description := Label.new()
+            item_description.text = str(store_item.get("description", ""))
+            item_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            item_description.add_theme_font_size_override("font_size", 12)
+            card_content.add_child(item_description)
+
+            var is_owned := not bool(store_item.get("stackable", false)) and SaveManager.is_inventory_item_owned(target_item_id)
+            var can_afford := SaveManager.can_afford_store_item(store_id)
+            var buy_button := Button.new()
+            if is_owned:
+                buy_button.text = "Owned"
+            elif can_afford:
+                buy_button.text = "Buy"
+            else:
+                buy_button.text = "Not enough " + currency.capitalize()
+            buy_button.disabled = is_owned or not can_afford
+            buy_button.pressed.connect(func():
+                _show_store_confirmation(store_id, category_filter)
+            )
+            card_content.add_child(buy_button)
+
+    _add_menu_button("Back", _show_pause_menu)
+
+func _show_store_confirmation(store_id: String, category_filter: String) -> void:
+    var item := SaveManager.get_store_item(store_id)
+    if item.is_empty():
+        _show_store_menu(category_filter, "That Store item is unavailable.")
+        return
+
+    _clear_pause_content()
+    var title := Label.new()
+    title.text = "Confirm Purchase"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 26)
+    pause_content.add_child(title)
+
+    var item_name := Label.new()
+    item_name.text = str(item.get("name", "Item"))
+    item_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    item_name.add_theme_font_size_override("font_size", 22)
+    pause_content.add_child(item_name)
+
+    var item_description := Label.new()
+    item_description.text = str(item.get("description", ""))
+    item_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    item_description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_content.add_child(item_description)
+
+    var currency := str(item.get("currency", "coin"))
+    var price := int(item.get("price", 0))
+    var quantity := max(1, int(item.get("quantity", 1)))
+    var balance_value := SaveManager.get_coin() if currency == "coin" else SaveManager.get_diamond()
+    var confirmation_details := Label.new()
+    confirmation_details.text = "Cost: %s %d\nQuantity: %d\nYour balance: %d" % [
+        currency.capitalize(),
+        price,
+        quantity,
+        balance_value
+    ]
+    confirmation_details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_content.add_child(confirmation_details)
+
+    var notice := Label.new()
+    notice.text = "This purchase uses only earned in-game currency."
+    notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_content.add_child(notice)
+
+    _add_menu_button("Confirm Purchase", func():
+        if SaveManager.purchase_store_item(store_id):
+            _show_store_menu(category_filter, "Purchase complete: " + str(item.get("name", "Item")) + " added to Inventory.")
+        else:
+            _show_store_menu(category_filter, "Purchase not completed. Check your balance or inventory.")
+    )
+    _add_menu_button("Cancel", func():
+        _show_store_menu(category_filter)
+    )
 
 func _format_inventory_counts(counts: Dictionary) -> String:
     var entries: Array[String] = []
