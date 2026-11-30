@@ -39,7 +39,6 @@ Use this checklist after opening the project in a compatible Godot 4 editor.
 ## Current limitation
 No item above is marked as device-tested until it has actually been run in Godot and checked on hardware. A source commit by itself is not runtime verification.
 
-
 ## Character Creator
 - [ ] Open Pause and select Character Creator.
 - [ ] Change each skin tone and confirm the character updates.
@@ -49,11 +48,10 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Enter a display name and select Save name and finish.
 - [ ] Reopen Character Creator and confirm all choices are retained.
 - [ ] Close and relaunch the game and confirm the character appearance and name persist.
-- [ ] Open an older version 1 save and confirm it is migrated to version 2 without losing wallet, inventory or world fields.
+- [ ] Open an older version 1 or 2 save and confirm migration retains wallet, inventory and world fields.
 
 ## Character Creator limitations
 The current avatar is made from primitive meshes for the first playable prototype. This test checks the customization logic, not final art quality or animation.
-
 
 ## Animal System
 - [ ] Confirm the cat, dog and rabbit appear as adoptable companions.
@@ -70,3 +68,23 @@ The current avatar is made from primitive meshes for the first playable prototyp
 
 ## Animal System limitations
 Animal bodies are placeholder low-poly meshes generated from primitives. Current wandering is simple and habitat-bounded; it does not yet include navigation around obstacles, animation, breeding, growth stages or advanced pet needs.
+
+## Farming and Crafting
+- [ ] Open Pause → Garden & Inventory and confirm the starting seed counts are 2 carrot, 1 tomato and 1 strawberry.
+- [ ] Change the selected seed and confirm the selected value is shown.
+- [ ] Approach an empty plot and confirm the prompt names the selected seed.
+- [ ] Plant a seed and confirm its count decreases exactly once.
+- [ ] Water the planted crop once and confirm it reaches the growing stage.
+- [ ] Water again and confirm the crop becomes harvestable without waiting for real-world time.
+- [ ] Harvest and confirm the plot becomes empty and the correct produce quantity enters inventory.
+- [ ] Attempt to harvest before the crop is ready and confirm it does not grant produce.
+- [ ] Use all four plots and verify each plot retains its own crop and water count.
+- [ ] Close and relaunch the game; confirm planted, growing and ready plots are restored.
+- [ ] Harvest enough carrots and tomatoes, then craft a Veggie Basket.
+- [ ] Confirm crafting consumes exactly two carrots and two tomatoes and adds one Veggie Basket.
+- [ ] Attempt to craft without enough ingredients and confirm the action is unavailable.
+- [ ] Load a dev.6/schema-3 save and confirm character, wallet, animal companions and supplies remain while garden defaults are added.
+- [ ] Confirm all farming actions work offline and crops never decay while the app is closed.
+
+## Farming and Crafting limitations
+Crop models are generated from primitive meshes. Growth currently advances through watering interactions, not a day/night clock. The first crafting screen supports the Veggie Basket recipe only; a full inventory grid and Store remain future phases.
