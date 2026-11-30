@@ -7,8 +7,10 @@ const PLANTS_CATALOG_PATH: String = "res://data/catalogs/plants.json"
 const RECIPES_CATALOG_PATH: String = "res://data/catalogs/recipes.json"
 const ITEMS_CATALOG_PATH: String = "res://data/catalogs/items.json"
 const STORE_CATALOG_PATH: String = "res://data/catalogs/store.json"
+const QUEST_CATALOG_PATH: String = "res://data/catalogs/quests.json"
+const ACHIEVEMENT_CATALOG_PATH: String = "res://data/catalogs/achievements.json"
 const DEFAULT_DATA: Dictionary = {
-    "schema_version": 5,
+    "schema_version": 6,
     "profile": {"display_name": "Island Friend"},
     "character": {
         "display_name": "Island Friend",
@@ -51,6 +53,13 @@ const DEFAULT_DATA: Dictionary = {
         "plots": {},
         "selected_seed": "carrot_seed"
     },
+    "quest_data": {
+        "states": {}
+    },
+    "achievement_data": {
+        "unlocked": [],
+        "progress": {}
+    },
     "world": {
         "unlocked_islands": ["main_island"],
         "unlocked_areas": ["home_beach"],
@@ -81,6 +90,8 @@ var _plant_definitions: Dictionary = {}
 var _recipe_definitions: Dictionary = {}
 var _item_definitions: Dictionary = {}
 var _store_items: Array[Dictionary] = []
+var _quest_definitions: Dictionary = {}
+var _achievement_definitions: Dictionary = {}
 
 func _ready() -> void:
     _load_catalogs()
@@ -92,6 +103,8 @@ func _load_catalogs() -> void:
     _recipe_definitions.clear()
     _item_definitions.clear()
     _store_items.clear()
+    _quest_definitions.clear()
+    _achievement_definitions.clear()
 
     var plants_catalog := _read_json_catalog(PLANTS_CATALOG_PATH)
     var plants: Variant = plants_catalog.get("plants", [])
@@ -127,6 +140,24 @@ func _load_catalogs() -> void:
             if value is Dictionary and not str(value.get("id", "")).is_empty():
                 _store_items.append(value.duplicate(true))
 
+    var quests_catalog := _read_json_catalog(QUEST_CATALOG_PATH)
+    var quests: Variant = quests_catalog.get("quests", [])
+    if quests is Array:
+        for value in quests:
+            if value is Dictionary:
+                var quest_id := str(value.get("id", ""))
+                if not quest_id.is_empty():
+                    _quest_definitions[quest_id] = value.duplicate(true)
+
+    var achievements_catalog := _read_json_catalog(ACHIEVEMENT_CATALOG_PATH)
+    var achievements: Variant = achievements_catalog.get("achievements", [])
+    if achievements is Array:
+        for value in achievements:
+            if value is Dictionary:
+                var achievement_id := str(value.get("id", ""))
+                if not achievement_id.is_empty():
+                    _achievement_definitions[achievement_id] = value.duplicate(true))
+
 func _read_json_catalog(path: String) -> Dictionary:
     if not FileAccess.file_exists(path):
         push_warning("Catalog file is missing: " + path)
@@ -160,7 +191,7 @@ func load_game() -> void:
 
     var previous_schema := int(data.get("schema_version", 0))
     _ensure_required_sections()
-    if previous_schema < 5:
+    if previous_schema < 6:
         save_game()
     wallet_changed.emit(get_coin(), get_diamond())
 
@@ -247,7 +278,25 @@ func _ensure_required_sections() -> void:
         selected_seed = _first_available_seed_id()
     garden["selected_seed"] = selected_seed
     data["garden"] = garden
-    data["schema_version"] = 5
+
+    var quest_data_value: Variant = data.get("quest_data", {})
+    if not (quest_data_value is Dictionary):
+        data["quest_data"] = DEFAULT_DATA["quest_data"].duplicate(true)
+    var quest_data: Dictionary = data["quest_data"]
+    if not (quest_data.get("states", {}) is Dictionary):
+        quest_data["states"] = {}
+    data["quest_data"] = quest_data
+
+    var achievement_data_value: Variant = data.get("achievement_data", {})
+    if not (achievement_data_value is Dictionary):
+        data["achievement_data"] = DEFAULT_DATA["achievement_data"].duplicate(true)
+    var achievement_data: Dictionary = data["achievement_data"]
+    if not (achievement_data.get("unlocked", []) is Array):
+        achievement_data["unlocked"] = []
+    if not (achievement_data.get("progress", {}) is Dictionary):
+        achievement_data["progress"] = {}
+    data["achievement_data"] = achievement_data
+    data["schema_version"] = 6
 
 func get_character_appearance() -> Dictionary:
     var character: Dictionary = data.get("character", {})
@@ -320,6 +369,7 @@ func adopt_animal(species_id: String, default_name: String) -> Dictionary:
     animal_data["next_companion_id"] = next_id + 1
     data["animal_data"] = animal_data
     save_game()
+    record_game_event("animal_adopted", species_id, 1)
     return record.duplicate(true)
 
 func rename_companion(companion_id: String, new_name: String) -> bool:
@@ -405,6 +455,7 @@ func discover_animal(species_id: String) -> bool:
     data["wallet"] = wallet
     save_game()
     wallet_changed.emit(get_coin(), get_diamond())
+    record_game_event("wildlife_discovered", species_id, 1)
     return true
 
 func get_discovered_animals() -> Array:
@@ -584,6 +635,7 @@ func harvest_garden_plot(plot_id: String) -> int:
     data["wallet"] = wallet
     save_game()
     wallet_changed.emit(get_coin(), get_diamond())
+    record_game_event("crop_harvested", produce_id, amount)
     return amount
 
 func get_recipe_definition(recipe_id: String) -> Dictionary:
@@ -628,8 +680,150 @@ func craft_item(recipe_id: String) -> bool:
     inventory["crafted"] = crafted
     data["inventory"] = inventory
     save_game()
+    record_game_event("item_crafted", recipe_id, 1)
     return true
 
+
+
+func get_quest_definition(quest_id: String) -> Dictionary:
+    var definition: Dictionary = _quest_definitions.get(quest_id, {})
+    return definition.duplicate(true)
+
+func get_quest_status(quest_id: String) -> String:
+    if not _quest_definitions.has(quest_id):
+        return "unavailable"
+    var quest_data: Dictionary = data.get("quest_data", {})
+    var states: Dictionary = quest_data.get("states", {})
+    var state: Dictionary = states.get(quest_id, {})
+    return str(state.get("status", "available"))
+
+func start_quest(quest_id: String) -> bool:
+    if not _quest_definitions.has(quest_id) or get_quest_status(quest_id) != "available":
+        return false
+    var quest_data: Dictionary = data.get("quest_data", {})
+    var states: Dictionary = quest_data.get("states", {})
+    states[quest_id] = {"status": "active", "progress": 0}
+    quest_data["states"] = states
+    data["quest_data"] = quest_data
+    save_game()
+    var definition := get_quest_definition(quest_id)
+    activity_notification.emit("Quest started: " + str(definition.get("name", quest_id)))
+    return true
+
+func get_quest_records() -> Array:
+    var records: Array = []
+    var quest_data: Dictionary = data.get("quest_data", {})
+    var states: Dictionary = quest_data.get("states", {})
+    for quest_id in _quest_definitions:
+        var definition: Dictionary = _quest_definitions[quest_id].duplicate(true)
+        var state: Dictionary = states.get(quest_id, {})
+        definition["status"] = str(state.get("status", "available"))
+        definition["progress"] = max(0, int(state.get("progress", 0)))
+        definition["target_count"] = max(1, int(definition.get("target_count", 1)))
+        records.append(definition)
+    return records
+
+func get_achievement_records() -> Array:
+    var records: Array = []
+    var achievement_data: Dictionary = data.get("achievement_data", {})
+    var unlocked: Array = achievement_data.get("unlocked", [])
+    var progress: Dictionary = achievement_data.get("progress", {})
+    for achievement_id in _achievement_definitions:
+        var definition: Dictionary = _achievement_definitions[achievement_id].duplicate(true)
+        definition["unlocked"] = unlocked.has(achievement_id)
+        definition["progress"] = max(0, int(progress.get(achievement_id, 0)))
+        definition["target_count"] = max(1, int(definition.get("target_count", 1)))
+        records.append(definition)
+    return records
+
+func record_game_event(event_id: String, target_id: String = "", amount: int = 1) -> void:
+    if event_id.is_empty() or amount <= 0:
+        return
+
+    var changed := false
+    var currency_changed := false
+    var quest_data: Dictionary = data.get("quest_data", {})
+    var quest_states: Dictionary = quest_data.get("states", {})
+
+    for quest_id in _quest_definitions:
+        var definition: Dictionary = _quest_definitions[quest_id]
+        if str(definition.get("event", "")) != event_id:
+            continue
+        var required_target := str(definition.get("target_id", ""))
+        if not required_target.is_empty() and required_target != target_id:
+            continue
+
+        var state: Dictionary = quest_states.get(quest_id, {})
+        if str(state.get("status", "available")) != "active":
+            continue
+
+        var target_count := max(1, int(definition.get("target_count", 1)))
+        var progress := min(target_count, int(state.get("progress", 0)) + amount)
+        state["progress"] = progress
+
+        if progress >= target_count:
+            state["status"] = "completed"
+            var reward: Dictionary = definition.get("reward", {})
+            var currency := str(reward.get("currency", ""))
+            var reward_amount := max(0, int(reward.get("amount", 0)))
+            if reward_amount > 0 and (currency == "coin" or currency == "diamond"):
+                var wallet: Dictionary = data.get("wallet", {})
+                wallet[currency] = int(wallet.get(currency, 0)) + reward_amount
+                data["wallet"] = wallet
+                currency_changed = true
+                activity_notification.emit(
+                    "Quest complete: %s! +%d %s" % [
+                        str(definition.get("name", quest_id)),
+                        reward_amount,
+                        currency.capitalize()
+                    ]
+                )
+            else:
+                activity_notification.emit("Quest complete: " + str(definition.get("name", quest_id)) + "!")
+        else:
+            activity_notification.emit(
+                "%s: %d/%d" % [
+                    str(definition.get("name", quest_id)),
+                    progress,
+                    target_count
+                ]
+            )
+        quest_states[quest_id] = state
+        changed = true
+
+    quest_data["states"] = quest_states
+    data["quest_data"] = quest_data
+
+    var achievement_data: Dictionary = data.get("achievement_data", {})
+    var unlocked: Array = achievement_data.get("unlocked", [])
+    var achievement_progress: Dictionary = achievement_data.get("progress", {})
+
+    for achievement_id in _achievement_definitions:
+        if unlocked.has(achievement_id):
+            continue
+        var definition: Dictionary = _achievement_definitions[achievement_id]
+        if str(definition.get("event", "")) != event_id:
+            continue
+        var required_target := str(definition.get("target_id", ""))
+        if not required_target.is_empty() and required_target != target_id:
+            continue
+
+        var target_count := max(1, int(definition.get("target_count", 1)))
+        var progress := min(target_count, int(achievement_progress.get(achievement_id, 0)) + amount)
+        achievement_progress[achievement_id] = progress
+        changed = true
+        if progress >= target_count:
+            unlocked.append(achievement_id)
+            activity_notification.emit("Achievement unlocked: " + str(definition.get("name", achievement_id)) + "!")
+
+    achievement_data["unlocked"] = unlocked
+    achievement_data["progress"] = achievement_progress
+    data["achievement_data"] = achievement_data
+
+    if changed:
+        save_game()
+    if currency_changed:
+        wallet_changed.emit(get_coin(), get_diamond())
 
 func get_item_definition(item_id: String) -> Dictionary:
     var definition: Dictionary = _item_definitions.get(item_id, {})
