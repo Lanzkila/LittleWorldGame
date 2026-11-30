@@ -34,6 +34,8 @@ platform :android do
 
     animal_smoke_test = File.join(PROJECT_ROOT, "scripts", "tests", "animal_asset_smoke_test.gd")
     sh(godot_project_command("--headless --script #{Shellwords.escape(animal_smoke_test)}"))
+    gdscript_compile_test = File.join(PROJECT_ROOT, "scripts", "tests", "gdscript_compile_smoke_test.gd")
+    sh(godot_project_command("--headless --script #{Shellwords.escape(gdscript_compile_test)}"))
   end
 
   desc "Build a signed Android APK with the configured Godot export preset"
