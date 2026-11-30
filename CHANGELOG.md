@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Correct grass terrain winding and importer-safe loop constants** ([90fd1da](https://github.com/Lanzkila/LittleWorldGame/commit/90fd1da844176be64abc8e0d72d3df40ab87c61f)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
 - **Replace island blockout with stylized nature assets and organic scenery** ([431ad49](https://github.com/Lanzkila/LittleWorldGame/commit/431ad49507551536dc4fb38eb685a3195ed3dcf8)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
@@ -50,9 +53,6 @@
 
 - **docs(release): record Android CI compatibility fixes** ([5fdfa82](https://github.com/Lanzkila/LittleWorldGame/commit/5fdfa82a27bd5f24ff91f52654ec8b1347affb08)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
-
-- **fix(fastlane): resolve project files from repository root** ([643c5b9](https://github.com/Lanzkila/LittleWorldGame/commit/643c5b979daacfa4a04f1985b1716ff6abdb0833)) — By **Lanz Magick**
-  - ✏️ Updated: fastlane/Fastfile
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
