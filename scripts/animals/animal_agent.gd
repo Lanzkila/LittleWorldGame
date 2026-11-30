@@ -24,6 +24,8 @@ var _wander_target: Vector3
 var _wander_timer: float = 0.0
 var _is_companion: bool = false
 var _companion_id: String = ""
+var _animation_clock: float = 0.0
+var _procedural_moving: bool = false
 
 func setup_companion(owner: Node3D, record: Dictionary) -> void:
     owner_player = owner
@@ -48,6 +50,29 @@ func _physics_process(delta: float) -> void:
         _update_companion_follow(delta)
     elif role == "wildlife" or role == "farm" or role == "companion":
         _update_wandering(delta)
+
+func _process(delta: float) -> void:
+    if _animal_animation_player != null or not is_instance_valid(_visual_root):
+        return
+    _animation_clock += delta
+    var speed := 8.0 if _procedural_moving else 2.2
+    var bob := absf(sin(_animation_clock * speed)) * (0.055 if _procedural_moving else 0.018)
+    var body := _visual_root.get_node_or_null("Body") as MeshInstance3D
+    if is_instance_valid(body):
+        body.position.y += bob * 0.18
+    var head := _visual_root.get_node_or_null("Head") as MeshInstance3D
+    if is_instance_valid(head):
+        head.rotation.x = sin(_animation_clock * 1.4) * 0.035
+    var tail := _visual_root.get_node_or_null("Tail") as MeshInstance3D
+    if is_instance_valid(tail):
+        var tail_sway := sin(_animation_clock * (5.0 if _procedural_moving else 2.0)) * (0.22 if _procedural_moving else 0.10)
+        tail.rotation.y = tail_sway
+    var left_wing := _visual_root.get_node_or_null("LeftWing") as MeshInstance3D
+    var right_wing := _visual_root.get_node_or_null("RightWing") as MeshInstance3D
+    if is_instance_valid(left_wing) and is_instance_valid(right_wing):
+        var flap := sin(_animation_clock * 13.0) * 0.62
+        left_wing.rotation.z = flap
+        right_wing.rotation.z = -flap
 
 func _create_interaction_shape() -> void:
     var collision := CollisionShape3D.new()
@@ -145,6 +170,7 @@ func _play_animal_animation(preferred_names: Array[String]) -> void:
             return
 
 func _set_animal_moving(is_moving: bool) -> void:
+    _procedural_moving = is_moving
     if _animal_animation_player == null:
         return
     if is_moving:
@@ -181,9 +207,15 @@ func _build_cat() -> void:
     _add_cone("EarLeft", Vector3(-0.25, 1.30, -0.62), 0.16, 0.42, fur)
     _add_cone("EarRight", Vector3(0.25, 1.30, -0.62), 0.16, 0.42, fur)
     _add_ellipsoid("Muzzle", Vector3(0.0, 0.80, -0.92), Vector3(0.20, 0.13, 0.16), Color(0.98, 0.86, 0.81))
+    _add_ellipsoid("ChestPatch", Vector3(0.0, 0.51, -0.38), Vector3(0.25, 0.25, 0.14), Color(0.98, 0.89, 0.73))
+    _add_ellipsoid("ForeheadMark", Vector3(0.0, 1.12, -0.88), Vector3(0.09, 0.13, 0.045), Color(0.70, 0.49, 0.30))
     _add_eyes()
     _add_legs(fur, 0.31, 0.48)
     _add_ellipsoid("Tail", Vector3(0.0, 0.93, 0.72), Vector3(0.12, 0.13, 0.52), fur, Vector3(0.0, 0.0, 0.8))
+    _add_ellipsoid("Collar", Vector3(0.0, 0.74, -0.38), Vector3(0.26, 0.08, 0.12), Color(0.78, 0.35, 0.42))
+    _add_ellipsoid("Bell", Vector3(0.0, 0.69, -0.49), Vector3(0.075, 0.075, 0.06), Color(0.94, 0.75, 0.30))
+    for whisker_side in [-1.0, 1.0]:
+        _add_ellipsoid("Whisker", Vector3(whisker_side * 0.30, 0.78, -0.96), Vector3(0.22, 0.018, 0.018), Color(0.91, 0.86, 0.77), Vector3(0.0, 0.0, whisker_side * 0.10))
 
 func _build_dog() -> void:
     var fur := Color(0.70, 0.48, 0.29)
@@ -203,6 +235,10 @@ func _build_rabbit() -> void:
     _add_ellipsoid("EarLeft", Vector3(-0.18, 1.32, -0.52), Vector3(0.13, 0.52, 0.15), fur, Vector3(0.0, 0.0, -0.15))
     _add_ellipsoid("EarRight", Vector3(0.18, 1.32, -0.52), Vector3(0.13, 0.52, 0.15), fur, Vector3(0.0, 0.0, 0.15))
     _add_ellipsoid("Tail", Vector3(0.0, 0.45, 0.58), Vector3(0.20, 0.20, 0.20), Color(1.0, 0.97, 0.93))
+    _add_ellipsoid("InnerEarLeft", Vector3(-0.18, 1.34, -0.625), Vector3(0.075, 0.34, 0.045), Color(0.93, 0.62, 0.67))
+    _add_ellipsoid("InnerEarRight", Vector3(0.18, 1.34, -0.625), Vector3(0.075, 0.34, 0.045), Color(0.93, 0.62, 0.67))
+    _add_ellipsoid("Nose", Vector3(0.0, 0.80, -0.69), Vector3(0.075, 0.055, 0.035), Color(0.91, 0.55, 0.63))
+    _add_ellipsoid("ChestPatch", Vector3(0.0, 0.46, -0.28), Vector3(0.24, 0.24, 0.12), Color(0.98, 0.94, 0.89))
     _add_eyes()
     _add_legs(fur, 0.25, 0.34)
 
@@ -212,6 +248,10 @@ func _build_chicken() -> void:
     _add_ellipsoid("Head", Vector3(0.0, 1.02, -0.28), Vector3(0.28, 0.29, 0.28), feather)
     _add_cone("Beak", Vector3(0.0, 0.93, -0.57), 0.10, 0.20, Color(0.95, 0.60, 0.16))
     _add_ellipsoid("Comb", Vector3(0.0, 1.31, -0.25), Vector3(0.12, 0.16, 0.10), Color(0.82, 0.18, 0.18))
+    _add_ellipsoid("WingLeft", Vector3(-0.34, 0.57, 0.0), Vector3(0.25, 0.18, 0.35), Color(0.91, 0.84, 0.67))
+    _add_ellipsoid("WingRight", Vector3(0.34, 0.57, 0.0), Vector3(0.25, 0.18, 0.35), Color(0.91, 0.84, 0.67))
+    _add_ellipsoid("TailFeathers", Vector3(0.0, 0.76, 0.38), Vector3(0.30, 0.18, 0.20), Color(0.86, 0.78, 0.58))
+    _add_ellipsoid("Wattle", Vector3(0.0, 0.77, -0.56), Vector3(0.08, 0.14, 0.07), Color(0.82, 0.18, 0.18))
     _add_legs(Color(0.92, 0.55, 0.14), 0.18, 0.26)
 
 func _build_deer() -> void:
@@ -244,6 +284,9 @@ func _build_squirrel() -> void:
     _add_ellipsoid("Head", Vector3(0.0, 1.02, -0.18), Vector3(0.32, 0.32, 0.30), fur)
     _add_ellipsoid("Tail", Vector3(0.0, 1.00, 0.48), Vector3(0.34, 0.54, 0.25), fur, Vector3(-0.45, 0.0, 0.0))
     _add_ellipsoid("Belly", Vector3(0.0, 0.48, -0.25), Vector3(0.22, 0.30, 0.12), Color(0.91, 0.75, 0.56))
+    _add_ellipsoid("TailLightTip", Vector3(0.0, 1.20, 0.62), Vector3(0.21, 0.30, 0.16), Color(0.91, 0.74, 0.58))
+    _add_ellipsoid("EarLeft", Vector3(-0.20, 1.24, -0.18), Vector3(0.12, 0.18, 0.10), fur)
+    _add_ellipsoid("EarRight", Vector3(0.20, 1.24, -0.18), Vector3(0.12, 0.18, 0.10), fur)
     _add_legs(fur, 0.22, 0.24)
     _add_eyes()
 
@@ -253,6 +296,10 @@ func _build_butterfly() -> void:
     _add_ellipsoid("LeftWing", Vector3(-0.28, 0.72, 0.0), Vector3(0.32, 0.30, 0.08), wing)
     _add_ellipsoid("RightWing", Vector3(0.28, 0.72, 0.0), Vector3(0.32, 0.30, 0.08), Color(0.94, 0.52, 0.72))
     _add_ellipsoid("Head", Vector3(0.0, 0.91, -0.02), Vector3(0.13, 0.13, 0.13), Color(0.20, 0.16, 0.30))
+    _add_ellipsoid("WingSpotLeft", Vector3(-0.33, 0.76, -0.055), Vector3(0.12, 0.12, 0.035), Color(1.0, 0.84, 0.52))
+    _add_ellipsoid("WingSpotRight", Vector3(0.33, 0.76, -0.055), Vector3(0.12, 0.12, 0.035), Color(1.0, 0.84, 0.52))
+    _add_cone("AntennaLeft", Vector3(-0.045, 1.10, -0.03), 0.018, 0.20, Color(0.20, 0.16, 0.30))
+    _add_cone("AntennaRight", Vector3(0.045, 1.10, -0.03), 0.018, 0.20, Color(0.20, 0.16, 0.30))
 
 func _add_eyes() -> void:
     _add_ellipsoid("EyeLeft", Vector3(-0.14, 0.98, -0.88), Vector3(0.055, 0.065, 0.035), Color(0.10, 0.08, 0.07))
