@@ -444,17 +444,17 @@ func _show_garden_menu() -> void:
     var crop_guide_title := Label.new()
     crop_guide_title.text = "Crop collection tiers"
     pause_content.add_child(crop_guide_title)
-    for plant_definition in SaveManager.get_plant_catalog_records():
+    for crop_record in SaveManager.get_plant_catalog_records():
         var crop_row := HBoxContainer.new()
         crop_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         var crop_label := Label.new()
         crop_label.text = "%s  •  %s" % [
-            str(plant_definition.get("name", "Crop")),
-            str(plant_definition.get("category", "plant")).capitalize()
+            str(crop_record.get("name", "Crop")),
+            str(crop_record.get("category", "plant")).capitalize()
         ]
         crop_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         crop_row.add_child(crop_label)
-        _add_tier_badge(crop_row, str(plant_definition.get("tier", "common")))
+        _add_tier_badge(crop_row, str(crop_record.get("tier", "common")))
         pause_content.add_child(crop_row)
 
     var produce_title := Label.new()
