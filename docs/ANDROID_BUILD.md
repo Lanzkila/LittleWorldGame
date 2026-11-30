@@ -61,14 +61,17 @@ The workflow temporarily decodes the keystore in the runner's temporary director
 
 There are two ways to start the same workflow:
 
-- Open **Actions → Little World Android Build → Run workflow**.
-- Change `.github/triggers/android-build.trigger` and push that commit to `main`.
+- Open **Actions → Little World Android Build → Run workflow**. The manual run form has three inputs:
+  - **Publish Release** — when disabled, the workflow still builds, verifies and uploads the signed APK artifact to Actions, but skips creating/updating the GitHub Release.
+  - **Release Channel** — choose **Stable** or **Pre-release**. The choice must match `builtsrc/version.kt`: Stable requires `CHANNEL = "stable"` and `BUILD = 0`; Pre-release requires `CHANNEL = "dev"`, `"beta"` or `"rc"`. A mismatch stops the run before keystore preparation and APK build.
+  - **Run Title** — optional custom title shown in the GitHub Actions run list only.
+- Change `.github/triggers/android-build.trigger` and push that commit to `main`. Push-triggered runs follow the Kotlin version channel and publish the matching GitHub Release automatically.
 
 The workflow installs Godot 4.7.2 stable and matching Android export templates, configures the Android SDK, installs the pinned Ruby/Fastlane bundle, checks the already-committed synchronized version, validates the Godot project, exports a signed APK, verifies package/version/signature and creates SHA-256 checksums. It does not silently rewrite repository version files during a build.
 
 The current export preset builds one APK containing **ARM64-v8a and ARMv7** support. Its package ID is `com.lanzkila.littleworld`. Keep this package ID and the release keystore stable after distributing a public APK; changing either can prevent in-place updates.
 
-Successful runs upload a 30-day GitHub Actions artifact and create/update the matching versioned GitHub Release. Versions with `CHANNEL = "dev"`, `"beta"` or `"rc"` are marked as pre-releases; `"stable"` becomes the latest release. There is no channel-selection menu in the workflow.
+Successful runs upload a 30-day GitHub Actions artifact. When **Publish Release** is enabled (or the trigger is a push), the workflow also creates/updates the matching versioned GitHub Release. Versions with `CHANNEL = "dev"`, `"beta"` or `"rc"` are marked as pre-releases; `"stable"` becomes the latest release.
 
 ## Fastlane
 
