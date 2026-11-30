@@ -744,7 +744,6 @@ func purchase_store_item(item_id: String) -> bool:
     if target_item_id.is_empty() or definition.is_empty():
         return false
 
-    var category := str(definition.get("category", ""))
     var count_source := str(definition.get("count_source", ""))
     var stackable := bool(store_item.get("stackable", definition.get("stackable", false)))
     var quantity := max(1, int(store_item.get("quantity", 1)))
