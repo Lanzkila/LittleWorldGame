@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **fix(android): enable ETC2 ASTC texture imports** ([ae5026e](https://github.com/Lanzkila/LittleWorldGame/commit/ae5026e41fb3866d35e108b493a4e95396129bbe)) — By **Lanz Magick**
+  - ✏️ Updated: project.godot
+
+- **fix(game): add explicit integer types for variant-derived values** ([55ca793](https://github.com/Lanzkila/LittleWorldGame/commit/55ca793cb729b2ba3df4a03cd1bcbbcddc17a264)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/autoload/save_manager.gd
+
 - **docs(release): record Android CI compatibility fixes** ([5fdfa82](https://github.com/Lanzkila/LittleWorldGame/commit/5fdfa82a27bd5f24ff91f52654ec8b1347affb08)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
 
@@ -47,12 +53,6 @@
 
 - **test: add changelog and automatic build trigger checks** ([ef5afa4](https://github.com/Lanzkila/LittleWorldGame/commit/ef5afa428c70cab8b8fe47a44adccde1769d36bf)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
-
-- **docs: explain automated build and changelog triggers** ([d9dbf7d](https://github.com/Lanzkila/LittleWorldGame/commit/d9dbf7d29db61356a2696d224139fa43513d25a3)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **docs: document changelog and Android build triggers** ([2a0fd0d](https://github.com/Lanzkila/LittleWorldGame/commit/2a0fd0da7d73a6869cac0a195e0d50bb9939af46)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
