@@ -71,7 +71,7 @@ All current wardrobe pieces, animal species and crops have a tier: Common, Uncom
 
 ## Android APK build
 
-The Android release workflow follows the repository's documented Godot export pipeline and builds a signed APK for ARM64 and ARMv7. See [Android build setup](docs/ANDROID_BUILD.md) for the two GitHub signing secrets, Fastlane commands and release process.
+The Android release workflow builds a signed APK for ARM64 and ARMv7. Release builds attach the APK and checksum directly to GitHub Releases; Actions artifacts are reserved for internal test builds. See [Android build setup](docs/ANDROID_BUILD.md) for the two GitHub signing secrets, Fastlane commands and release process.
 
 Version source: `builtsrc/version.kt`. Write `release notes/<version>.md` **before** triggering an APK build. You can start **Little World Android Build** manually from Actions, or use the channel trigger files on `main`: update `.github/triggers/prerelease.trigger` for `dev`/`beta`/`rc`, or `.github/triggers/release.trigger` for `stable`. The generic `.github/triggers/android-build.trigger` follows the channel already declared in `version.kt`. Trigger-file commits build automatically; manual runs keep the Publish Release, Release Channel and Run Title inputs.
 
