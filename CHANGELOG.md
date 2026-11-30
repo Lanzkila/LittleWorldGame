@@ -5,6 +5,13 @@
 > Curated version notes remain under [release notes](release%20notes/).
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:START -->
+## 2026-12-01
+
+### ✦ Recent changes
+
+- **perf(world): batch static nature and reduce mobile physics load** ([79f9801](https://github.com/Lanzkila/LittleWorldGame/commit/79f98015838bb70e3c34b9c869fb6128728895b8)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
 ## 2026-11-30
 
 ### ✦ Recent changes
@@ -50,9 +57,6 @@
 
 - **chore(version): sync Android export preset to dev14** ([91c93fd](https://github.com/Lanzkila/LittleWorldGame/commit/91c93fd051eb3eb3483f3344f94991b01047604e)) — By **Lanz Magick**
   - ✏️ Updated: export_presets.cfg
-
-- **chore(version): sync Godot project to dev14** ([c5bc150](https://github.com/Lanzkila/LittleWorldGame/commit/c5bc150d04c977d3e4f7fedb8ccecd00cee83f9c)) — By **Lanz Magick**
-  - ✏️ Updated: project.godot
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
