@@ -1,6 +1,6 @@
 # Android APK build and signing
 
-Little World uses Godot's Android export templates. The GitHub Actions workflow follows the same high-level release sequence used by KirinDL: prepare the toolchain, validate, prepare signing, build, verify, calculate checksums, upload the APK artifact and publish the versioned GitHub Release.
+Little World uses Godot's Android export templates. The GitHub Actions workflow follows the same high-level release sequence used by KirinDL: prepare the toolchain, validate, prepare signing, build, verify and calculate checksums. A release build attaches the APK and checksum directly to the GitHub Release; a non-release test build uploads an Actions artifact instead.
 
 ## Version source
 
@@ -70,7 +70,7 @@ The workflow temporarily decodes the keystore in the runner's temporary director
 There are two ways to start the same workflow:
 
 - Open **Actions → Little World Android Build → Run workflow**. The manual run form has three inputs:
-  - **Publish Release** — when disabled, the workflow still builds, verifies and uploads the signed APK artifact to Actions, but skips creating/updating the GitHub Release.
+  - **Publish Release** — when enabled, the workflow attaches the signed APK and checksum to the GitHub Release and skips Actions artifact upload. When disabled, the build is retained as an Actions artifact for internal testing and no GitHub Release is created/updated.
   - **Release Channel** — choose **Stable** or **Pre-release**. The choice must match `builtsrc/version.kt`: Stable requires `CHANNEL = "stable"` and `BUILD = 0`; Pre-release requires `CHANNEL = "dev"`, `"beta"` or `"rc"`. A mismatch stops the run before keystore preparation and APK build.
   - **Run Title** — optional custom title shown in the GitHub Actions run list only.
 - Commit one of the build trigger files to `main`:
@@ -91,7 +91,7 @@ The current export preset builds one APK containing **ARM64-v8a and ARMv7** supp
 
 The Godot project enables `rendering/textures/vram_compression/import_etc2_astc` so Android imports ETC2/ASTC texture formats. Keep this enabled for Android export; changing it requires re-importing textures in a clean Godot project cache.
 
-Successful runs upload a 30-day GitHub Actions artifact. The workflow creates/updates a versioned GitHub Release only when **Publish Release** is enabled or an explicit release trigger (`release.trigger`, `prerelease.trigger` or `android-build.trigger`) is pushed. The `android-test.trigger` path is artifact-only. Versions with `CHANNEL = "dev"`, `"beta"` or `"rc"` are marked as pre-releases; `"stable"` becomes the latest release.
+Successful release runs attach the APK and `SHA256SUMS.txt` directly to the versioned GitHub Release and do not create a duplicate Actions artifact. Actions artifacts are retained only for builds where publishing is disabled, including `android-test.trigger` runs. Explicit release triggers (`release.trigger`, `prerelease.trigger` or `android-build.trigger`) publish after all checks succeed; the artifact-only test trigger skips GitHub Release publishing. Versions with `CHANNEL = "dev"`, `"beta"` or `"rc"` are marked as pre-releases; `"stable"` becomes the latest release.
 
 ## Fastlane
 
