@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **feat(camera): frame the island with a higher third-person view** ([fdb5719](https://github.com/Lanzkila/LittleWorldGame/commit/fdb57190c72e02908872ada4e9c8023be92fecce)) — By **Lanz Magick**
+  - ✏️ Updated: scenes/player/player.tscn
+
+- **feat(player): drive avatar stride animation from movement** ([c2df714](https://github.com/Lanzkila/LittleWorldGame/commit/c2df714325a0381f42b5fd963e4f6d9bd6cda999)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/player/player_controller.gd
+
+- **feat(player): add expressive face and locomotion animation** ([9105bef](https://github.com/Lanzkila/LittleWorldGame/commit/9105bef74ab4c58870ed73f7b057bb2dbae9c829)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/player/character_visual.gd
+
 - **fix(world): keep cottage and footpath aligned to terrain** ([3020837](https://github.com/Lanzkila/LittleWorldGame/commit/3020837b26b0a2e6e7d9fff1853ebab803eef29b)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
@@ -44,15 +53,6 @@
 
 - **Record dev13 rigged animal imports and full script compilation** ([beb594c](https://github.com/Lanzkila/LittleWorldGame/commit/beb594c668546c4c686651c807e8f7ca6aec426d)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
-
-- **Record final dev13 strict artifact-only validation** ([9a0f23c](https://github.com/Lanzkila/LittleWorldGame/commit/9a0f23c3ec557ad3c166dcab94457d3704c5a5cb)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
-
-- **Record successful dev13 GLB, GDScript and signed APK validations** ([f00baab](https://github.com/Lanzkila/LittleWorldGame/commit/f00baabfb83db60e5164fe6b258ba6c97d5c2c75)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
-
-- **Record final strict dev13 build, model smoke tests and APK checksum** ([8ce0ce2](https://github.com/Lanzkila/LittleWorldGame/commit/8ce0ce2ec18e517ca6f010b2383103da839dd0fe)) — By **Lanz Magick**
-  - ✏️ Updated: release notes/0.1.0-dev.13.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
