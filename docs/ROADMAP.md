@@ -49,6 +49,20 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 Validation note: Code and a headless world-performance smoke test are prepared for version 0.1.0-dev.16. Device performance has not yet been benchmarked.
 
 
+## Phase 1 — Full in-game visual polish (dev.17)
+
+- [x] Apply a consistent warm island style to HUD and gameplay menus using inherited Godot theme styles.
+- [x] Add detail layers to the player clothing styles and fix immediate replacement of old appearance layers.
+- [x] Give Mira and Kai distinct garden/explorer accessories and outfit accents.
+- [x] Add species-specific visual details and simple procedural idle animation to non-rigged animals.
+- [x] Add low-cost cottage details, planter flowers and richer meadow colour variation.
+- [x] Improve raised garden beds and create separate flower-bloom visuals for daisies and sunflowers.
+- [x] Keep decorative nature inside MultiMesh batches and avoid adding new physics bodies for small props.
+- [ ] Review the complete gameplay presentation on an Android device and check for clipping, missing models or mismatched colours.
+- [ ] Confirm FPS, frame pacing, RAM and heat remain acceptable after the visual polish.
+
+Validation note: The dev.16 headless world startup check passed with 10 MultiMesh draw batches, 152 static nature instances and a ConcavePolygonShape3D terrain collider. The dev.17 visual polish still requires device review.
+
 ## Phase 2 — Character creator
 
 - [x] Replace the temporary capsule visual with a rounded, customizable procedural avatar; remove box-shaped shoes and outfit details.
