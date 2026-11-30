@@ -106,7 +106,7 @@ bundle exec fastlane android verify
 bundle exec fastlane android release
 ```
 
-The Fastlane validation lane checks the version/release notes, fetches the pinned Quaternius CC0 nature models and animated animal GLBs with Git-blob hash verification, then imports the Godot project. It captures the Godot import log and fails on script parse/load errors, then runs `scripts/tests/animal_asset_smoke_test.gd` to confirm each imported animal GLB exposes an AnimationPlayer with clips. The build lane exports the signed APK; the verification lane checks package ID and version, verifies the signature and prints its SHA-256 checksum. Google Play metadata drafts are in `fastlane/metadata/android/`; no Play Store upload or Play API credential is configured by this workflow.
+The Fastlane validation lane checks the version/release notes, fetches the pinned Quaternius CC0 nature models and animated animal GLBs with Git-blob hash verification, then imports the Godot project. It captures the Godot import log and fails on script parse/load errors, then runs `scripts/tests/animal_asset_smoke_test.gd` to confirm each imported animal GLB exposes an AnimationPlayer with clips and `scripts/tests/gdscript_compile_smoke_test.gd` to load every gameplay/UI GDScript resource and fail on compile errors. The build lane exports the signed APK; the verification lane checks package ID and version, verifies the signature and prints its SHA-256 checksum. Google Play metadata drafts are in `fastlane/metadata/android/`; no Play Store upload or Play API credential is configured by this workflow.
 
 ## Build environment and limits
 
