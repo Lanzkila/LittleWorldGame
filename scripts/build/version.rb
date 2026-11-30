@@ -30,10 +30,14 @@ def version_data
   abort("Version components must be non-negative") if [major, minor, patch, build].any?(&:negative?)
   abort("Stable versions must use BUILD = 0") if channel == "stable" && build != 0
   abort("Development channels require BUILD greater than zero") if channel != "stable" && build.zero?
+  abort("Development BUILD must not exceed 999") if channel != "stable" && build > 999
 
   base = "#{major}.#{minor}.#{patch}"
   name = channel == "stable" ? base : "#{base}-#{channel}.#{build}"
-  code = major * 100_000_000 + minor * 1_000_000 + patch * 10_000 + build * 10 + variants.fetch(channel)
+  base_code = major * 100_000_000 + minor * 1_000_000 + patch * 10_000
+  # Reserve the final 10,000-code slot for the stable build so promoting the
+  # same patch from a pre-release never lowers Android's versionCode.
+  code = channel == "stable" ? base_code + 9_999 : base_code + build * 10 + variants.fetch(channel)
   { name: name, code: code, prerelease: channel != "stable" }
 end
 
