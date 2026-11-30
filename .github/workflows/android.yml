@@ -335,6 +335,7 @@ jobs:
           echo "checksum_path=build/android/SHA256SUMS.txt" >> "$GITHUB_OUTPUT"
 
       - name: Upload signed APK artifact
+        if: ${{ steps.release_options.outputs.publish_release != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: LittleWorld-Android-${{ steps.release_options.outputs.channel }}-${{ steps.version.outputs.version }}-${{ github.run_number }}
