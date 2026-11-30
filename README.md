@@ -45,6 +45,7 @@ On launch, Little World opens its illustrated Press to Play screen. Continue to 
 - `data/catalogs/` — data definitions for wardrobe, animals, plants, the shared six-tier catalog, recipes, items, quests, achievements and the Store.
 - `docs/` — design, architecture, roadmap and [Android APK build instructions](docs/ANDROID_BUILD.md).
 - `release notes/` — project change history.
+- `CHANGELOG.md` — automatically generated recent commit history, separate from versioned release notes.
 - `builtsrc/version.kt` — the single source for app version numbers.
 - `scripts/build/version.rb` — synchronizes the version across Godot, Android exports and README.
 - `fastlane/` — Android validation, signed APK build and verification lanes.
@@ -66,6 +67,8 @@ All current wardrobe pieces, animal species and crops have a tier: Common, Uncom
 
 The Android release workflow follows the repository's documented Godot export pipeline and builds a signed APK for ARM64 and ARMv7. See [Android build setup](docs/ANDROID_BUILD.md) for the two GitHub signing secrets, Fastlane commands and release process.
 
-Version source: `builtsrc/version.kt`. Write `release notes/<version>.md` **before** triggering an APK build. Run the `Little World Android Build` workflow manually, or update `.github/triggers/android-build.trigger` on `main`. The workflow validates the Godot project, builds and verifies the signed APK, creates SHA-256 checksums, then uploads an artifact and versioned GitHub Release.
+Version source: `builtsrc/version.kt`. Write `release notes/<version>.md` **before** triggering an APK build. You can start **Little World Android Build** manually from Actions, or use the channel trigger files on `main`: update `.github/triggers/prerelease.trigger` for `dev`/`beta`/`rc`, or `.github/triggers/release.trigger` for `stable`. The generic `.github/triggers/android-build.trigger` follows the channel already declared in `version.kt`. Trigger-file commits build automatically; manual runs keep the Publish Release, Release Channel and Run Title inputs.
+
+Recent commit history is generated separately in [CHANGELOG.md](CHANGELOG.md) by [Little World Auto Changelog](.github/workflows/auto-changelog.yml), so changelog updates do not start APK builds.
 
 The workflow source is configured, but no successful GitHub Actions run or Android device installation is claimed yet.
