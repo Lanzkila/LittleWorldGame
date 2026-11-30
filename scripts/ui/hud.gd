@@ -382,7 +382,7 @@ func _show_animals_menu() -> void:
             has_species = true
         species_label.text = "%s  •  %s" % [
             str(species_definition.get("name", species_id.capitalize())),
-            "Collected" if has_species else "Not discovered"
+            "Collected" if has_species else "Not collected"
         ]
         species_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         species_row.add_child(species_label)
