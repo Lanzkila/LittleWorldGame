@@ -106,17 +106,17 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 - [ ] Save migration and backup/export checks.
 - [ ] Device compatibility, performance and memory testing.
 - [x] Add the versioned Android export preset, two-secret keystore workflow, Fastlane lanes and Ruby/Kotlin version synchronization.
-- [ ] Run the GitHub Actions Android build and verify its APK artifact/signature.
+- [x] Run the GitHub Actions Android build and verify its APK artifact/signature.
 - [ ] Install and test the signed APK on a real Android device.
 - [ ] Windows/PC export validation.
 
-**Build pipeline note:** The source configuration for Android export is present. The workflow has not yet been run, so APK build, signature and device checks remain open.
+**Build pipeline note:** The first signed Android APK for `0.1.0-dev.11` was exported and verified successfully by GitHub Actions run [46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960). Device installation, interactive gameplay and performance checks remain open; Part 2 stays blocked.
 
 ## Part 1 completion gate
 
 **Status: In progress — Part 2 is blocked.** Source features and catalog work are not the same as a verified playable release. Part 1 is only complete after the following checks are actually performed and recorded:
 
-- [ ] Import the project in Godot 4.x with no parse errors, missing resources or import failures.
+- [x] Import the project in Godot 4.7.2 headless editor with no parse errors, missing resources or import failures.
 - [ ] Play through the existing first-island loops: character save/restore, companion adoption and care, wildlife discovery, planting/watering/harvesting, inventory, Store, NPC quests, achievements and tier display.
 - [ ] Verify local save migration and backup/restore with older save files; confirm existing progress is retained.
 - [ ] Build and install an Android test APK, then check touch controls, UI fit, stability, frame rate, heat and memory on a real device.
