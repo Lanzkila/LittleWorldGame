@@ -165,9 +165,9 @@ These are manual Godot/runtime checks. They are not marked complete by editing c
 - [x] Run the first signed Android build in GitHub Actions: Godot headless validation, APK export, package/version/signature verification and SHA-256 checksum passed in [run 46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960).
 - [x] Upload and download the resulting Actions artifact; its APK checksum matches the embedded `SHA256SUMS.txt` file.
 - [x] Fix the artifact-only trigger override bug with a hard guard that rejects any test-trigger run that could publish a GitHub Release.
-- [ ] Run the dev.12 artifact-only trigger and confirm the pinned environment models download, hash verification passes, Godot imports all resources, the signed APK builds and no GitHub Release is created/updated.
-- [ ] Run `ruby scripts/build/version.rb --check` and confirm the Kotlin version source matches `project.godot`, `export_presets.cfg` and README.
-- [ ] Run `bundle exec fastlane android validate` and confirm Godot imports the project without parser or resource errors.
+- [x] Run the dev.12 artifact-only trigger: Actions run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892) downloaded and hash-verified the environment models, imported the Godot project, exported and verified the signed APK, and uploaded the artifact. The GitHub Release step was skipped; no dev.12 release was created.
+- [x] Run `ruby scripts/build/version.rb --check` for dev.12; the Kotlin version source matches `project.godot`, `export_presets.cfg` and README.
+- [x] Run `bundle exec fastlane android validate` for dev.12; pinned nature assets passed hash verification and Godot 4.7.2 imported the updated GLTF resources.
 - [ ] Open **Actions → Little World Android Build → Run workflow** and confirm the form shows Publish Release, Release Channel and optional Run Title.
 - [ ] Confirm selecting Pre-release works with `CHANNEL = "dev"`, `"beta"` or `"rc"`; confirm selecting Stable requires `CHANNEL = "stable"` and `BUILD = 0`.
 - [ ] Confirm a channel mismatch stops before keystore preparation or APK export.
@@ -184,7 +184,7 @@ These are manual Godot/runtime checks. They are not marked complete by editing c
 - [x] Confirm the workflow discovers the private-key alias from the supplied keystore and creates a signed APK without requiring additional signing secrets.
 - [x] Confirm the APK package is `com.lanzkila.littleworld` and its version matches `builtsrc/version.kt`.
 - [x] Confirm `apksigner verify` succeeds and the SHA-256 checksum matches the downloaded artifact.
-- [ ] Download the artifact from GitHub Actions and install the APK on a physical Android device.
+- [ ] Download artifact `LittleWorld-Android-prerelease-0.1.0-dev.12-8` from Actions run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892) and install the APK on a physical Android device.
 - [ ] Confirm the app launches, saves locally, responds to touch controls and can be used offline.
 
 These checks are intentionally unchecked until a workflow run and device test provide evidence. Setup steps and secret requirements are in [Android Build](ANDROID_BUILD.md).
