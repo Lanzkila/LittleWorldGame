@@ -79,7 +79,7 @@ There are two ways to start the same workflow:
   - `.github/triggers/android-build.trigger` — generic release trigger that follows the channel already declared in `builtsrc/version.kt`.
   - `.github/triggers/android-test.trigger` — artifact-only test trigger. It builds, signs and verifies the current version, uploads the APK to Actions artifacts, and deliberately skips GitHub Release publishing. Use this for the first APK/runtime test.
   
-  Stable, Pre-release and generic release trigger commits automatically publish the matching GitHub Release after a successful build. The artifact-only test trigger never publishes a release. Do not change multiple trigger files in the same push. The selected release trigger must match the version source or the run stops before keystore preparation.
+  Stable, Pre-release and generic release trigger commits automatically publish the matching GitHub Release after a successful build. The artifact-only test trigger sets publishing to false and includes a workflow guard that fails the job if a future edit accidentally enables release publishing. Do not change multiple trigger files in the same push. The selected release trigger must match the version source or the run stops before keystore preparation.
 
 The workflow installs Godot 4.7.2 stable and matching Android export templates, configures the Android SDK, installs the pinned Ruby/Fastlane bundle, checks the already-committed synchronized version, validates the Godot project, exports a signed APK, verifies package/version/signature and creates SHA-256 checksums. It does not silently rewrite repository version files during a build.
 
@@ -91,7 +91,7 @@ The current export preset builds one APK containing **ARM64-v8a and ARMv7** supp
 
 The Godot project enables `rendering/textures/vram_compression/import_etc2_astc` so Android imports ETC2/ASTC texture formats. Keep this enabled for Android export; changing it requires re-importing textures in a clean Godot project cache.
 
-Successful runs upload a 30-day GitHub Actions artifact. When **Publish Release** is enabled (or the trigger is a push), the workflow also creates/updates the matching versioned GitHub Release. Versions with `CHANNEL = "dev"`, `"beta"` or `"rc"` are marked as pre-releases; `"stable"` becomes the latest release.
+Successful runs upload a 30-day GitHub Actions artifact. The workflow creates/updates a versioned GitHub Release only when **Publish Release** is enabled or an explicit release trigger (`release.trigger`, `prerelease.trigger` or `android-build.trigger`) is pushed. The `android-test.trigger` path is artifact-only. Versions with `CHANNEL = "dev"`, `"beta"` or `"rc"` are marked as pre-releases; `"stable"` becomes the latest release.
 
 ## Fastlane
 
@@ -116,4 +116,4 @@ The Fastlane lanes validate version/release notes, import the Godot project, bui
 - Ruby: 3.4.13 (pinned in `.ruby-version` and available on the current Ubuntu 26.04 Actions runner).
 - Fastlane: 2.242.0, pinned in `Gemfile`.
 
-The repository contains the workflow configuration, but a successful Actions run, APK signature check and physical-device test must still be completed before treating Android release preparation as validated.
+The first signed APK build for `0.1.0-dev.11` has completed successfully in GitHub Actions, and package/version/signature verification plus SHA-256 checksum generation passed. Physical-device installation and runtime testing are still outstanding.
