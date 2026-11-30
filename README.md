@@ -6,7 +6,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 
 - **First target:** Android, with the project structured for a later Windows/PC build.
 - **Engine:** Godot 4.x.
-- **Current development version:** `0.1.0-dev.9` (source prototype; runtime validation pending).
+- **Current development version:** `0.1.0-dev.10` (source prototype; runtime validation pending).
 - **World plan:** Build and stabilize one large island first. Additional islands are a later expansion, not part of the first milestone. A distant, locked Island 02 landmark is visible from the main island but cannot be reached.
 - **Play style:** Single-player, exploration, gentle quests, collecting, gardening, crafting, decorating and caring for animals.
 - **Player:** Create and customize your own character.
@@ -41,7 +41,7 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 
 - `scenes/` — Godot scenes.
 - `scripts/` — gameplay and UI scripts.
-- `data/catalogs/` — starter data definitions for wardrobe, animals, plants, recipes, items, quests, achievements and the Store.
+- `data/catalogs/` — starter data definitions for wardrobe, animals, plants, shared tiers, recipes, items, quests, achievements and the Store.
 - `docs/` — design, architecture and roadmap.
 - `release notes/` — project change history.
 
@@ -49,6 +49,6 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 
 Early development. The project includes the first island blockout, local character creator, companion and wildlife prototype, four locally saved garden plots, a first crafting recipe, category-filtered inventory, offline Store, two friendly NPCs, optional quests and persistent achievements. Quest progress, achievement unlocks, inventory, balances and world progress are stored locally. Island 02 remains a distant locked visual preview only.
 
-The project has **not yet been opened or run in the Godot editor** in the current development environment. Runtime parsing, Android device testing and APK export are still pending. NPCs, crop and animal models remain procedural placeholders; dialogue is linear, and NPC schedules, character equipment visuals and furniture placement are future work.
+Wardrobe pieces, animal species and crops now carry a shared collection tier (Common through Mythic); the rarity label is descriptive and does not change the offline, earn-only economy. The project has **not yet been opened or run in the Godot editor** in the current development environment. Runtime parsing, Android device testing and APK export are still pending. NPCs, crop and animal models remain procedural placeholders; dialogue is linear, and NPC schedules, character equipment visuals and furniture placement are future work.
 
 See [the roadmap](docs/ROADMAP.md) for the current development order.
