@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **feat(npc): add character expressions and idle movement** ([5cf905b](https://github.com/Lanzkila/LittleWorldGame/commit/5cf905b53317ad4ed4112eff841628f7a1cfee26)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/npc_agent.gd
+
 - **feat(camera): frame the island with a higher third-person view** ([fdb5719](https://github.com/Lanzkila/LittleWorldGame/commit/fdb57190c72e02908872ada4e9c8023be92fecce)) — By **Lanz Magick**
   - ✏️ Updated: scenes/player/player.tscn
 
@@ -50,9 +53,6 @@
 
 - **Record dev13 animated animals and verified artifact status** ([90f9dae](https://github.com/Lanzkila/LittleWorldGame/commit/90f9dae1daac7b85b148e57ad99c10311991a1d7)) — By **Lanz Magick**
   - ✏️ Updated: README.md
-
-- **Record dev13 rigged animal imports and full script compilation** ([beb594c](https://github.com/Lanzkila/LittleWorldGame/commit/beb594c668546c4c686651c807e8f7ca6aec426d)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ROADMAP.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
