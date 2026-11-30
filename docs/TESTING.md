@@ -81,8 +81,10 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Confirm the pinned Deer.glb, Fox.glb and ShibaInu.glb files download and pass Git blob hash verification.
 - [ ] Confirm Godot imports all three GLB models without missing skeleton, mesh, material or animation resources.
 - [ ] Run `scripts/tests/animal_asset_smoke_test.gd` headlessly and confirm it finds an AnimationPlayer with clips in all three imported GLBs.
+- [ ] Run `scripts/tests/gdscript_compile_smoke_test.gd` headlessly and confirm every `.gd` file in `scripts/` loads and compiles.
 - [ ] Confirm deer, fox and Shiba Inu appear with the correct model scale and grounded orientation in the island.
 - [ ] Inspect the imported AnimationPlayer libraries and confirm each model has an idle and walk/gallop clip.
+- [ ] Confirm the imported clip names include `AnimalArmature|Idle`, `AnimalArmature|Walk` and `AnimalArmature|Gallop`.
 - [ ] Confirm each animal plays an idle clip while waiting and transitions to a locomotion clip while wandering.
 - [ ] Confirm companions transition to locomotion when following the player and return to idle when close.
 - [ ] Confirm animation transitions do not jitter, slide excessively or rotate the wrong way when changing direction.
