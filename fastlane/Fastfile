@@ -17,8 +17,10 @@ platform :android do
   desc "Validate the version source and import/parse the Godot project"
   lane :validate do
     sh(version_command("--check"))
-    assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_quaternius_nature.sh")
-    sh("bash #{Shellwords.escape(assets_script)}")
+    nature_assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_quaternius_nature.sh")
+    animal_assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_quaternius_animals.sh")
+    sh("bash #{Shellwords.escape(nature_assets_script)}")
+    sh("bash #{Shellwords.escape(animal_assets_script)}")
     sh(godot_project_command("--headless --editor --quit"))
   end
 
