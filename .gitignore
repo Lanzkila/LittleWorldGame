@@ -12,3 +12,11 @@
 Thumbs.db
 *.tmp
 *.bak
+
+# Android signing material and Ruby bundler cache
+*.keystore
+*.jks
+*.p12
+keystore.properties
+.bundle/
+vendor/bundle/
