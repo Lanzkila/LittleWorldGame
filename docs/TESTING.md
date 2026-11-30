@@ -48,10 +48,7 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Enter a display name and select Save name and finish.
 - [ ] Reopen Character Creator and confirm all choices are retained.
 - [ ] Close and relaunch the game and confirm the character appearance and name persist.
-- [ ] Open an older version 1 or 2 save and confirm migration retains wallet, inventory and world fields.
-
-## Character Creator limitations
-The current avatar is made from primitive meshes for the first playable prototype. This test checks the customization logic, not final art quality or animation.
+- [ ] Open an older save and confirm migration retains wallet, inventory and world fields.
 
 ## Animal System
 - [ ] Confirm the cat, dog and rabbit appear as adoptable companions.
@@ -63,11 +60,9 @@ The current avatar is made from primitive meshes for the first playable prototyp
 - [ ] Confirm a companion remains adopted after closing and relaunching the game.
 - [ ] Confirm deer, fox, squirrel and butterfly wander within their habitat areas.
 - [ ] Observe a wildlife animal and confirm it appears in the discovery list only once.
+- [ ] Confirm the first discovery of each wildlife species grants one Diamond only once.
 - [ ] Feed the farm chicken and confirm the farm-feed count decreases.
 - [ ] Confirm that no animal feature requires an internet connection.
-
-## Animal System limitations
-Animal bodies are placeholder low-poly meshes generated from primitives. Current wandering is simple and habitat-bounded; it does not yet include navigation around obstacles, animation, breeding, growth stages or advanced pet needs.
 
 ## Farming and Crafting
 - [ ] Open Pause → Garden & Inventory and confirm the starting seed counts are 2 carrot, 1 tomato and 1 strawberry.
@@ -76,15 +71,29 @@ Animal bodies are placeholder low-poly meshes generated from primitives. Current
 - [ ] Plant a seed and confirm its count decreases exactly once.
 - [ ] Water the planted crop once and confirm it reaches the growing stage.
 - [ ] Water again and confirm the crop becomes harvestable without waiting for real-world time.
-- [ ] Harvest and confirm the plot becomes empty and the correct produce quantity enters inventory.
-- [ ] Attempt to harvest before the crop is ready and confirm it does not grant produce.
+- [ ] Harvest and confirm the plot becomes empty, the correct produce quantity enters inventory and Coins increase by two per item.
+- [ ] Attempt to harvest before the crop is ready and confirm it does not grant produce or currency.
 - [ ] Use all four plots and verify each plot retains its own crop and water count.
 - [ ] Close and relaunch the game; confirm planted, growing and ready plots are restored.
 - [ ] Harvest enough carrots and tomatoes, then craft a Veggie Basket.
 - [ ] Confirm crafting consumes exactly two carrots and two tomatoes and adds one Veggie Basket.
 - [ ] Attempt to craft without enough ingredients and confirm the action is unavailable.
-- [ ] Load a dev.6/schema-3 save and confirm character, wallet, animal companions and supplies remain while garden defaults are added.
 - [ ] Confirm all farming actions work offline and crops never decay while the app is closed.
 
-## Farming and Crafting limitations
-Crop models are generated from primitive meshes. Growth currently advances through watering interactions, not a day/night clock. The first crafting screen supports the Veggie Basket recipe only; a full inventory grid and Store remain future phases.
+## Inventory and Store
+- [ ] Open Pause → Inventory and verify all nine categories can be selected.
+- [ ] Confirm quantities match seed, produce, crafted, supply, wardrobe, furniture and tool save data.
+- [ ] Adopt a companion and discover wildlife; confirm both appear under Animals.
+- [ ] Open Pause → Store and confirm all offers load from the local catalog.
+- [ ] Select an item and confirm the purchase details, cost and current balance are shown.
+- [ ] Cancel a purchase and confirm no currency or inventory value changes.
+- [ ] Confirm a purchase and verify the correct currency is deducted and the item is added.
+- [ ] Try to buy a duplicate non-stackable item and confirm it is blocked.
+- [ ] Try to buy an item without sufficient funds and confirm purchase is blocked.
+- [ ] Buy a seed/supply bundle and confirm its quantity is added correctly.
+- [ ] Close and relaunch the game; confirm purchases, balances and inventory remain saved.
+- [ ] Load a dev.7/schema-4 save and confirm character, wallet, animal, garden and crafting progress remain after schema-5 migration.
+- [ ] Confirm Store purchases work offline and never request real money.
+
+## Known prototype limitations
+Crop and animal models are generated from primitive meshes. Growth currently advances through watering interactions, not a day/night clock. Inventory previews are colour swatches and text; wardrobe equipment and 3D furniture placement are not implemented yet. The Store is a fixed offline catalog with no online rotations. Godot editor/runtime and Android device testing are still pending.
