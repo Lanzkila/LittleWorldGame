@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Add pinned Quaternius stylized nature asset fetcher** ([87a86d1](https://github.com/Lanzkila/LittleWorldGame/commit/87a86d10bd62df37c5a10ec53256a50a1cb76940)) — By **Lanz Magick**
+  - ➕ Added: scripts/assets/fetch_quaternius_nature.sh
+
 - **docs(roadmap): record successful Android APK build** ([b423996](https://github.com/Lanzkila/LittleWorldGame/commit/b423996ac285281c210207fcf339bafa48fd514f)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
 
@@ -50,9 +53,6 @@
 
 - **fix(ci): install Android SDK packages as separate arguments** ([a5c674d](https://github.com/Lanzkila/LittleWorldGame/commit/a5c674d98248d24fc9270a415276b6765d4c0630)) — By **Lanz Magick**
   - ✏️ Updated: .github/workflows/android.yml
-
-- **docs(android): document artifact-only test build** ([688e4bd](https://github.com/Lanzkila/LittleWorldGame/commit/688e4bdbb2e0b45db3ae1777f46a4d00daa989af)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
