@@ -8,6 +8,9 @@ extends Area3D
 @export var hair_color: Color = Color(0.24, 0.17, 0.12)
 @export var skin_color: Color = Color(0.82, 0.61, 0.46)
 
+var _visual_root: Node3D
+var _idle_clock: float = 0.0
+
 func _ready() -> void:
     add_to_group("interactable")
     collision_layer = 1
@@ -16,6 +19,13 @@ func _ready() -> void:
     monitorable = true
     _create_interaction_shape()
     _build_visual()
+
+func _process(delta: float) -> void:
+    if not is_instance_valid(_visual_root):
+        return
+    _idle_clock += delta
+    _visual_root.position.y = sin(_idle_clock * 1.7) * 0.022
+    _visual_root.rotation.y = sin(_idle_clock * 0.75) * 0.035
 
 func get_interaction_prompt() -> String:
     return "Talk to " + display_name
@@ -75,6 +85,7 @@ func _create_interaction_shape() -> void:
 func _build_visual() -> void:
     var visual := Node3D.new()
     visual.name = "NPCVisual"
+    _visual_root = visual
     add_child(visual)
 
     # Rounded proportions replace the old cuboid Roblox-like body and limbs.
