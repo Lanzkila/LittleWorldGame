@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **docs(roadmap): track dev17 full visual polish** ([e0f7a18](https://github.com/Lanzkila/LittleWorldGame/commit/e0f7a189ca2d422a36818f2334c23b82653f99dc)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
+- **docs(testing): add dev17 visual polish checklist** ([233a853](https://github.com/Lanzkila/LittleWorldGame/commit/233a8536b7a2ffb2786996b1e8f1f8ad1c4d7cd2)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
 - **docs(readme): describe dev17 full visual polish** ([a8ce481](https://github.com/Lanzkila/LittleWorldGame/commit/a8ce4814d02ad9bdf11a63770df3ba6536cbf7c7)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -47,12 +53,6 @@
 
 - **feat(ui): apply warm island theme to HUD and menus** ([e1c3ff4](https://github.com/Lanzkila/LittleWorldGame/commit/e1c3ff457ae018c38dbaf9e91b1ba9a16a3293c2)) — By **Lanz Magick**
   - ✏️ Updated: scripts/ui/hud.gd
-
-- **fix(test): parse numeric MultiMesh smoke metrics** ([a833aee](https://github.com/Lanzkila/LittleWorldGame/commit/a833aee25ef9d26786d59e0d0c904c491efd6d05)) — By **Lanz Magick**
-  - ✏️ Updated: fastlane/Fastfile
-
-- **test(world): report terrain collision creation in startup smoke log** ([7e8a450](https://github.com/Lanzkila/LittleWorldGame/commit/7e8a45089cba706c082e59293454280a609c70b6)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
