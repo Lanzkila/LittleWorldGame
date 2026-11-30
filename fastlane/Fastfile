@@ -29,7 +29,13 @@ platform :android do
     UI.user_error!("ANDROID_HOME/ANDROID_SDK_ROOT is not configured") if sdk_root.to_s.empty?
 
     build_tools_root = File.join(sdk_root, "build-tools")
-    build_tools_version = Dir.children(build_tools_root).select { |entry| entry.match?(/\\A\\d+(?:\\.\\d+)+\\z/) }.max_by { |entry| Gem::Version.new(entry) }
+    build_tools_version = Dir.children(build_tools_root).filter_map do |entry|
+      begin
+        [Gem::Version.new(entry), entry]
+      rescue ArgumentError
+        nil
+      end
+    end.max_by(&:first)&.last
     UI.user_error!("Android build-tools are missing") if build_tools_version.nil?
 
     tools_dir = File.join(build_tools_root, build_tools_version)
