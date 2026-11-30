@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **feat(world): enrich island palette, foliage and cottage details** ([911650e](https://github.com/Lanzkila/LittleWorldGame/commit/911650e991c5b70d22ec12e6e94cd4351c663473)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
 - **feat(animals): add species details and procedural idle motion** ([e23c774](https://github.com/Lanzkila/LittleWorldGame/commit/e23c7740841a52ee7624e80bbd58024867a98554)) — By **Lanz Magick**
   - ✏️ Updated: scripts/animals/animal_agent.gd
 
@@ -50,9 +53,6 @@
 
 - **chore(version): bump Little World to 0.1.0-dev.16** ([f504ad6](https://github.com/Lanzkila/LittleWorldGame/commit/f504ad64f19e223ca715861256bc5797d38041c6)) — By **Lanz Magick**
   - ✏️ Updated: builtsrc/version.kt
-
-- **docs(release): prepare Little World dev16 performance polish notes** ([46ed228](https://github.com/Lanzkila/LittleWorldGame/commit/46ed22815d7a2651dcb6408fb523775225da44c4)) — By **Lanz Magick**
-  - ➕ Added: release notes/0.1.0-dev.16.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
