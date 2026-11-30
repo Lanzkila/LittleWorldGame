@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Synchronize Godot config version to dev12** ([7835cd2](https://github.com/Lanzkila/LittleWorldGame/commit/7835cd26cf69d96cbcd38b27e3c1b2a8e2685c9a)) — By **Lanz Magick**
+  - ✏️ Updated: project.godot
+
 - **Add stylized 3D world and Android dev12 test coverage** ([1068729](https://github.com/Lanzkila/LittleWorldGame/commit/1068729d54f4d97cee358ce15720893db5c8487d)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
 
@@ -50,9 +53,6 @@
 
 - **Add subtle resident idle motion** ([13ec92f](https://github.com/Lanzkila/LittleWorldGame/commit/13ec92ff968739d024cadacd4ea99e80ce15826f)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/npc_agent.gd
-
-- **Remove remaining box-like avatar accessories and shoes** ([c238e4d](https://github.com/Lanzkila/LittleWorldGame/commit/c238e4d49f9ebffb5f644f34cd13ca5eab9c02f7)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/player/character_visual.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
