@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **feat(ui): apply warm island theme to HUD and menus** ([e1c3ff4](https://github.com/Lanzkila/LittleWorldGame/commit/e1c3ff457ae018c38dbaf9e91b1ba9a16a3293c2)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/ui/hud.gd
+
 - **fix(test): parse numeric MultiMesh smoke metrics** ([a833aee](https://github.com/Lanzkila/LittleWorldGame/commit/a833aee25ef9d26786d59e0d0c904c491efd6d05)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
 
@@ -50,9 +53,6 @@
 
 - **test(world): verify batched scenery and lightweight terrain collision** ([69cff54](https://github.com/Lanzkila/LittleWorldGame/commit/69cff5400077ab7209175810e575752ec96a5ace)) — By **Lanz Magick**
   - ➕ Added: scripts/tests/world_perf_smoke_test.gd
-
-- **tune(world): balance terrain collision fidelity and mobile performance** ([a852746](https://github.com/Lanzkila/LittleWorldGame/commit/a852746897403efb811030c54d15aaf56f3fcf8d)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
