@@ -169,28 +169,28 @@ func _create_environment() -> void:
 
     var sky := Sky.new()
     var sky_material := ProceduralSkyMaterial.new()
-    sky_material.sky_top_color = Color(0.20, 0.48, 0.76)
-    sky_material.sky_horizon_color = Color(0.78, 0.88, 0.94)
-    sky_material.ground_bottom_color = Color(0.19, 0.31, 0.30)
-    sky_material.ground_horizon_color = Color(0.67, 0.79, 0.78)
+    sky_material.sky_top_color = Color(0.24, 0.58, 0.82)
+    sky_material.sky_horizon_color = Color(0.96, 0.83, 0.66)
+    sky_material.ground_bottom_color = Color(0.17, 0.29, 0.25)
+    sky_material.ground_horizon_color = Color(0.78, 0.77, 0.66)
     sky.sky_material = sky_material
     environment.sky = sky
     environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
     environment.ambient_light_color = Color(0.88, 0.94, 1.0)
-    environment.ambient_light_energy = 0.82
+    environment.ambient_light_energy = 0.94
     environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-    environment.tonemap_exposure = 1.08
+    environment.tonemap_exposure = 1.02
     environment.fog_enabled = true
-    environment.fog_light_color = Color(0.70, 0.84, 0.91)
-    environment.fog_density = 0.00125
-    environment.fog_sun_scatter = 0.18
+    environment.fog_light_color = Color(0.78, 0.87, 0.89)
+    environment.fog_density = 0.00105
+    environment.fog_sun_scatter = 0.22
     world_environment.environment = environment
     add_child(world_environment)
 
     var sun := DirectionalLight3D.new()
     sun.rotation_degrees = Vector3(-48.0, -32.0, 0.0)
-    sun.light_color = Color(1.0, 0.91, 0.77)
-    sun.light_energy = 1.42
+    sun.light_color = Color(1.0, 0.88, 0.70)
+    sun.light_energy = 1.32
     sun.shadow_enabled = true
     sun.directional_shadow_max_distance = 38.0
     add_child(sun)
@@ -376,8 +376,11 @@ func _grass_color(radius_value: float, maximum_radius: float, angle: float) -> C
     var distance_ratio := clampf(radius_value / maximum_radius, 0.0, 1.0)
     var patch := sin(angle * 7.0 + radius_value * 0.8) * 0.028
     patch += cos(angle * 11.0 - radius_value * 0.55) * 0.018
-    var grass := Color(0.31 + patch, 0.55 + patch, 0.27 + patch * 0.55)
-    var sand := Color(0.83 + patch * 0.35, 0.73 + patch * 0.30, 0.53 + patch * 0.20)
+    var meadow_a := Color(0.26 + patch, 0.48 + patch, 0.22 + patch * 0.55)
+    var meadow_b := Color(0.36 + patch, 0.58 + patch, 0.29 + patch * 0.45)
+    var forest_tone := 0.5 + 0.5 * sin(radius_value * 0.43 + angle * 5.0) * cos(radius_value * 0.28 - angle * 3.0)
+    var grass := meadow_a.lerp(meadow_b, clampf(forest_tone * 0.72, 0.0, 0.85))
+    var sand := Color(0.86 + patch * 0.35, 0.76 + patch * 0.30, 0.58 + patch * 0.20)
     var beach_blend := _smooth_range(0.82, 0.995, distance_ratio)
     return grass.lerp(sand, beach_blend)
 
@@ -460,7 +463,9 @@ func _create_nature_scatter() -> void:
         Vector3(-12.0, 0.0, -10.0), Vector3(-17.0, 0.0, -4.0),
         Vector3(-20.0, 0.0, 7.0), Vector3(-10.0, 0.0, 14.0),
         Vector3(7.0, 0.0, 17.0), Vector3(18.0, 0.0, 10.0),
-        Vector3(19.0, 0.0, -10.0), Vector3(8.0, 0.0, -17.0)
+        Vector3(19.0, 0.0, -10.0), Vector3(8.0, 0.0, -17.0),
+        Vector3(-4.5, 0.0, -17.0), Vector3(13.0, 0.0, -20.0),
+        Vector3(-23.0, 0.0, -2.0), Vector3(22.0, 0.0, 4.0)
     ]
     for index in bush_positions.size():
         _create_nature_prop("Bush_Common_Flowers", bush_positions[index], 0.78 + float(index % 3) * 0.12, float(index) * 0.83)
@@ -469,7 +474,9 @@ func _create_nature_scatter() -> void:
         Vector3(-14.0, 0.0, -8.0), Vector3(-16.0, 0.0, 1.0),
         Vector3(-12.0, 0.0, 9.0), Vector3(16.0, 0.0, 7.0),
         Vector3(10.0, 0.0, 14.0), Vector3(20.0, 0.0, 2.0),
-        Vector3(5.0, 0.0, -16.0), Vector3(-4.0, 0.0, -18.0)
+        Vector3(5.0, 0.0, -16.0), Vector3(-4.0, 0.0, -18.0),
+        Vector3(-22.0, 0.0, 12.0), Vector3(23.0, 0.0, -11.0),
+        Vector3(11.0, 0.0, 21.0), Vector3(-9.0, 0.0, -22.0)
     ]
     for index in fern_positions.size():
         _create_nature_prop("Fern_1", fern_positions[index], 0.85 + float(index % 3) * 0.16, float(index) * 1.2)
@@ -479,7 +486,10 @@ func _create_nature_scatter() -> void:
         Vector3(3.0, 0.0, 12.0), Vector3(5.0, 0.0, 9.0),
         Vector3(-12.0, 0.0, -3.0), Vector3(16.0, 0.0, 2.0),
         Vector3(17.0, 0.0, 5.0), Vector3(-18.0, 0.0, 5.0),
-        Vector3(6.0, 0.0, -14.0), Vector3(-5.0, 0.0, -13.0)
+        Vector3(6.0, 0.0, -14.0), Vector3(-5.0, 0.0, -13.0),
+        Vector3(-8.0, 0.0, 10.0), Vector3(9.0, 0.0, 8.0),
+        Vector3(-21.0, 0.0, -8.0), Vector3(21.0, 0.0, 16.0),
+        Vector3(3.0, 0.0, -20.0), Vector3(-2.0, 0.0, 20.0)
     ]
     for index in flower_positions.size():
         _create_nature_prop("Flower_1_Group", flower_positions[index], 0.72 + float(index % 2) * 0.18, float(index) * 0.7)
@@ -779,6 +789,75 @@ func _create_small_cabin() -> void:
         porch_post.position = Vector3(post_x, 1.0, -8.65)
         porch_post.material_override = trim_material
         cabin_body.add_child(porch_post)
+ 
+    # A few low-cost handcrafted details make the starter cottage feel inhabited.
+    var chimney := MeshInstance3D.new()
+    var chimney_mesh := BoxMesh.new()
+    chimney_mesh.size = Vector3(0.62, 1.14, 0.68)
+    chimney.mesh = chimney_mesh
+    chimney.position = Vector3(-9.18, 3.08, -5.66)
+    chimney.material_override = trim_material
+    cabin_body.add_child(chimney)
+
+    var chimney_cap := MeshInstance3D.new()
+    var chimney_cap_mesh := BoxMesh.new()
+    chimney_cap_mesh.size = Vector3(0.78, 0.13, 0.82)
+    chimney_cap.mesh = chimney_cap_mesh
+    chimney_cap.position = Vector3(-9.18, 3.70, -5.66)
+    chimney_cap.material_override = roof_material
+    cabin_body.add_child(chimney_cap)
+
+    var door_handle := MeshInstance3D.new()
+    var handle_mesh := SphereMesh.new()
+    handle_mesh.radius = 0.055
+    handle_mesh.height = 0.11
+    door_handle.mesh = handle_mesh
+    door_handle.position = Vector3(-7.73, 0.91, -7.81)
+    door_handle.material_override = _make_material(Color(0.92, 0.71, 0.35), 0.28)
+    cabin_body.add_child(door_handle)
+
+    var lantern_frame := MeshInstance3D.new()
+    var lantern_mesh := BoxMesh.new()
+    lantern_mesh.size = Vector3(0.20, 0.34, 0.18)
+    lantern_frame.mesh = lantern_mesh
+    lantern_frame.position = Vector3(-7.18, 1.95, -7.82)
+    lantern_frame.material_override = trim_material
+    cabin_body.add_child(lantern_frame)
+
+    var lantern_glow := MeshInstance3D.new()
+    var glow_mesh := SphereMesh.new()
+    glow_mesh.radius = 0.09
+    glow_mesh.height = 0.18
+    lantern_glow.mesh = glow_mesh
+    lantern_glow.position = Vector3(-7.18, 1.95, -7.92)
+    var glow_material := StandardMaterial3D.new()
+    glow_material.albedo_color = Color(1.0, 0.78, 0.42)
+    glow_material.emission_enabled = true
+    glow_material.emission = Color(1.0, 0.55, 0.20)
+    glow_material.emission_energy_multiplier = 0.55
+    lantern_glow.material_override = glow_material
+    cabin_body.add_child(lantern_glow)
+
+    for window_x in [-9.25, -6.75]:
+        var planter := MeshInstance3D.new()
+        var planter_mesh := BoxMesh.new()
+        planter_mesh.size = Vector3(0.96, 0.18, 0.28)
+        planter.mesh = planter_mesh
+        planter.position = Vector3(window_x, 1.10, -7.91)
+        planter.material_override = trim_material
+        cabin_body.add_child(planter)
+        for flower_index in range(3):
+            var window_flower := MeshInstance3D.new()
+            var flower_mesh := SphereMesh.new()
+            flower_mesh.radius = 0.085
+            flower_mesh.height = 0.11
+            window_flower.mesh = flower_mesh
+            window_flower.position = Vector3(window_x - 0.28 + float(flower_index) * 0.28, 1.27, -7.96)
+            window_flower.material_override = _make_material(
+                Color(0.96, 0.62, 0.68) if flower_index % 2 == 0 else Color(0.98, 0.82, 0.42),
+                0.82
+            )
+            cabin_body.add_child(window_flower)
 
 func _create_path_to_home() -> void:
     for index in range(13):
