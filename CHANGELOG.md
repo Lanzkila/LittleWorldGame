@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Document the stylized environment art foundation** ([e601d07](https://github.com/Lanzkila/LittleWorldGame/commit/e601d078c895c4c7406b3a7747487165321acc34)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
 - **Document Quaternius CC0 environment asset credits** ([3726574](https://github.com/Lanzkila/LittleWorldGame/commit/3726574dcc85495044f3e665015624b9f7c62a7c)) — By **Lanz Magick**
   - ➕ Added: docs/ASSET_CREDITS.md
 
@@ -50,9 +53,6 @@
 
 - **Fetch verified CC0 nature assets before Godot import** ([17e155e](https://github.com/Lanzkila/LittleWorldGame/commit/17e155ebd38afe97c99e3f92fd8b79ddc0965c8b)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
-
-- **Ignore fetched third-party 3D asset cache** ([84fddbe](https://github.com/Lanzkila/LittleWorldGame/commit/84fddbeede6050f1f1c3fcbd3cc105a46a52b1d4)) — By **Lanz Magick**
-  - ✏️ Updated: .gitignore
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
