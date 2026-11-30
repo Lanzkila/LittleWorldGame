@@ -71,9 +71,11 @@ func interact() -> String:
         return "This crop is not ready to harvest yet."
     _refresh_crop_visual()
     var produce_name := str(definition.get("produce_id", crop_id)).replace("_", " ").capitalize()
-    return "You harvested %d %s. They are now in your inventory!" % [
+    var coin_reward := harvested_amount * 2
+    return "You harvested %d %s and earned %d Coins!" % [
         harvested_amount,
-        produce_name
+        produce_name,
+        coin_reward
     ]
 
 func _build_plot() -> void:
