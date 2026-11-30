@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **perf(world): cache terrain ring vertices and keep batched scenery stable** ([ef64859](https://github.com/Lanzkila/LittleWorldGame/commit/ef6485955ca2221b4381f1f7ccb7582d987dbac9)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
 - **test(android): run gameplay world performance smoke test** ([38387c9](https://github.com/Lanzkila/LittleWorldGame/commit/38387c92a0d5683c9d176d14e47515978b42dea0)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
 
@@ -54,9 +57,6 @@
 
 - **feat(player): add expressive face and locomotion animation** ([9105bef](https://github.com/Lanzkila/LittleWorldGame/commit/9105bef74ab4c58870ed73f7b057bb2dbae9c829)) — By **Lanz Magick**
   - ✏️ Updated: scripts/player/character_visual.gd
-
-- **fix(world): keep cottage and footpath aligned to terrain** ([3020837](https://github.com/Lanzkila/LittleWorldGame/commit/3020837b26b0a2e6e7d9fff1853ebab803eef29b)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
