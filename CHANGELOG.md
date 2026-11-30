@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **test(world): remove isolated SceneTree smoke harness** ([152d3f9](https://github.com/Lanzkila/LittleWorldGame/commit/152d3f9099627ae102c9081cf67a7dba89bb8177)) — By **Lanz Magick**
+  - ➖ Deleted: scripts/tests/world_perf_smoke_test.gd
+
+- **test(world): run performance smoke test through real scene startup** ([a92a682](https://github.com/Lanzkila/LittleWorldGame/commit/a92a682270b4ae5240ae7115a2af5ed545e835af)) — By **Lanz Magick**
+  - ✏️ Updated: fastlane/Fastfile
+
 - **docs(roadmap): track dev16 mobile rendering optimization** ([2005aef](https://github.com/Lanzkila/LittleWorldGame/commit/2005aefb1f3dca53ad0b141e4e381aa424423358)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
 
@@ -51,12 +57,6 @@
 
 - **fix(water): calculate shoreline foam from local plane coordinates** ([fadedf3](https://github.com/Lanzkila/LittleWorldGame/commit/fadedf30a6a63d2267875b0bc3294b6fac1934a3)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
-
-- **docs(readme): describe dev15 gameplay world visual pass** ([68f77c8](https://github.com/Lanzkila/LittleWorldGame/commit/68f77c8056589b9b7eb16e08ca9d84a5e0623243)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
-
-- **chore(version): sync Android export preset to dev15** ([500bdc5](https://github.com/Lanzkila/LittleWorldGame/commit/500bdc5df1f171d4a157f5a6f6c77827a2886962)) — By **Lanz Magick**
-  - ✏️ Updated: export_presets.cfg
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
