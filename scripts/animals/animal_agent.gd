@@ -228,7 +228,7 @@ func _make_material(color: Color) -> StandardMaterial3D:
 func get_interaction_prompt() -> String:
     if role == "companion":
         if _is_companion:
-            return "Feed " + display_name if SaveManager.get_pet_food_count() > 0 else "Visit " + display_name
+            return "Feed " + display_name if SaveManager.get_pet_food_count() > 0 and SaveManager.companion_needs_care(_companion_id) else "Visit " + display_name
         return "Adopt " + display_name
     if role == "farm":
         return "Feed " + display_name if SaveManager.get_animal_feed_count() > 0 else "Visit " + display_name
@@ -237,6 +237,8 @@ func get_interaction_prompt() -> String:
 func interact() -> String:
     if role == "companion":
         if _is_companion:
+            if not SaveManager.companion_needs_care(_companion_id):
+                return display_name + " is full and happy. Spend some time together!"
             if SaveManager.feed_companion(_companion_id):
                 return display_name + " enjoyed a snack! Pet food left: " + str(SaveManager.get_pet_food_count())
             return "You are out of pet snacks. " + display_name + " is happy to see you!"

@@ -313,9 +313,13 @@ func _show_animals_menu() -> void:
             save_name_button.text = "Save"
             save_name_button.pressed.connect(func():
                 if SaveManager.rename_companion(companion_id, name_field.text):
+                    var cleaned_name := name_field.text.strip_edges()
+                    if cleaned_name.is_empty():
+                        cleaned_name = "Buddy"
+                    cleaned_name = cleaned_name.substr(0, 16)
                     for pet in get_tree().get_nodes_in_group("adopted_companions"):
                         if pet.has_method("update_companion_name"):
-                            pet.update_companion_name(companion_id, name_field.text.strip_edges())
+                            pet.update_companion_name(companion_id, cleaned_name)
                 _show_animals_menu()
             )
             rename_row.add_child(save_name_button)

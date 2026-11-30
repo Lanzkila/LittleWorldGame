@@ -203,8 +203,8 @@ func adopt_animal(species_id: String, default_name: String) -> Dictionary:
         "id": "companion_%03d" % next_id,
         "species_id": species_id,
         "name": _sanitize_animal_name(default_name),
-        "hunger": 100,
-        "happiness": 100
+        "hunger": 60,
+        "happiness": 70
     }
     companions.append(record)
     animal_data["companions"] = companions
@@ -228,6 +228,18 @@ func rename_companion(companion_id: String, new_name: String) -> bool:
         return true
     return false
 
+func get_companion_record(companion_id: String) -> Dictionary:
+    for record in get_companions():
+        if str(record.get("id", "")) == companion_id:
+            return record.duplicate(true)
+    return {}
+
+func companion_needs_care(companion_id: String) -> bool:
+    var record := get_companion_record(companion_id)
+    if record.is_empty():
+        return false
+    return int(record.get("hunger", 100)) < 100 or int(record.get("happiness", 100)) < 100
+
 func feed_companion(companion_id: String) -> bool:
     var supplies: Dictionary = data.get("supplies", {})
     var food_count := int(supplies.get("pet_food", 0))
@@ -240,6 +252,8 @@ func feed_companion(companion_id: String) -> bool:
         var record: Dictionary = companions[index]
         if str(record.get("id", "")) != companion_id:
             continue
+        if int(record.get("hunger", 100)) >= 100 and int(record.get("happiness", 100)) >= 100:
+            return false
         supplies["pet_food"] = food_count - 1
         record["hunger"] = min(100, int(record.get("hunger", 0)) + 40)
         record["happiness"] = min(100, int(record.get("happiness", 0)) + 10)
