@@ -271,33 +271,49 @@ func _build_grass_surface(radius: float, rings: int = 32, segments: int = 128) -
     var surface := SurfaceTool.new()
     surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 
-    for ring in range(1, rings + 1):
-        var inner_radius := radius * float(ring - 1) / float(rings)
-        var outer_radius := radius * float(ring) / float(rings)
+    # Cache ring vertices once. The original cell loop recalculated each shared
+    # corner several times, adding a costly startup spike on mobile devices.
+    var ring_points: Array = []
+    var ring_colors: Array = []
+    for ring in range(rings + 1):
+        var ring_point_set := PackedVector3Array()
+        var ring_color_set := PackedColorArray()
+        var radius_value := radius * float(ring) / float(rings)
         for segment in range(segments):
-            var angle_a := TAU * float(segment) / float(segments)
-            var angle_b := TAU * float(segment + 1) / float(segments)
-            var a_inner := _terrain_point(inner_radius, angle_a, radius)
-            var b_inner := _terrain_point(inner_radius, angle_b, radius)
-            var a_outer := _terrain_point(outer_radius, angle_a, radius)
-            var b_outer := _terrain_point(outer_radius, angle_b, radius)
+            var angle := TAU * float(segment) / float(segments)
+            ring_point_set.append(_terrain_point(radius_value, angle, radius))
+            ring_color_set.append(_grass_color(radius_value, radius, angle))
+        ring_points.append(ring_point_set)
+        ring_colors.append(ring_color_set)
+
+    var center_height := _terrain_height(0.0, 0.0)
+    for ring in range(1, rings + 1):
+        var inner_points: PackedVector3Array = ring_points[ring - 1]
+        var outer_points: PackedVector3Array = ring_points[ring]
+        var inner_colors: PackedColorArray = ring_colors[ring - 1]
+        var outer_colors: PackedColorArray = ring_colors[ring]
+        for segment in range(segments):
+            var next_segment := (segment + 1) % segments
+            var a_inner := inner_points[segment]
+            var b_inner := inner_points[next_segment]
+            var a_outer := outer_points[segment]
+            var b_outer := outer_points[next_segment]
 
             if ring == 1:
-                _add_colored_vertex(surface, Vector3(0.0, _terrain_height(0.0, 0.0), 0.0), _grass_color(0.0, radius, angle_a))
-                _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
-                _add_colored_vertex(surface, a_outer, _grass_color(outer_radius, radius, angle_a))
+                _add_colored_vertex(surface, Vector3(0.0, center_height, 0.0), _grass_color(0.0, radius, 0.0))
+                _add_colored_vertex(surface, b_outer, outer_colors[next_segment])
+                _add_colored_vertex(surface, a_outer, outer_colors[segment])
             else:
-                _add_colored_vertex(surface, a_inner, _grass_color(inner_radius, radius, angle_a))
-                _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
-                _add_colored_vertex(surface, a_outer, _grass_color(outer_radius, radius, angle_a))
-                _add_colored_vertex(surface, a_inner, _grass_color(inner_radius, radius, angle_a))
-                _add_colored_vertex(surface, b_inner, _grass_color(inner_radius, radius, angle_b))
-                _add_colored_vertex(surface, b_outer, _grass_color(outer_radius, radius, angle_b))
+                _add_colored_vertex(surface, a_inner, inner_colors[segment])
+                _add_colored_vertex(surface, b_outer, outer_colors[next_segment])
+                _add_colored_vertex(surface, a_outer, outer_colors[segment])
+                _add_colored_vertex(surface, a_inner, inner_colors[segment])
+                _add_colored_vertex(surface, b_inner, inner_colors[next_segment])
+                _add_colored_vertex(surface, b_outer, outer_colors[next_segment])
 
     surface.index()
     surface.generate_normals()
     return surface.commit()
-
 
 func _build_island_cliff() -> ArrayMesh:
     var surface := SurfaceTool.new()
@@ -576,7 +592,6 @@ func _flush_nature_batches() -> void:
                 batch.material_override = override_material
             if model_name in ["Grass_Common_Short", "Flower_1_Group", "Mushroom_Common", "Fern_1"]:
                 batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-            batch.visibility_range_end = 52.0 if model_name in ["CommonTree_1", "Birch_1", "CherryBlossom_1"] else 38.0
             _nature_batch_root.add_child(batch)
 
             total_instances += transforms.size()
