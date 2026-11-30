@@ -300,6 +300,8 @@ func _show_animals_menu() -> void:
                 species_id.capitalize()
             ]
             pause_content.add_child(pet_title)
+            var animal_definition := SaveManager.get_animal_definition(species_id)
+            _add_tier_badge(pause_content, str(animal_definition.get("tier", "common")))
 
             var status := Label.new()
             status.text = "Hunger: %d%%    Happiness: %d%%" % [
@@ -366,6 +368,27 @@ func _show_animals_menu() -> void:
     discovery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     pause_content.add_child(discovery_label)
 
+    var species_title := Label.new()
+    species_title.text = "Island species collection"
+    pause_content.add_child(species_title)
+    var known_species: Array = SaveManager.get_discovered_animals()
+    for species_definition in SaveManager.get_animal_catalog_records():
+        var species_id := str(species_definition.get("id", ""))
+        var species_row := HBoxContainer.new()
+        species_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        var species_label := Label.new()
+        var has_species := known_species.has(species_id) or SaveManager.has_companion_species(species_id)
+        if str(species_definition.get("role", "")) == "farm":
+            has_species = true
+        species_label.text = "%s  •  %s" % [
+            str(species_definition.get("name", species_id.capitalize())),
+            "Collected" if has_species else "Not discovered"
+        ]
+        species_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        species_row.add_child(species_label)
+        _add_tier_badge(species_row, str(species_definition.get("tier", "common")))
+        pause_content.add_child(species_row)
+
     _add_menu_button("Back", _show_pause_menu)
 
 func _show_garden_menu() -> void:
@@ -392,8 +415,12 @@ func _show_garden_menu() -> void:
     var selected_seed := SaveManager.get_selected_seed()
     for index in available_seeds.size():
         var seed_id := str(available_seeds[index])
-        selector.add_item("%s  × %d" % [
+        var crop_id := SaveManager.get_crop_id_for_seed(seed_id)
+        var plant_definition := SaveManager.get_plant_definition(crop_id)
+        var tier_name := SaveManager.get_tier_name(str(plant_definition.get("tier", "common")))
+        selector.add_item("%s  •  %s  × %d" % [
             SaveManager.get_seed_display_name(seed_id),
+            tier_name,
             int(SaveManager.get_seed_counts().get(seed_id, 0))
         ])
         selector.set_item_metadata(index, seed_id)
@@ -405,17 +432,30 @@ func _show_garden_menu() -> void:
     pause_content.add_child(selector)
 
     var selected_seed_label := Label.new()
-    if selected_seed.is_empty():
-        selected_seed_label.text = "Selected seed: none"
-    else:
-        selected_seed_label.text = "Selected seed: " + SaveManager.get_seed_display_name(selected_seed)
+    selected_seed_label.text = _format_selected_seed(selected_seed)
     pause_content.add_child(selected_seed_label)
 
     selector.item_selected.connect(func(index: int):
         var seed_id := str(selector.get_item_metadata(index))
         if SaveManager.set_selected_seed(seed_id):
-            selected_seed_label.text = "Selected seed: " + SaveManager.get_seed_display_name(seed_id)
+            selected_seed_label.text = _format_selected_seed(seed_id)
     )
+
+    var crop_guide_title := Label.new()
+    crop_guide_title.text = "Crop collection tiers"
+    pause_content.add_child(crop_guide_title)
+    for plant_definition in SaveManager.get_plant_catalog_records():
+        var crop_row := HBoxContainer.new()
+        crop_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        var crop_label := Label.new()
+        crop_label.text = "%s  •  %s" % [
+            str(plant_definition.get("name", "Crop")),
+            str(plant_definition.get("category", "plant")).capitalize()
+        ]
+        crop_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        crop_row.add_child(crop_label)
+        _add_tier_badge(crop_row, str(plant_definition.get("tier", "common")))
+        pause_content.add_child(crop_row)
 
     var produce_title := Label.new()
     produce_title.text = "Harvested produce"
@@ -520,6 +560,7 @@ func _show_inventory_menu(category_filter: String = "All") -> void:
             item_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
             item_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             card_content.add_child(item_name)
+            _add_tier_badge(card_content, str(item.get("tier", "")))
 
             var quantity := Label.new()
             quantity.text = "Owned: %d" % int(item.get("quantity", 1))
@@ -610,6 +651,7 @@ func _show_store_menu(category_filter: String = "All", feedback_message: String 
             item_name.text = str(store_item.get("name", target_item_id))
             item_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             card_content.add_child(item_name)
+            _add_tier_badge(card_content, str(item_definition.get("tier", "")))
 
             var currency := str(store_item.get("currency", "coin"))
             var price := int(store_item.get("price", 0))
@@ -990,3 +1032,21 @@ func _make_move_button(label_text: String, action: StringName) -> Button:
     button.button_up.connect(func(): Input.action_release(action))
     button.tree_exiting.connect(func(): Input.action_release(action))
     return button
+
+
+func _format_selected_seed(seed_id: String) -> String:
+    if seed_id.is_empty():
+        return "Selected seed: none"
+    var crop_id := SaveManager.get_crop_id_for_seed(seed_id)
+    var plant_definition := SaveManager.get_plant_definition(crop_id)
+    var tier_name := SaveManager.get_tier_name(str(plant_definition.get("tier", "common")))
+    return "Selected seed: %s  •  Tier: %s" % [SaveManager.get_seed_display_name(seed_id), tier_name]
+
+func _add_tier_badge(parent: Control, tier_id: String) -> void:
+    if tier_id.is_empty():
+        return
+    var badge := Label.new()
+    badge.text = "Tier: " + SaveManager.get_tier_name(tier_id)
+    badge.add_theme_font_size_override("font_size", 13)
+    badge.add_theme_color_override("font_color", SaveManager.get_tier_color(tier_id))
+    parent.add_child(badge)
