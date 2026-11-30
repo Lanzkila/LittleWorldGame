@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **fix: detect build trigger across the full push range** ([25f3dae](https://github.com/Lanzkila/LittleWorldGame/commit/25f3dae5be2419f6f6fed5d55c2f6d9535e743e5)) — By **Lanz Magick**
+  - ✏️ Updated: .github/workflows/android.yml
+
 - **docs: record changelog and channel build triggers** ([c480812](https://github.com/Lanzkila/LittleWorldGame/commit/c480812c63d9ca7f2d4b7e9930e4c0c251eb593c)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
 
@@ -68,9 +71,6 @@
 
 - **docs: record Little World logo and intro artwork** ([d414977](https://github.com/Lanzkila/LittleWorldGame/commit/d41497730544b12f82735221bf64d790b81d8ab8)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
-
-- **ci: update Android workflow actions to current runtimes** ([edf0247](https://github.com/Lanzkila/LittleWorldGame/commit/edf024721b8eef5e321006fb4df0cd6a0e4083c4)) — By **Lanz Magick**
-  - ✏️ Updated: .github/workflows/android.yml
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
