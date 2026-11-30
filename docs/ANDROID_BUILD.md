@@ -65,9 +65,18 @@ There are two ways to start the same workflow:
   - **Publish Release** — when disabled, the workflow still builds, verifies and uploads the signed APK artifact to Actions, but skips creating/updating the GitHub Release.
   - **Release Channel** — choose **Stable** or **Pre-release**. The choice must match `builtsrc/version.kt`: Stable requires `CHANNEL = "stable"` and `BUILD = 0`; Pre-release requires `CHANNEL = "dev"`, `"beta"` or `"rc"`. A mismatch stops the run before keystore preparation and APK build.
   - **Run Title** — optional custom title shown in the GitHub Actions run list only.
-- Change `.github/triggers/android-build.trigger` and push that commit to `main`. Push-triggered runs follow the Kotlin version channel and publish the matching GitHub Release automatically.
+- Commit one of the build trigger files to `main`:
+  - `.github/triggers/prerelease.trigger` — use for `CHANNEL = "dev"`, `"beta"` or `"rc"` with a positive `BUILD`.
+  - `.github/triggers/release.trigger` — use only for `CHANNEL = "stable"` and `BUILD = 0`.
+  - `.github/triggers/android-build.trigger` — generic trigger that follows the channel already declared in `builtsrc/version.kt`.
+  
+  A trigger-file commit automatically validates, builds, signs, verifies, uploads the Actions artifact and publishes the matching GitHub Release. Do not change Stable and Pre-release trigger files in the same push. The explicit trigger selected must match the version source or the run stops before keystore preparation.
 
 The workflow installs Godot 4.7.2 stable and matching Android export templates, configures the Android SDK, installs the pinned Ruby/Fastlane bundle, checks the already-committed synchronized version, validates the Godot project, exports a signed APK, verifies package/version/signature and creates SHA-256 checksums. It does not silently rewrite repository version files during a build.
+
+## Automatic changelog
+
+The separate [Little World Auto Changelog workflow](../.github/workflows/auto-changelog.yml) refreshes the recent commit history in the root [CHANGELOG.md](../CHANGELOG.md) after project changes are pushed to `main`. It groups recent commits by Malaysia date/time and records each commit's changed files. Changelog-only commits and build-trigger-only commits are ignored, and this workflow does not build or publish APKs.
 
 The current export preset builds one APK containing **ARM64-v8a and ARMv7** support. Its package ID is `com.lanzkila.littleworld`. Keep this package ID and the release keystore stable after distributing a public APK; changing either can prevent in-place updates.
 
