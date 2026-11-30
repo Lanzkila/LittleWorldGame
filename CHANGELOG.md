@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **Document both nature and animated animal fetch scripts** ([84a4bc9](https://github.com/Lanzkila/LittleWorldGame/commit/84a4bc9f004af63efc805a2ec645933eea73a4a6)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
+- **Track animated animal asset pass and remaining art tasks** ([c0bc30c](https://github.com/Lanzkila/LittleWorldGame/commit/c0bc30c195c47c9ac7592749e88f86291e955fd8)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
 - **Add rigged animated animal integration test coverage** ([14d61ab](https://github.com/Lanzkila/LittleWorldGame/commit/14d61ab8ac0fdcdb3481bfb980e19590bf051876)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
 
@@ -47,12 +53,6 @@
 
 - **Record verified dev12 Godot import and signed APK build** ([863b1cb](https://github.com/Lanzkila/LittleWorldGame/commit/863b1cb9f04428a143d761318f73787d8e808c8b)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.12.md
-
-- **Synchronize Godot config version to dev12** ([7835cd2](https://github.com/Lanzkila/LittleWorldGame/commit/7835cd26cf69d96cbcd38b27e3c1b2a8e2685c9a)) — By **Lanz Magick**
-  - ✏️ Updated: project.godot
-
-- **Add stylized 3D world and Android dev12 test coverage** ([1068729](https://github.com/Lanzkila/LittleWorldGame/commit/1068729d54f4d97cee358ce15720893db5c8487d)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
