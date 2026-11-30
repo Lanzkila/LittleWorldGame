@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **feat(garden): polish raised beds and flowering crop visuals** ([9eda9ce](https://github.com/Lanzkila/LittleWorldGame/commit/9eda9cea8399dbe374790eeb20e72480c7233722)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/garden_plot.gd
+
 - **feat(world): enrich island palette, foliage and cottage details** ([911650e](https://github.com/Lanzkila/LittleWorldGame/commit/911650e991c5b70d22ec12e6e94cd4351c663473)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
@@ -50,9 +53,6 @@
 
 - **chore(version): sync Godot project to dev16** ([4191b30](https://github.com/Lanzkila/LittleWorldGame/commit/4191b30564de42687c8dda88371c1fb61d80c592)) — By **Lanz Magick**
   - ✏️ Updated: project.godot
-
-- **chore(version): bump Little World to 0.1.0-dev.16** ([f504ad6](https://github.com/Lanzkila/LittleWorldGame/commit/f504ad64f19e223ca715861256bc5797d38041c6)) — By **Lanz Magick**
-  - ✏️ Updated: builtsrc/version.kt
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
