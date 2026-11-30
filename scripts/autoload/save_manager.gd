@@ -157,7 +157,7 @@ func _load_catalogs() -> void:
             if value is Dictionary:
                 var achievement_id := str(value.get("id", ""))
                 if not achievement_id.is_empty():
-                    _achievement_definitions[achievement_id] = value.duplicate(true))
+                    _achievement_definitions[achievement_id] = value.duplicate(true)
 
 func _read_json_catalog(path: String) -> Dictionary:
     if not FileAccess.file_exists(path):
