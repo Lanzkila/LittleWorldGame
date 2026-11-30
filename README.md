@@ -6,7 +6,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 
 - **First target:** Android, with the project structured for a later Windows/PC build.
 - **Engine:** Godot 4.x.
-- **Current development version:** `0.1.0-dev.8` (source prototype; runtime validation pending).
+- **Current development version:** `0.1.0-dev.9` (source prototype; runtime validation pending).
 - **World plan:** Build and stabilize one large island first. Additional islands are a later expansion, not part of the first milestone. A distant, locked Island 02 landmark is visible from the main island but cannot be reached.
 - **Play style:** Single-player, exploration, gentle quests, collecting, gardening, crafting, decorating and caring for animals.
 - **Player:** Create and customize your own character.
@@ -20,12 +20,15 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 2. Import this repository by selecting its `project.godot` file.
 3. Press **F6** to run the current scene, or **F5** to run the project.
 
-The current scene is an early blockout prototype with a sandy shoreline, grassy center, solid trees and rocks, a path to the starter cabin and four interactive garden plots. The island, animal and crop visuals use generated 3D shapes, not final art assets.
+The current scene is an early blockout prototype with a sandy shoreline, grassy center, solid trees and rocks, a path to the starter cabin and four interactive garden plots. Mira and Kai are stationary friendly NPCs who offer optional island quests. The island, animal and crop visuals use generated 3D shapes, not final art assets.
 
 ## Prototype controls
 
 - **PC:** WASD to move, E to interact, Esc to pause.
-- **Pause menu:** Character Creator, My Animals, Garden & Inventory, Inventory, Store and Settings.
+- **Pause menu:** Character Creator, My Animals, Garden & Inventory, Inventory, Store, Quest Journal, Achievements and Settings.
+- **NPCs:** Approach Mira by the garden or Kai near the exploration area and press E (or Interact on mobile) to talk and start an optional quest.
+- **Quests:** Complete objectives such as harvesting, crafting, discovering wildlife and adopting a companion. Quest progress and one-time rewards are saved locally; there are no daily deadlines.
+- **Achievements:** Milestones track your first harvest, gardening, wildlife discoveries, adopting a companion and crafting.
 - **Garden:** Choose a seed in Garden & Inventory, approach an empty plot and press E (or Interact on mobile) to plant. Water a crop twice, then harvest it.
 - **Crafting:** Harvest two carrots and two tomatoes to craft a Veggie Basket from Garden & Inventory.
 - **Inventory:** Browse owned wardrobe, furniture, tools, seeds, produce, crafted items, supplies and animals.
@@ -38,14 +41,14 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 
 - `scenes/` — Godot scenes.
 - `scripts/` — gameplay and UI scripts.
-- `data/catalogs/` — starter data definitions for wardrobe, animals, plants, recipes, items and the Store.
+- `data/catalogs/` — starter data definitions for wardrobe, animals, plants, recipes, items, quests, achievements and the Store.
 - `docs/` — design, architecture and roadmap.
 - `release notes/` — project change history.
 
 ## Current status
 
-Early development. The project includes the first island blockout, local character creator, companion and wildlife prototype, four locally saved garden plots, a first crafting recipe, a category-filtered inventory and an offline Store. Seed, produce, crafted-item counts, ownership and balances are stored locally. Coin is earned from harvesting and Diamond from first-time wildlife discoveries. Island 02 remains a distant locked visual preview only.
+Early development. The project includes the first island blockout, local character creator, companion and wildlife prototype, four locally saved garden plots, a first crafting recipe, category-filtered inventory, offline Store, two friendly NPCs, optional quests and persistent achievements. Quest progress, achievement unlocks, inventory, balances and world progress are stored locally. Island 02 remains a distant locked visual preview only.
 
-The project has **not yet been opened or run in the Godot editor** in the current development environment. Runtime parsing, Android device testing and APK export are still pending. Crop, animal and item previews remain procedural or colour-based placeholders; character equipment visuals and furniture placement are future work.
+The project has **not yet been opened or run in the Godot editor** in the current development environment. Runtime parsing, Android device testing and APK export are still pending. NPCs, crop and animal models remain procedural placeholders; dialogue is linear, and NPC schedules, character equipment visuals and furniture placement are future work.
 
 See [the roadmap](docs/ROADMAP.md) for the current development order.
