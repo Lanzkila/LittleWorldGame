@@ -99,12 +99,12 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           EOF
 
-      - name: Synchronize version and validate release notes
+      - name: Validate committed version and release notes
         id: version
         shell: bash
         run: |
           set -euo pipefail
-          ruby scripts/build/version.rb --sync --github-output "$GITHUB_OUTPUT"
+          ruby scripts/build/version.rb --check --github-output "$GITHUB_OUTPUT"
           VERSION="$(ruby scripts/build/version.rb --print)"
           NOTES="release notes/${VERSION}.md"
 
