@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Record final dev13 strict artifact-only validation** ([9a0f23c](https://github.com/Lanzkila/LittleWorldGame/commit/9a0f23c3ec557ad3c166dcab94457d3704c5a5cb)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
 - **Record successful dev13 GLB, GDScript and signed APK validations** ([f00baab](https://github.com/Lanzkila/LittleWorldGame/commit/f00baabfb83db60e5164fe6b258ba6c97d5c2c75)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
 
@@ -50,9 +53,6 @@
 
 - **Fix Godot parser errors revealed by dev13 validation** ([6fa1c09](https://github.com/Lanzkila/LittleWorldGame/commit/6fa1c098bfe3cd196de7874a7d5ab61ccd707b7d)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
-
-- **Fix Godot parser errors revealed by dev13 validation** ([15c92c6](https://github.com/Lanzkila/LittleWorldGame/commit/15c92c6909473977dad3ba95c4bcb499272a0445)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/ui/hud.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
