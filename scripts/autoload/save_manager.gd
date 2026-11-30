@@ -397,7 +397,7 @@ func adopt_animal(species_id: String, default_name: String) -> Dictionary:
     if companions.size() >= MAX_COMPANIONS:
         return {}
 
-    var next_id := max(1, int(animal_data.get("next_companion_id", 1)))
+    var next_id: int = maxi(1, int(animal_data.get("next_companion_id", 1)))
     var record: Dictionary = {
         "id": "companion_%03d" % next_id,
         "species_id": species_id,
@@ -664,7 +664,7 @@ func water_garden_plot(plot_id: String) -> bool:
         return false
 
     var water_count := int(state.get("water_count", 0))
-    var required_waterings := max(1, int(definition.get("waterings_to_harvest", 2)))
+    var required_waterings: int = maxi(1, int(definition.get("waterings_to_harvest", 2)))
     if water_count >= required_waterings:
         return false
 
@@ -689,7 +689,7 @@ func harvest_garden_plot(plot_id: String) -> int:
         return 0
 
     var produce_id := str(definition.get("produce_id", crop_id))
-    var amount := max(1, int(definition.get("produce_yield", 1)))
+    var amount: int = maxi(1, int(definition.get("produce_yield", 1)))
     var inventory: Dictionary = data.get("inventory", {})
     var produce: Dictionary = inventory.get("produce", {})
     produce[produce_id] = int(produce.get(produce_id, 0)) + amount
@@ -702,7 +702,7 @@ func harvest_garden_plot(plot_id: String) -> int:
     garden["plots"] = plots
     data["garden"] = garden
     var wallet: Dictionary = data.get("wallet", {})
-    var coin_reward := amount * 2
+    var coin_reward: int = amount * 2
     wallet["coin"] = int(wallet.get("coin", 0)) + coin_reward
     data["wallet"] = wallet
     save_game()
@@ -723,7 +723,7 @@ func get_recipe_craftable_count(recipe_id: String) -> int:
     var produce := get_produce_counts()
     var craftable := 2147483647
     for item_id in ingredients:
-        var needed := max(1, int(ingredients[item_id]))
+        var needed: int = maxi(1, int(ingredients[item_id]))
         var available := int(produce.get(item_id, 0))
         craftable = min(craftable, floori(float(available) / float(needed)))
     if craftable == 2147483647:
@@ -742,7 +742,7 @@ func craft_item(recipe_id: String) -> bool:
         produce[item_id] = int(produce.get(item_id, 0)) - max(1, int(ingredients[item_id]))
 
     var output_id := str(recipe.get("output_id", ""))
-    var output_quantity := max(1, int(recipe.get("output_quantity", 1)))
+    var output_quantity: int = maxi(1, int(recipe.get("output_quantity", 1)))
     if output_id.is_empty():
         return false
 
@@ -829,15 +829,15 @@ func record_game_event(event_id: String, target_id: String = "", amount: int = 1
         if str(state.get("status", "available")) != "active":
             continue
 
-        var target_count := max(1, int(definition.get("target_count", 1)))
-        var progress := min(target_count, int(state.get("progress", 0)) + amount)
+        var target_count: int = maxi(1, int(definition.get("target_count", 1)))
+        var progress: int = mini(target_count, int(state.get("progress", 0)) + amount)
         state["progress"] = progress
 
         if progress >= target_count:
             state["status"] = "completed"
             var reward: Dictionary = definition.get("reward", {})
             var currency := str(reward.get("currency", ""))
-            var reward_amount := max(0, int(reward.get("amount", 0)))
+            var reward_amount: int = maxi(0, int(reward.get("amount", 0)))
             if reward_amount > 0 and (currency == "coin" or currency == "diamond"):
                 var wallet: Dictionary = data.get("wallet", {})
                 wallet[currency] = int(wallet.get(currency, 0)) + reward_amount
@@ -880,8 +880,8 @@ func record_game_event(event_id: String, target_id: String = "", amount: int = 1
         if not achievement_target.is_empty() and achievement_target != target_id:
             continue
 
-        var achievement_target_count := max(1, int(achievement_definition.get("target_count", 1)))
-        var achievement_value := min(
+        var achievement_target_count: int = maxi(1, int(achievement_definition.get("target_count", 1)))
+        var achievement_value: int = mini(
             achievement_target_count,
             int(achievement_progress.get(achievement_id, 0)) + amount
         )
@@ -1022,7 +1022,7 @@ func purchase_store_item(item_id: String) -> bool:
 
     var count_source := str(definition.get("count_source", ""))
     var stackable := bool(store_item.get("stackable", definition.get("stackable", false)))
-    var quantity := max(1, int(store_item.get("quantity", 1)))
+    var quantity: int = maxi(1, int(store_item.get("quantity", 1)))
     if not stackable and _get_inventory_item_count(target_item_id, count_source) > 0:
         return false
 
