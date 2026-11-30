@@ -21,7 +21,19 @@ platform :android do
     animal_assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_quaternius_animals.sh")
     sh("bash #{Shellwords.escape(nature_assets_script)}")
     sh("bash #{Shellwords.escape(animal_assets_script)}")
-    sh(godot_project_command("--headless --editor --quit"))
+
+    godot_log_dir = File.join(PROJECT_ROOT, "build", "validation")
+    godot_log = File.join(godot_log_dir, "godot-import.log")
+    sh("mkdir -p #{Shellwords.escape(godot_log_dir)}")
+    sh("#{godot_project_command("--headless --editor --quit")} > #{Shellwords.escape(godot_log)} 2>&1")
+    godot_output = File.read(godot_log)
+    UI.message(godot_output)
+    script_errors = godot_output.lines.grep(/SCRIPT ERROR:|Parse Error:|ERROR: Failed to load (script|resource)|ERROR: Failed to create an autoload/)
+    UI.user_error!("Godot reported script/resource load errors during headless import:
+#{script_errors.join}") unless script_errors.empty?
+
+    animal_smoke_test = File.join(PROJECT_ROOT, "scripts", "tests", "animal_asset_smoke_test.gd")
+    sh(godot_project_command("--headless --script #{Shellwords.escape(animal_smoke_test)}"))
   end
 
   desc "Build a signed Android APK with the configured Godot export preset"
