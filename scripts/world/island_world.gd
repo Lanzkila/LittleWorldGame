@@ -4,6 +4,7 @@ const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const HUD_SCENE: PackedScene = preload("res://scenes/ui/hud.tscn")
 const INTERACTABLE_SCRIPT: Script = preload("res://scripts/world/interactable.gd")
 const GARDEN_PLOT_SCRIPT: Script = preload("res://scripts/world/garden_plot.gd")
+const NPC_AGENT_SCRIPT: Script = preload("res://scripts/world/npc_agent.gd")
 const ANIMAL_SCENE: PackedScene = preload("res://scenes/animals/animal.tscn")
 const ISLAND_02_PREVIEW_SCENE: PackedScene = preload("res://scenes/world/island_02_preview.tscn")
 const ISLAND_RADIUS: float = 32.0
@@ -15,6 +16,7 @@ func _ready() -> void:
     _create_scenery()
     _create_path_to_home()
     _create_starter_garden()
+    _spawn_npcs()
     _add_locked_island_preview()
 
     var player := PLAYER_SCENE.instantiate() as CharacterBody3D
@@ -29,6 +31,51 @@ func _ready() -> void:
     add_child(hud)
     if hud.has_method("set_player"):
         hud.set_player(player)
+
+
+func _spawn_npcs() -> void:
+    _spawn_npc(
+        "mira",
+        "Mira",
+        "Hello, neighbour! I look after the island garden. Would you help me grow a little harvest?",
+        ["mira_first_harvest", "mira_veggie_basket"],
+        Vector3(15.0, 0.05, -2.0),
+        Color(0.28, 0.62, 0.55),
+        Color(0.30, 0.19, 0.12),
+        Color(0.88, 0.67, 0.52)
+    )
+    _spawn_npc(
+        "kai",
+        "Kai",
+        "Hi there! I love exploring the island and learning about its wildlife. Want to join me?",
+        ["kai_wildlife_walk", "kai_new_friend"],
+        Vector3(2.0, 0.05, -13.0),
+        Color(0.34, 0.48, 0.78),
+        Color(0.16, 0.13, 0.11),
+        Color(0.70, 0.48, 0.34)
+    )
+
+func _spawn_npc(
+    npc_id: String,
+    npc_name: String,
+    npc_greeting: String,
+    quest_list: Array,
+    spawn_position: Vector3,
+    shirt: Color,
+    hair: Color,
+    skin: Color
+) -> void:
+    var npc := Area3D.new()
+    npc.set_script(NPC_AGENT_SCRIPT)
+    npc.set("npc_id", npc_id)
+    npc.set("display_name", npc_name)
+    npc.set("greeting", npc_greeting)
+    npc.set("quest_ids", quest_list)
+    npc.set("shirt_color", shirt)
+    npc.set("hair_color", hair)
+    npc.set("skin_color", skin)
+    npc.position = spawn_position
+    add_child(npc)
 
 func _spawn_animals(player: Node3D) -> void:
     var saved_companions: Array = SaveManager.get_companions()
