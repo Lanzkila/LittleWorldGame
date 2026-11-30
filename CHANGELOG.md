@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **docs(readme): prepare dev14 release instructions and status** ([8dd909f](https://github.com/Lanzkila/LittleWorldGame/commit/8dd909faf2a20a95ea5badefa4e4fdb66780ef12)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
+- **chore(version): sync Android export preset to dev14** ([91c93fd](https://github.com/Lanzkila/LittleWorldGame/commit/91c93fd051eb3eb3483f3344f94991b01047604e)) — By **Lanz Magick**
+  - ✏️ Updated: export_presets.cfg
+
+- **chore(version): sync Godot project to dev14** ([c5bc150](https://github.com/Lanzkila/LittleWorldGame/commit/c5bc150d04c977d3e4f7fedb8ccecd00cee83f9c)) — By **Lanz Magick**
+  - ✏️ Updated: project.godot
+
 - **chore(version): bump Little World to 0.1.0-dev.14** ([1136825](https://github.com/Lanzkila/LittleWorldGame/commit/11368251ba6bdde4640147e1be423e9630f7b03c)) — By **Lanz Magick**
   - ✏️ Updated: builtsrc/version.kt
 
@@ -44,15 +53,6 @@
 
 - **Add all-script compile smoke test to dev13 validation checklist** ([b8dde36](https://github.com/Lanzkila/LittleWorldGame/commit/b8dde36a3191f5933221939bb71de3088e2dd477)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
-
-- **Compile every gameplay and UI GDScript in CI validation** ([7823589](https://github.com/Lanzkila/LittleWorldGame/commit/782358961cc10d3a84c3f83d7dd20f570061e0fe)) — By **Lanz Magick**
-  - ✏️ Updated: fastlane/Fastfile
-
-- **Add headless compiler smoke test for every gameplay and UI script** ([6df9538](https://github.com/Lanzkila/LittleWorldGame/commit/6df95385209ccf62c6e47ae3a3b2e03641bc4cd8)) — By **Lanz Magick**
-  - ➕ Added: scripts/tests/gdscript_compile_smoke_test.gd
-
-- **Fix remaining GDScript types and match imported animal animation names** ([e70c4d2](https://github.com/Lanzkila/LittleWorldGame/commit/e70c4d2498399dfc08d8b91ca26c1510844df5d5)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/animals/animal_agent.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
