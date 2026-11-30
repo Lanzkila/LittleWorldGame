@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **fix(test): parse numeric MultiMesh smoke metrics** ([a833aee](https://github.com/Lanzkila/LittleWorldGame/commit/a833aee25ef9d26786d59e0d0c904c491efd6d05)) — By **Lanz Magick**
+  - ✏️ Updated: fastlane/Fastfile
+
 - **test(world): report terrain collision creation in startup smoke log** ([7e8a450](https://github.com/Lanzkila/LittleWorldGame/commit/7e8a45089cba706c082e59293454280a609c70b6)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
@@ -49,9 +52,6 @@
   - ➕ Added: scripts/tests/world_perf_smoke_test.gd
 
 - **tune(world): balance terrain collision fidelity and mobile performance** ([a852746](https://github.com/Lanzkila/LittleWorldGame/commit/a852746897403efb811030c54d15aaf56f3fcf8d)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
-
-- **perf(world): batch static nature and reduce mobile physics load** ([79f9801](https://github.com/Lanzkila/LittleWorldGame/commit/79f98015838bb70e3c34b9c869fb6128728895b8)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
