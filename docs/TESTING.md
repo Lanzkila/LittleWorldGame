@@ -38,3 +38,18 @@ Use this checklist after opening the project in a compatible Godot 4 editor.
 
 ## Current limitation
 No item above is marked as device-tested until it has actually been run in Godot and checked on hardware. A source commit by itself is not runtime verification.
+
+
+## Character Creator
+- [ ] Open Pause and select Character Creator.
+- [ ] Change each skin tone and confirm the character updates.
+- [ ] Try all hairstyles and hair colours.
+- [ ] Try Casual, Overalls and Dress outfit styles.
+- [ ] Change top and bottom colours and choose each accessory.
+- [ ] Enter a display name and select Save name and finish.
+- [ ] Reopen Character Creator and confirm all choices are retained.
+- [ ] Close and relaunch the game and confirm the character appearance and name persist.
+- [ ] Open an older version 1 save and confirm it is migrated to version 2 without losing wallet, inventory or world fields.
+
+## Character Creator limitations
+The current avatar is made from primitive meshes for the first playable prototype. This test checks the customization logic, not final art quality or animation.

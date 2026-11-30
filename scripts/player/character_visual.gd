@@ -62,7 +62,7 @@ func apply_appearance(appearance: Dictionary) -> void:
 
     _build_hair(str(appearance.get("hair_style", "short")), hair_color)
     _build_accessory(str(appearance.get("accessory", "none")), hair_color, top_color)
-    _apply_outfit_style(str(appearance.get("outfit", "casual")), bottom_color)
+    _apply_outfit_style(str(appearance.get("outfit", "casual")), bottom_color, top_color)
 
 func _build_base_character() -> void:
     var torso_mesh := CapsuleMesh.new()
@@ -164,7 +164,8 @@ func _build_hair(style: String, color: Color) -> void:
                 curl_mesh.height = 0.22
                 _add_part(_hair_root, "Curl", curl_mesh, point, color)
         "ponytail":
-            _add_hair_lock(color, 0.0)
+            _add_hair_lock(color, -0.27)
+            _add_hair_lock(color, 0.27)
             var tail_mesh := CapsuleMesh.new()
             tail_mesh.radius = 0.13
             tail_mesh.height = 0.62
@@ -222,7 +223,7 @@ func _build_accessory(accessory: String, hair_color: Color, clothing_color: Colo
         _:
             pass
 
-func _apply_outfit_style(style: String, bottom_color: Color) -> void:
+func _apply_outfit_style(style: String, bottom_color: Color, top_color: Color) -> void:
     var old_overlay := get_node_or_null("OutfitOverlay")
     if old_overlay != null:
         old_overlay.queue_free()
@@ -246,7 +247,7 @@ func _apply_outfit_style(style: String, bottom_color: Color) -> void:
         skirt_mesh.top_radius = 0.20
         skirt_mesh.bottom_radius = 0.43
         skirt_mesh.height = 0.55
-        _add_part(overlay, "DressSkirt", skirt_mesh, Vector3(0.0, 0.72, 0.0), Color(0.92, 0.48, 0.58))
+        _add_part(overlay, "DressSkirt", skirt_mesh, Vector3(0.0, 0.72, 0.0), top_color)
 
 func _set_part_color(part_name: String, color: Color) -> void:
     var part: MeshInstance3D = _parts.get(part_name)
