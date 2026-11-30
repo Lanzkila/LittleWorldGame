@@ -26,6 +26,7 @@ var _is_companion: bool = false
 var _companion_id: String = ""
 var _animation_clock: float = 0.0
 var _procedural_moving: bool = false
+var _body_rest_y: float = 0.0
 
 func setup_companion(owner: Node3D, record: Dictionary) -> void:
     owner_player = owner
@@ -42,6 +43,9 @@ func _ready() -> void:
     _origin = global_position
     _create_interaction_shape()
     _build_visual()
+    var fallback_body := _visual_root.get_node_or_null("Body") as MeshInstance3D
+    if is_instance_valid(fallback_body):
+        _body_rest_y = fallback_body.position.y
     if role == "companion" and not _is_companion:
         _choose_wander_target()
 
@@ -59,7 +63,7 @@ func _process(delta: float) -> void:
     var bob := absf(sin(_animation_clock * speed)) * (0.055 if _procedural_moving else 0.018)
     var body := _visual_root.get_node_or_null("Body") as MeshInstance3D
     if is_instance_valid(body):
-        body.position.y += bob * 0.18
+        body.position.y = _body_rest_y + bob * 0.18
     var head := _visual_root.get_node_or_null("Head") as MeshInstance3D
     if is_instance_valid(head):
         head.rotation.x = sin(_animation_clock * 1.4) * 0.035
