@@ -8,7 +8,15 @@ extends Area3D
 @export var hair_color: Color = Color(0.24, 0.17, 0.12)
 @export var skin_color: Color = Color(0.82, 0.61, 0.46)
 
+const GOBKIT_CHARACTER_ROOT: String = "res://assets/external/gobkit/characters/"
+const GOBKIT_NPC_MODELS: Dictionary = {
+    "mira": "FarmOwner",
+    "kai": "FarmHand"
+}
+
 var _visual_root: Node3D
+var _npc_animation_player: AnimationPlayer
+var _current_npc_animation: String = ""
 var _idle_clock: float = 0.0
 
 func _ready() -> void:
@@ -26,6 +34,9 @@ func _process(delta: float) -> void:
     _idle_clock += delta
     _visual_root.position.y = sin(_idle_clock * 1.7) * 0.022
     _visual_root.rotation.y = sin(_idle_clock * 0.75) * 0.035
+    if _npc_animation_player != null:
+        return
+
     var idle_sway := sin(_idle_clock * 1.9) * 0.055
     var left_arm := _visual_root.get_node_or_null("LeftArm") as MeshInstance3D
     var right_arm := _visual_root.get_node_or_null("RightArm") as MeshInstance3D
@@ -101,6 +112,85 @@ func _build_visual() -> void:
     _visual_root = visual
     add_child(visual)
 
+    if _build_animated_npc_model(visual):
+        _add_nameplate(visual)
+        return
+
+    _build_procedural_visual(visual)
+
+func _build_animated_npc_model(visual: Node3D) -> bool:
+    var model_name: String = str(GOBKIT_NPC_MODELS.get(npc_id, ""))
+    if model_name.is_empty():
+        return false
+
+    var model_path := GOBKIT_CHARACTER_ROOT + model_name + ".glb"
+    var packed_scene := ResourceLoader.load(model_path) as PackedScene
+    if packed_scene == null:
+        push_warning("Gobkit NPC model is missing or could not be imported: " + model_path)
+        return false
+
+    var model_instance := packed_scene.instantiate() as Node3D
+    if model_instance == null:
+        push_warning("Gobkit NPC root is not Node3D: " + model_path)
+        return false
+
+    var animation_player := _find_npc_animation_player(model_instance)
+    if animation_player == null or animation_player.get_animation_list().is_empty():
+        push_warning("Gobkit NPC has no usable AnimationPlayer clips: " + model_path)
+        model_instance.free()
+        return false
+
+    model_instance.name = "AnimatedNPCModel"
+    model_instance.scale = Vector3.ONE
+    # Little World's NPC artwork faces -Z; Gobkit character models are authored +Z.
+    model_instance.rotation.y = PI
+    visual.add_child(model_instance)
+
+    _npc_animation_player = animation_player
+    _play_npc_animation(["Idle"])
+    return true
+
+func _find_npc_animation_player(node: Node) -> AnimationPlayer:
+    if node is AnimationPlayer:
+        return node as AnimationPlayer
+    for child in node.get_children():
+        var found := _find_npc_animation_player(child)
+        if found != null:
+            return found
+    return null
+
+func _play_npc_animation(preferred_names: Array[String]) -> void:
+    if _npc_animation_player == null:
+        return
+    var available := _npc_animation_player.get_animation_list()
+    for preferred_name in preferred_names:
+        var expected := preferred_name.to_lower()
+        for clip_name in available:
+            var normalized := str(clip_name).to_lower()
+            var separator := maxi(normalized.rfind("|"), normalized.rfind("/"))
+            if separator >= 0:
+                normalized = normalized.substr(separator + 1)
+            if normalized == expected:
+                if _current_npc_animation != str(clip_name):
+                    _npc_animation_player.play(str(clip_name))
+                    _current_npc_animation = str(clip_name)
+                return
+
+func _add_nameplate(visual: Node3D) -> void:
+    var nameplate := Label3D.new()
+    nameplate.name = "Nameplate"
+    nameplate.text = display_name
+    nameplate.position = Vector3(0.0, 2.58, 0.0)
+    nameplate.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    nameplate.fixed_size = true
+    nameplate.font_size = 30
+    nameplate.pixel_size = 0.011
+    nameplate.modulate = Color(1.0, 0.98, 0.88)
+    nameplate.outline_size = 10
+    nameplate.outline_modulate = Color(0.08, 0.12, 0.12, 1.0)
+    visual.add_child(nameplate)
+
+func _build_procedural_visual(visual: Node3D) -> void:
     # Rounded proportions replace the old cuboid Roblox-like body and limbs.
     _add_capsule(visual, "Body", Vector3(0.0, 1.12, 0.0), 0.39, 1.04, shirt_color)
     _add_capsule(visual, "LeftArm", Vector3(-0.46, 1.05, 0.0), 0.15, 0.82, shirt_color, Vector3(0.0, 0.0, -0.22))
@@ -160,7 +250,6 @@ func _build_visual() -> void:
     nameplate.outline_size = 10
     nameplate.outline_modulate = Color(0.08, 0.12, 0.12, 1.0)
     visual.add_child(nameplate)
-
 func _add_capsule(
     parent: Node3D,
     part_name: String,
