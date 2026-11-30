@@ -29,6 +29,7 @@ on:
       - ".github/triggers/android-build.trigger"
       - ".github/triggers/release.trigger"
       - ".github/triggers/prerelease.trigger"
+      - ".github/triggers/android-test.trigger"
 
 permissions:
   contents: write
@@ -178,17 +179,27 @@ jobs:
             STABLE_TRIGGER=false
             PRERELEASE_TRIGGER=false
             GENERIC_TRIGGER=false
+            TEST_TRIGGER=false
 
             grep -Fxq ".github/triggers/release.trigger" <<< "$CHANGED_FILES" && STABLE_TRIGGER=true || true
             grep -Fxq ".github/triggers/prerelease.trigger" <<< "$CHANGED_FILES" && PRERELEASE_TRIGGER=true || true
             grep -Fxq ".github/triggers/android-build.trigger" <<< "$CHANGED_FILES" && GENERIC_TRIGGER=true || true
+            grep -Fxq ".github/triggers/android-test.trigger" <<< "$CHANGED_FILES" && TEST_TRIGGER=true || true
 
             if [[ "$STABLE_TRIGGER" == "true" && "$PRERELEASE_TRIGGER" == "true" ]]; then
               echo "::error::Stable and Pre-release trigger files cannot be changed in the same push."
               exit 1
             fi
 
-            if [[ "$STABLE_TRIGGER" == "true" ]]; then
+            if [[ "$TEST_TRIGGER" == "true" && ( "$STABLE_TRIGGER" == "true" || "$PRERELEASE_TRIGGER" == "true" || "$GENERIC_TRIGGER" == "true" ) ]]; then
+              echo "::error::The artifact-only test trigger cannot be combined with a release trigger."
+              exit 1
+            fi
+
+            if [[ "$TEST_TRIGGER" == "true" ]]; then
+              SELECTED_PRERELEASE="$SOURCE_PRERELEASE"
+              PUBLISH_RELEASE=false
+            elif [[ "$STABLE_TRIGGER" == "true" ]]; then
               SELECTED_PRERELEASE=false
             elif [[ "$PRERELEASE_TRIGGER" == "true" ]]; then
               SELECTED_PRERELEASE=true
