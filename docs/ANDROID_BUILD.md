@@ -64,7 +64,7 @@ There are two ways to start the same workflow:
 - Open **Actions → Little World Android Build → Run workflow**.
 - Change `.github/triggers/android-build.trigger` and push that commit to `main`.
 
-The workflow installs Godot 4.7.2 stable and matching Android export templates, configures the Android SDK, installs the pinned Ruby/Fastlane bundle, synchronizes and checks the version, validates the Godot project, exports a signed APK, verifies package/version/signature and creates SHA-256 checksums.
+The workflow installs Godot 4.7.2 stable and matching Android export templates, configures the Android SDK, installs the pinned Ruby/Fastlane bundle, checks the already-committed synchronized version, validates the Godot project, exports a signed APK, verifies package/version/signature and creates SHA-256 checksums. It does not silently rewrite repository version files during a build.
 
 The current export preset builds one APK containing **ARM64-v8a and ARMv7** support. Its package ID is `com.lanzkila.littleworld`. Keep this package ID and the release keystore stable after distributing a public APK; changing either can prevent in-place updates.
 
