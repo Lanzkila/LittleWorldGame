@@ -20,6 +20,20 @@ Use this checklist after opening the project in a compatible Godot 4 editor.
 - [ ] Confirm there are no script parse errors or missing resources.
 - [ ] Run the main scene and confirm the island, player and HUD appear.
 
+## Stylized 3D environment — dev.12
+- [ ] Confirm the fetched asset script creates the local external cache and verifies every file hash.
+- [ ] Confirm Godot imports the GLTF trees, bushes, ferns, flower groups, grass, mushrooms, rocks and path pieces without missing textures or materials.
+- [ ] View the island from the default camera and verify that the grass surface renders from above with no holes or inverted faces.
+- [ ] Confirm the sand shoreline, grass edge and island silhouette look organic rather than like stacked flat cylinders.
+- [ ] Walk through the trees, rocks, cabin and path; confirm collisions remain usable and do not snag the player.
+- [ ] Confirm trees use visibly varied silhouettes and there are no large obvious gaps in the forest/ground cover.
+- [ ] Confirm flowers, bushes, ferns, grass and mushrooms rest on the ground rather than floating or being buried.
+- [ ] Confirm water has subtle moving ripples without distracting flicker or shader artifacts.
+- [ ] Confirm sunlight, shadows, colours and distance fog remain readable on a phone screen.
+- [ ] Confirm the cabin roof, porch, door and windows align correctly from the normal play camera.
+- [ ] Inspect Island 02 from the main island and confirm the distant organic landform and trees look coherent.
+- [ ] Check frame rate, heat and memory on a modest Android device after the new models are imported.
+
 ## Island movement
 - [ ] Move in all four directions with WASD.
 - [ ] Confirm the player stops at tree trunks, rocks and the cabin.
@@ -127,7 +141,7 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Load a dev.8/schema-5 save and confirm prior character, wallet, animal, garden, inventory and Store progress remains after schema-6 migration.
 
 ## Known prototype limitations
-NPCs are stationary and use procedural low-poly placeholders. Dialogue is short and linear; there are no schedules, voice acting or relationship systems. Quests are one-time local objectives, not daily challenges. Achievement and quest feedback is text-based. Godot editor/runtime and Android device testing are still pending.
+NPCs use rounded procedural first-pass avatars and simple idle motion; they are not yet final rigged character models. Animal meshes also remain provisional. Dialogue is short and linear; there are no schedules, voice acting or relationship systems. Quests are one-time local objectives, not daily challenges. Achievement and quest feedback is text-based. The new stylized environment still needs a clean Godot import, visual play-through and Android performance testing.
 
 
 ## Collection tiers — dev.10
@@ -146,11 +160,12 @@ NPCs are stationary and use procedural low-poly placeholders. Dialogue is short 
 These are manual Godot/runtime checks. They are not marked complete by editing catalog files alone.
 
 
-## Android CI and release pipeline — dev.11
+## Android CI and release pipeline — dev.12
 
 - [x] Run the first signed Android build in GitHub Actions: Godot headless validation, APK export, package/version/signature verification and SHA-256 checksum passed in [run 46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960).
 - [x] Upload and download the resulting Actions artifact; its APK checksum matches the embedded `SHA256SUMS.txt` file.
-- [ ] Re-run the artifact-only trigger after the release-flag guard fix and confirm it does not create/update a GitHub Release. The first test-trigger run exposed an override bug and unexpectedly published `v0.1.0-dev.11`.
+- [x] Fix the artifact-only trigger override bug with a hard guard that rejects any test-trigger run that could publish a GitHub Release.
+- [ ] Run the dev.12 artifact-only trigger and confirm the pinned environment models download, hash verification passes, Godot imports all resources, the signed APK builds and no GitHub Release is created/updated.
 - [ ] Run `ruby scripts/build/version.rb --check` and confirm the Kotlin version source matches `project.godot`, `export_presets.cfg` and README.
 - [ ] Run `bundle exec fastlane android validate` and confirm Godot imports the project without parser or resource errors.
 - [ ] Open **Actions → Little World Android Build → Run workflow** and confirm the form shows Publish Release, Release Channel and optional Run Title.
