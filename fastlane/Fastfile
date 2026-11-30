@@ -18,9 +18,9 @@ platform :android do
   lane :validate do
     sh(version_command("--check"))
     nature_assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_quaternius_nature.sh")
-    animal_assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_quaternius_animals.sh")
+    gobkit_assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_gobkit_assets.sh")
     sh("bash #{Shellwords.escape(nature_assets_script)}")
-    sh("bash #{Shellwords.escape(animal_assets_script)}")
+    sh("bash #{Shellwords.escape(gobkit_assets_script)}")
 
     godot_log_dir = File.join(PROJECT_ROOT, "build", "validation")
     godot_log = File.join(godot_log_dir, "godot-import.log")
