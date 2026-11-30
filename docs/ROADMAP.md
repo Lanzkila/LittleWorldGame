@@ -58,7 +58,10 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 - [x] Add a My Animals pause-menu screen with rename and care-status overview.
 - [x] Assign collection tiers to every animal species and display them in My Animals and the animal collection.
 - [ ] Validate animal collisions, wandering, adoption and save restoration in Godot.
-- [ ] Improve animal meshes, add idle/walk animations and richer habitat behaviour.
+- [x] Replace the deer, fox and dog procedural meshes with pinned Quaternius rigged GLB models and select idle/locomotion animations at runtime.
+- [ ] Replace remaining cat, rabbit, chicken, squirrel and butterfly placeholders with cohesive final models.
+- [ ] Verify animal animation clip names, scale, facing, collisions and performance in the Android build.
+- [ ] Add richer habitat behaviour and species-specific interactions.
 
 ## Phase 4 — Farming and crafting
 
@@ -108,7 +111,8 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 
 - [x] Add first-pass Little World logo artwork, a Press to Play splash screen and a main menu with New Game, Continue, Settings and Exit.
 - [x] Set the cozy stylized 3D art direction and integrate a hash-pinned CC0 nature-model subset.
-- [ ] Finish rigged player/NPC models, final animal art and full character/animal animation sets.
+- [ ] Finish rigged humanoid player/NPC models and full character animation sets.
+- [ ] Finish final models for remaining cat, rabbit, chicken, squirrel and butterfly species.
 - [ ] Review the new island art on Android and adjust model density, texture memory and frame time.
 - [ ] Accessibility, localization and audio settings.
 - [ ] Save migration and backup/export checks.
@@ -116,6 +120,7 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 - [x] Add the versioned Android export preset, two-secret keystore workflow, Fastlane lanes and Ruby/Kotlin version synchronization.
 - [x] Run the first GitHub Actions Android build and verify its APK artifact/signature.
 - [x] Re-run the stylized-art dev.12 build, verify the pinned assets and APK signature, and confirm artifact-only publishing does not create a GitHub Release.
+- [ ] Build dev.13 with the new rigged deer, fox and Shiba Inu GLBs; verify import, animation availability, APK signature and artifact-only publishing.
 - [ ] Install and test the signed APK on a real Android device.
 - [ ] Windows/PC export validation.
 
