@@ -11,22 +11,23 @@
 
 The game is split into local modules:
 
-- **World:** island scene, environment, areas and world props.
+- **World:** island scene, environment, NPCs, areas and world props.
 - **Player:** movement, appearance and character state.
 - **Animals:** wildlife, companions, needs and habitat behaviours.
 - **Farming:** interactive plots, seed selection, crop growth, watering and harvest.
 - **Items:** data-driven definitions for clothing, furniture, seeds, tools, supplies, produce and crafted goods.
 - **Inventory and Store:** owned-item views, category filters, prices, purchase confirmation and ownership validation.
 - **Economy:** local Coin and Diamond balance changes and activity rewards.
+- **Quests and Achievements:** data-defined optional tasks and milestone progress based on in-game events.
 - **SaveManager:** versioned local save data in `user://little_world_save.json`.
 
-Gameplay systems should not call a remote API. Content definitions should be data-driven so adding an item does not require rewriting the Store.
+Gameplay systems should not call a remote API. Content definitions should be data-driven so adding an item, quest or achievement does not require rewriting its UI.
 
 ## Local save rules
 
 The save is stored in the app's user-data directory. The save format includes a schema version so future updates can migrate old saves safely.
 
-SaveManager persists character appearance and name, wallet balances, companion records, wildlife discoveries, animal-care supplies, seed/produce/crafted-item counts, garden plot states, selected seed, owned wardrobe items, furniture and tools. Schema version 5 adds the item-category support while retaining existing profile, character, wallet, animal, supply, garden, world and settings fields. Older saves receive missing defaults instead of being replaced wholesale.
+SaveManager persists character appearance and name, wallet balances, companion records, wildlife discoveries, animal-care supplies, seed/produce/crafted-item counts, garden plot states, selected seed, owned wardrobe items, furniture, tools, quest states, achievement progress and unlocked achievements. Schema version 6 adds quest and achievement data while retaining earlier profile, character, wallet, animal, supply, garden, inventory, world and settings fields. Older saves receive missing defaults instead of being replaced wholesale.
 
 Coin rewards are local: harvesting adds two Coins for each produce unit collected. A first-time wildlife discovery adds one Diamond. Repeated observations do not grant repeat Diamond rewards. Store purchases subtract the listed earned currency and add the owned item or stack quantity in the same local transaction.
 
@@ -44,8 +45,10 @@ Catalog files live in `data/catalogs/`:
 - `store.json`
 - `recipes.json`
 - `items.json`
+- `quests.json`
+- `achievements.json`
 
-`items.json` defines display names, categories, preview colours, descriptions and the save-data source used to count owned items. `store.json` lists fixed, local Store offers with stable offer IDs, target item IDs, currency, price and quantity. The Store does not use random offers, network services or real-money purchases.
+`items.json` defines display names, categories, preview colours, descriptions and the save-data source used to count owned items. `store.json` lists fixed, local Store offers with stable offer IDs, target item IDs, currency, price and quantity. Quest definitions declare their source event, optional target ID, objective count and one-time reward. Achievement definitions declare a source event and unlock threshold. The Store does not use random offers, network services or real-money purchases.
 
 ## Future island expansion
 
@@ -83,6 +86,8 @@ Plant definitions in `plants.json` map crop IDs to seed IDs, produce IDs, harves
 
 Harvested produce and crafted goods are kept in local inventory dictionaries. `recipes.json` provides the first recipe, Veggie Basket, and crafting validates all ingredient counts before consuming them. Harvesting also grants two Coins per produce unit. SaveManager schema version 4 introduced garden data and preserves older progress.
 
+Crop visuals are low-poly meshes generated at runtime. Final models, animations, more recipes and a complete inventory grid remain future work.
+
 ## Inventory and Store
 
 The pause menu exposes Inventory and Store separately from Garden & Inventory. Inventory builds a category-filtered grid from the item catalog and local ownership data. Preview swatches are generated from catalog colours; no remote image requests are required.
@@ -92,3 +97,13 @@ Inventory categories include Wardrobe, Furniture, Tools, Seeds, Produce, Crafted
 Store offers are loaded from the local `store.json` catalog. Every purchase requires a separate confirmation screen. SaveManager validates the offer ID, target item definition, currency, price, available balance and duplicate ownership before subtracting currency and granting the item. Stackable seed and supply bundles add their listed quantity. Schema version 5 adds the tools inventory section and keeps older saves intact.
 
 The current inventory uses text and colour swatches rather than final item artwork. Drag-and-drop, character equipment visuals, furniture placement in the 3D world and more Store items remain future work.
+
+## NPC, quest and achievement system
+
+NPCs use an Area3D interactable with the `npc_agent.gd` script. Mira stands beside the starter garden and offers harvest and crafting tasks. Kai stands near the island exploration area and offers wildlife and companion tasks. The NPCs are stationary for now and use simple procedural low-poly character placeholders.
+
+Quest definitions are loaded from `quests.json`. Talking to an NPC starts the next available task in that NPC's list; active tasks show their current objective and progress. SaveManager listens for game events from harvesting, crafting, wildlife discovery and companion adoption. Only active quests advance. A completed quest is permanently recorded and pays its configured Coin or Diamond reward once.
+
+Achievements are defined in `achievements.json` and unlock from the same event stream. Their progress and unlocked IDs are saved locally. The pause menu includes separate Quest Journal and Achievements screens, while the HUD displays brief progress and unlock notifications.
+
+There are no daily quests, expiry timers, login streaks or penalties for taking a break. NPC schedules, branching conversations, voice acting, final character models and more residents remain future work. SaveManager schema version 6 adds quest states and achievement progress without replacing earlier save sections.
