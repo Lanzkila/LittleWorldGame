@@ -47,6 +47,7 @@ Catalog files live in `data/catalogs/`:
 - `items.json`
 - `quests.json`
 - `achievements.json`
+- `tiers.json` — shared tier names, order, ranks and display colours for collection entries.
 
 `items.json` defines display names, categories, preview colours, descriptions and the save-data source used to count owned items. `store.json` lists fixed, local Store offers with stable offer IDs, target item IDs, currency, price and quantity. Quest definitions declare their source event, optional target ID, objective count and one-time reward. Achievement definitions declare a source event and unlock threshold. The Store does not use random offers, network services or real-money purchases.
 
@@ -107,3 +108,10 @@ Quest definitions are loaded from `quests.json`. Talking to an NPC starts the ne
 Achievements are defined in `achievements.json` and unlock from the same event stream. Their progress and unlocked IDs are saved locally. The pause menu includes separate Quest Journal and Achievements screens, while the HUD displays brief progress and unlock notifications.
 
 There are no daily quests, expiry timers, login streaks or penalties for taking a break. NPC schedules, branching conversations, voice acting, final character models and more residents remain future work. SaveManager schema version 6 adds quest states and achievement progress without replacing earlier save sections.
+
+
+## Collection tier system
+
+The shared catalog at `data/catalogs/tiers.json` defines six ordered tiers: Common, Uncommon, Rare, Epic, Legendary and Mythic. Current wardrobe entries, all animal species and all crop definitions carry a stable `tier` ID. The tier metadata is also surfaced on wardrobe, seed, produce and animal inventory entries, plus Store, My Animals and Garden views.
+
+Tier is descriptive collection metadata. It does not change purchase prices, crop growth, animal behaviour, rewards or discovery odds. Higher tiers do not require paid currency, random draws, timed events or an online service. The SaveManager reads this catalog at startup; player save schema remains version 6 because these values belong to static catalog data, not player progress.
