@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **docs(readme): describe dev16 mobile performance improvements** ([4635ba0](https://github.com/Lanzkila/LittleWorldGame/commit/4635ba03c7e8cbc60e2cc56e1a15d7e559e53d4d)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
+- **chore(version): sync Android export preset to dev16** ([44dafd4](https://github.com/Lanzkila/LittleWorldGame/commit/44dafd4417f70a855b97ee0d020558c735f1f536)) — By **Lanz Magick**
+  - ✏️ Updated: export_presets.cfg
+
+- **chore(version): sync Godot project to dev16** ([4191b30](https://github.com/Lanzkila/LittleWorldGame/commit/4191b30564de42687c8dda88371c1fb61d80c592)) — By **Lanz Magick**
+  - ✏️ Updated: project.godot
+
 - **chore(version): bump Little World to 0.1.0-dev.16** ([f504ad6](https://github.com/Lanzkila/LittleWorldGame/commit/f504ad64f19e223ca715861256bc5797d38041c6)) — By **Lanz Magick**
   - ✏️ Updated: builtsrc/version.kt
 
@@ -48,15 +57,6 @@
 
 - **chore(version): bump Little World to 0.1.0-dev.15** ([27c357a](https://github.com/Lanzkila/LittleWorldGame/commit/27c357a0697fbd6dcbc500e7224e92ffeb6b7298)) — By **Lanz Magick**
   - ✏️ Updated: builtsrc/version.kt
-
-- **docs(release): prepare Little World dev15 visual overhaul notes** ([e115295](https://github.com/Lanzkila/LittleWorldGame/commit/e1152951b5c010058d1d7b9b32590c70a50f2e52)) — By **Lanz Magick**
-  - ➕ Added: release notes/0.1.0-dev.15.md
-
-- **feat(npc): add character expressions and idle movement** ([5cf905b](https://github.com/Lanzkila/LittleWorldGame/commit/5cf905b53317ad4ed4112eff841628f7a1cfee26)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/npc_agent.gd
-
-- **feat(camera): frame the island with a higher third-person view** ([fdb5719](https://github.com/Lanzkila/LittleWorldGame/commit/fdb57190c72e02908872ada4e9c8023be92fecce)) — By **Lanz Magick**
-  - ✏️ Updated: scenes/player/player.tscn
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
