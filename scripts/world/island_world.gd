@@ -254,8 +254,10 @@ func _create_island_ground() -> void:
     # Physics uses a deliberately lighter copy of the terrain mesh. Visual detail
     # stays high, while the static collision surface uses far fewer triangles.
     var collision_mesh := _build_grass_surface(ISLAND_RADIUS, 22, 88)
-    terrain_collision.shape = collision_mesh.create_trimesh_shape()
+    var collision_shape := collision_mesh.create_trimesh_shape()
+    terrain_collision.shape = collision_shape
     ground_body.add_child(terrain_collision)
+    print("TERRAIN_COLLISION_PASS shape=%s" % collision_shape.get_class())
 
     var cliff := MeshInstance3D.new()
     cliff.name = "RockyIslandCliff"
