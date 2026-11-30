@@ -59,7 +59,7 @@ On launch, Little World opens its illustrated Press to Play screen. Continue to 
 
 Early development. The first island's primitive blockout has been replaced with a first-pass stylized environment using textured CC0 nature models, a custom grass surface, animated water and a detailed starter cottage. The project also includes a local character creator, companion and wildlife prototype, four locally saved garden plots, a first crafting recipe, category-filtered inventory, offline Store, two friendly NPCs, optional quests and persistent achievements. Quest progress, achievement unlocks, inventory, balances and world progress are stored locally. Island 02 remains a distant locked visual preview only.
 
-Wardrobe pieces, animal species and crops now carry a shared collection tier (Common through Mythic); the rarity label is descriptive and does not change the offline, earn-only economy. The project has **not yet been opened or run in the Godot editor** in the current development environment. Runtime parsing, Android device testing and APK export are still pending. The player/NPC models remain rounded procedural first-pass avatars, and animal meshes still need final art and animations. Dialogue is linear; NPC schedules, character equipment visuals and furniture placement are future work.
+Wardrobe pieces, animal species and crops now carry a shared collection tier (Common through Mythic); the rarity label is descriptive and does not change the offline, earn-only economy. Godot 4.7.2 headless import and the signed Android APK export were verified by GitHub Actions run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892). Visual gameplay, touch controls, frame rate, heat, memory and save behaviour still require physical-device testing. The player/NPC models remain rounded procedural first-pass avatars, and animal meshes still need final art and animations. Dialogue is linear; NPC schedules, character equipment visuals and furniture placement are future work.
 
 See [Roadmap Part 1](docs/ROADMAP.md) for the current scope and its completion gate. [Roadmap Part 2](docs/ROADMAP_PART_2.md) records future gameplay logic and remains blocked until Part 1 is validated.
 
@@ -76,4 +76,4 @@ Version source: `builtsrc/version.kt`. Write `release notes/<version>.md` **befo
 
 Recent commit history is generated separately in [CHANGELOG.md](CHANGELOG.md) by [Little World Auto Changelog](.github/workflows/auto-changelog.yml), so changelog updates do not start APK builds.
 
-The workflow source is configured, but no successful GitHub Actions run or Android device installation is claimed yet.
+The current dev.12 signed APK passed automated package/version/signature verification and is available as an Actions artifact from run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892). The Android device installation and visual play test are still pending.
