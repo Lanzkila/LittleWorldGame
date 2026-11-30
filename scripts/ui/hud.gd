@@ -30,6 +30,8 @@ func _ready() -> void:
 
     if not SaveManager.wallet_changed.is_connected(_refresh_wallet):
         SaveManager.wallet_changed.connect(_refresh_wallet)
+    if not SaveManager.activity_notification.is_connected(_on_activity_notification):
+        SaveManager.activity_notification.connect(_on_activity_notification)
     _refresh_wallet(SaveManager.get_coin(), SaveManager.get_diamond())
     _apply_master_volume(SaveManager.get_master_volume())
 
@@ -153,6 +155,8 @@ func _show_pause_menu() -> void:
     _add_menu_button("Garden & Inventory", _show_garden_menu)
     _add_menu_button("Inventory", func(): _show_inventory_menu())
     _add_menu_button("Store", func(): _show_store_menu())
+    _add_menu_button("Quest Journal", _show_quest_journal)
+    _add_menu_button("Achievements", _show_achievements_menu)
     _add_menu_button("Settings", _show_settings_menu)
     _add_menu_button("Save and Exit", _save_and_exit)
 
@@ -707,6 +711,137 @@ func _format_inventory_counts(counts: Dictionary) -> String:
         joined += entry
     return joined
 
+
+func _show_quest_journal() -> void:
+    _clear_pause_content()
+
+    var title := Label.new()
+    title.text = "Quest Journal"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 26)
+    pause_content.add_child(title)
+
+    var description := Label.new()
+    description.text = "These optional island tasks stay in your journal until you finish them. There are no daily deadlines."
+    description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_content.add_child(description)
+
+    var records: Array = SaveManager.get_quest_records()
+    var active_count := 0
+    var completed_count := 0
+    for record in records:
+        var status := str(record.get("status", "available"))
+        if status == "active":
+            active_count += 1
+        elif status == "completed":
+            completed_count += 1
+
+    var summary := Label.new()
+    summary.text = "Active: %d    Completed: %d / %d" % [active_count, completed_count, records.size()]
+    summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_content.add_child(summary)
+
+    for record in records:
+        var quest_card := PanelContainer.new()
+        quest_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        pause_content.add_child(quest_card)
+
+        var content := VBoxContainer.new()
+        content.add_theme_constant_override("separation", 4)
+        quest_card.add_child(content)
+
+        var npc_name := "Mira" if str(record.get("npc_id", "")) == "mira" else "Kai"
+        var status := str(record.get("status", "available"))
+        var status_text := "Available — talk to " + npc_name if status == "available" else status.capitalize()
+        var quest_title := Label.new()
+        quest_title.text = "%s  •  %s" % [str(record.get("name", "Island Task")), status_text]
+        quest_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        content.add_child(quest_title)
+
+        var objective := Label.new()
+        objective.text = str(record.get("objective", record.get("description", "")))
+        objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        content.add_child(objective)
+
+        if status == "active" or status == "completed":
+            var progress := Label.new()
+            progress.text = "Progress: %d / %d" % [
+                int(record.get("progress", 0)),
+                int(record.get("target_count", 1))
+            ]
+            content.add_child(progress)
+
+        var reward: Dictionary = record.get("reward", {})
+        var reward_label := Label.new()
+        reward_label.text = "Reward: %d %s" % [
+            int(reward.get("amount", 0)),
+            str(reward.get("currency", "coin")).capitalize()
+        ]
+        content.add_child(reward_label)
+
+    _add_menu_button("Achievements", _show_achievements_menu)
+    _add_menu_button("Back", _show_pause_menu)
+
+func _show_achievements_menu() -> void:
+    _clear_pause_content()
+
+    var title := Label.new()
+    title.text = "Achievements"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 26)
+    pause_content.add_child(title)
+
+    var records: Array = SaveManager.get_achievement_records()
+    var unlocked_count := 0
+    for record in records:
+        if bool(record.get("unlocked", false)):
+            unlocked_count += 1
+
+    var summary := Label.new()
+    summary.text = "Unlocked: %d / %d" % [unlocked_count, records.size()]
+    summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_content.add_child(summary)
+
+    var description := Label.new()
+    description.text = "Small milestones for the things you discover and create around the island."
+    description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_content.add_child(description)
+
+    for record in records:
+        var achievement_card := PanelContainer.new()
+        achievement_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        pause_content.add_child(achievement_card)
+
+        var content := VBoxContainer.new()
+        content.add_theme_constant_override("separation", 4)
+        achievement_card.add_child(content)
+
+        var is_unlocked := bool(record.get("unlocked", false))
+        var achievement_title := Label.new()
+        achievement_title.text = ("✓ " if is_unlocked else "○ ") + str(record.get("name", "Achievement"))
+        achievement_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        content.add_child(achievement_title)
+
+        var detail := Label.new()
+        detail.text = str(record.get("description", ""))
+        detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        content.add_child(detail)
+
+        if not is_unlocked:
+            var progress := Label.new()
+            progress.text = "Progress: %d / %d" % [
+                int(record.get("progress", 0)),
+                int(record.get("target_count", 1))
+            ]
+            content.add_child(progress)
+        else:
+            var unlocked_label := Label.new()
+            unlocked_label.text = "Unlocked"
+            content.add_child(unlocked_label)
+
+    _add_menu_button("Quest Journal", _show_quest_journal)
+    _add_menu_button("Back", _show_pause_menu)
+
 func _show_settings_menu() -> void:
     _clear_pause_content()
     var title := Label.new()
@@ -802,6 +937,12 @@ func _on_interaction_prompt_changed(prompt: String) -> void:
         interact_button.visible = _is_mobile and not prompt.is_empty()
 
 func _on_interaction_feedback(message: String) -> void:
+    _show_feedback_message(message)
+
+func _on_activity_notification(message: String) -> void:
+    _show_feedback_message(message)
+
+func _show_feedback_message(message: String) -> void:
     feedback_label.text = message
     feedback_panel.visible = true
     get_tree().create_timer(4.0).timeout.connect(func():
