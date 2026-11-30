@@ -14,8 +14,13 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 
 ## Phase 1 — First island prototype
 
-- [x] Add the first island blockout with a sand shoreline and grassy center.
-- [x] Add tree, rock and cabin collision so solid scenery blocks the player.
+- [x] Build the initial island blockout with a sand shoreline and grassy center.
+- [x] Replace primitive tree/rock placeholders with pinned, textured Quaternius CC0 nature models.
+- [x] Add flowers, bushes, ferns, grass, mushrooms and a textured stepping-stone path.
+- [x] Replace the flat grass disc with a softly varied radial mesh and add animated water, warmer lighting and distance fog.
+- [x] Rebuild the starter cabin roof, porch, windows and entry as a small cottage silhouette.
+- [x] Keep tree and rock collision so solid scenery blocks the player.
+- [ ] Validate the imported models, scene appearance and performance on a real Android device.
 - [x] Add a visible path to the starter home and a decorative starter garden.
 - [x] Add a circular movement limit and recovery if the player falls below the island.
 - [x] Add a simple control hint and mobile directional pad source.
@@ -27,11 +32,11 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 - [ ] Open the project in Godot and validate the scene, scripts and collisions.
 - [ ] Test on a modest Android device and profile performance.
 
-**Validation note:** The interaction and pause systems are present in source. The project still needs an editor parse and play test in Godot, followed by an Android device test.
+**Validation note:** The first stylized environment-art pass is now present in source, alongside the interaction and pause systems. The pinned model importer still needs a clean Godot headless import, followed by in-editor visual review and an Android device test.
 
 ## Phase 2 — Character creator
 
-- [x] Replace the temporary capsule visual with a modular low-poly character made from local primitive meshes.
+- [x] Replace the temporary capsule visual with a rounded, customizable procedural avatar; remove box-shaped shoes and outfit details.
 - [x] Add skin tone, hairstyle, hair colour, outfit style, top colour, bottom colour and accessory choices.
 - [x] Add a Character Creator screen reachable from the pause menu.
 - [x] Apply appearance changes to the live player model.
@@ -88,7 +93,7 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 
 ## Phase 6 — NPCs, quests and island activities
 
-- [x] Add two friendly NPCs, Mira and Kai, with low-poly placeholder appearances and interaction prompts.
+- [x] Add two friendly NPCs, Mira and Kai, with rounded first-pass appearances, subtle idle motion and interaction prompts.
 - [x] Add optional quests that begin by talking to the relevant NPC.
 - [x] Track crop harvest, Veggie Basket crafting, wildlife discovery and companion adoption objectives.
 - [x] Award one-time Coin or Diamond quest rewards.
@@ -102,6 +107,9 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 ## Phase 7 — Polish and release preparation
 
 - [x] Add first-pass Little World logo artwork, a Press to Play splash screen and a main menu with New Game, Continue, Settings and Exit.
+- [x] Set the cozy stylized 3D art direction and integrate a hash-pinned CC0 nature-model subset.
+- [ ] Finish rigged player/NPC models, final animal art and full character/animal animation sets.
+- [ ] Review the new island art on Android and adjust model density, texture memory and frame time.
 - [ ] Accessibility, localization and audio settings.
 - [ ] Save migration and backup/export checks.
 - [ ] Device compatibility, performance and memory testing.
@@ -110,7 +118,7 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 - [ ] Install and test the signed APK on a real Android device.
 - [ ] Windows/PC export validation.
 
-**Build pipeline note:** The first signed Android APK for `0.1.0-dev.11` was exported and verified successfully by GitHub Actions run [46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960). Device installation, interactive gameplay and performance checks remain open; Part 2 stays blocked.
+**Build pipeline note:** The first signed Android APK for `0.1.0-dev.11` was exported and verified successfully by GitHub Actions run [46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960). The stylized-art update is version `0.1.0-dev.12`; its clean asset import and Android build validation are pending. Device installation, interactive gameplay and performance checks remain open; Part 2 stays blocked.
 
 ## Part 1 completion gate
 
