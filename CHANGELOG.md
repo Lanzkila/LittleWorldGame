@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Record successful dev12 headless import and artifact-only APK validation** ([2fe56a1](https://github.com/Lanzkila/LittleWorldGame/commit/2fe56a1d574565e51cd24c8715eb41d034d63e03)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
 - **Record verified dev12 Godot import and signed APK build** ([863b1cb](https://github.com/Lanzkila/LittleWorldGame/commit/863b1cb9f04428a143d761318f73787d8e808c8b)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.12.md
 
@@ -49,9 +52,6 @@
   - ➕ Added: release notes/0.1.0-dev.12.md
 
 - **Correct ellipsoid dimensions on distant island scenery** ([4385e37](https://github.com/Lanzkila/LittleWorldGame/commit/4385e374a71a287d1553dbbb1181806757818fa8)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/locked_island_preview.gd
-
-- **Replace distant island block silhouettes with organic landforms and model trees** ([f5317e1](https://github.com/Lanzkila/LittleWorldGame/commit/f5317e13cfe5c611f96b154ce52f24ee72567dde)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/locked_island_preview.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
