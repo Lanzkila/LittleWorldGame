@@ -39,6 +39,14 @@ Configure exactly these two repository Actions secrets under **Settings → Secr
 
 There are no separate alias or key-password secrets. The workflow discovers the first `PrivateKeyEntry` alias from the keystore using `keytool`. Godot currently requires the key password and keystore password to be identical, so use a keystore where both passwords match.
 
+### Prepared Little World release key
+
+A dedicated release keystore has been generated for this app and verified locally. It uses PKCS#12, alias `littleworld-release`, RSA 3072 with SHA256withRSA, and is valid through **17 April 2054**. Certificate SHA-256 fingerprint:
+
+`40:75:1D:1D:B8:84:38:00:4D:0A:51:CA:7C:36:4C:9C:2F:80:48:15:64:64:67:9B:FE:E9:75:4C:64:5E:E4:47`
+
+The private keystore and its Base64 copy are intentionally not committed to Git. Keep an offline backup of the original `.keystore` file; every future APK update must use this exact same key. Do not regenerate or replace it after the first public APK is signed.
+
 Create the Base64 value locally. Do not commit the keystore or Base64 output into the repository.
 
 **PowerShell (Windows):**
