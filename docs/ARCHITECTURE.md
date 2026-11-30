@@ -1,0 +1,46 @@
+# Technical Architecture
+
+## Engine and targets
+
+- Godot 4.x.
+- Android is the first target.
+- Keep input, UI and rendering adaptable for a later Windows/PC export.
+- The current project uses the GL Compatibility renderer as a conservative starting point for broad device support. Performance must still be checked on real target phones.
+
+## Offline-first structure
+
+The game is split into local modules:
+
+- **World:** island scene, environment, areas and world props.
+- **Player:** movement, appearance and character state.
+- **Animals:** wildlife, companions, needs and habitat behaviours.
+- **Farming:** seeds, plant growth, watering and harvest.
+- **Items:** reusable definitions for clothing, furniture, seeds, tools and decorations.
+- **Inventory and Store:** owned items, prices, purchase validation and equip/use actions.
+- **Economy:** Coin and Diamond balance changes.
+- **SaveManager:** versioned local save data in `user://little_world_save.json`.
+
+Gameplay systems should not call a remote API. Content definitions should be data-driven so adding an item does not require rewriting the Store.
+
+## Local save rules
+
+The save is stored in the app's user-data directory. The save format includes a schema version so future updates can migrate old saves safely.
+
+The current SaveManager provides local defaults, load/save, and validated earn/spend operations for Coin and Diamond. It does not yet persist character appearance, world position, animal states or inventory; those fields are reserved in the initial save structure for later modules.
+
+Because local files can be modified on a player's device, an offline-only game cannot provide authoritative server-side anti-cheat. This is acceptable for the intended single-player experience.
+
+## Content catalog conventions
+
+Catalog entries use stable IDs, not display names, as their identifiers. Prices identify a currency and a non-negative integer amount. A catalog definition is data only; a feature is not considered implemented until it is connected to its runtime system and tested in-game.
+
+Starter catalog files live in `data/catalogs/`:
+
+- `wardrobe.json`
+- `animals.json`
+- `plants.json`
+- `store.json`
+
+## Future island expansion
+
+Each island should eventually be a separate scene with a stable island ID. The save should store unlocked island IDs and the player's last location. The first milestone deliberately contains only one island and does not implement travel between islands.

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "plants": [
+    {"id": "carrot", "name": "Carrot", "category": "vegetable", "growth_days": 1},
+    {"id": "tomato", "name": "Tomato", "category": "vegetable", "growth_days": 2},
+    {"id": "strawberry", "name": "Strawberry", "category": "fruit", "growth_days": 3},
+    {"id": "sunflower", "name": "Sunflower", "category": "flower", "growth_days": 2},
+    {"id": "daisy", "name": "Daisy", "category": "flower", "growth_days": 1}
+  ]
+}

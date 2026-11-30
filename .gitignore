@@ -1,0 +1,14 @@
+# Godot generated files
+.godot/
+.import/
+
+/export/
+/build/
+*.apk
+*.aab
+*.pck
+
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

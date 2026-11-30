@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "currency": {
+    "coin": {"display_name": "Coin", "earn_only": true},
+    "diamond": {"display_name": "Diamond", "earn_only": true}
+  },
+  "rules": {
+    "real_money_purchases": false,
+    "random_paid_rewards": false,
+    "loot_boxes": false
+  },
+  "note": "Starter catalog data only. Store screens and purchase flow are not connected yet."
+}

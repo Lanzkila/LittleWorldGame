@@ -1,0 +1,65 @@
+# Little World Roadmap
+
+The order below prioritizes a small, testable offline game before expanding its content.
+
+## Phase 0 — Project foundation
+
+- [x] Create the Godot project and repository structure.
+- [x] Record the one-island-first direction.
+- [x] Add the offline-first design and child-friendly principles.
+- [x] Add starter catalog data for wardrobe, animals, plants and Store entries.
+- [x] Add a local save manager and a first 3D island blockout.
+- [ ] Open the project in Godot and fix any editor/runtime issues.
+- [ ] Test the prototype on an Android device.
+
+## Phase 1 — First island prototype
+
+- [ ] Improve island terrain, shoreline and distinct area landmarks.
+- [ ] Add reliable player movement, camera tuning and mobile controls.
+- [ ] Add interaction prompts and simple objects to inspect.
+- [ ] Add pause menu, settings and safe exit behaviour.
+- [ ] Profile performance on a modest Android device.
+
+## Phase 2 — Character creator
+
+- [ ] Create the initial character model and appearance options.
+- [ ] Add wardrobe slots and equip/unequip behaviour.
+- [ ] Save and restore the player's appearance.
+
+## Phase 3 — Animals
+
+- [ ] Add wildlife navigation and simple habitat behaviours.
+- [ ] Add companion adoption and care interactions.
+- [ ] Add animal names, states and local persistence.
+
+## Phase 4 — Farming and crafting
+
+- [ ] Add seeds, soil plots, watering and growth stages.
+- [ ] Add harvesting and simple crafting recipes.
+- [ ] Persist plant and farm progress locally.
+
+## Phase 5 — Inventory, Coin, Diamond and Store
+
+- [ ] Build inventory categories and item previews.
+- [ ] Connect catalog data to the Store UI.
+- [ ] Implement local Coin and Diamond earning and spending.
+- [ ] Add clear purchase confirmation and insufficient-funds feedback.
+- [ ] Verify purchases remain correct after closing and reopening the game.
+
+## Phase 6 — Quests and island activities
+
+- [ ] Add friendly NPCs and optional quests.
+- [ ] Add discoveries, achievements and daily-life activities without pressure timers.
+- [ ] Add more decorations, wardrobe pieces, animals and plants.
+
+## Phase 7 — Polish and release preparation
+
+- [ ] Accessibility, localization and audio settings.
+- [ ] Save migration and backup/export checks.
+- [ ] Device compatibility, performance and memory testing.
+- [ ] Android export/signing setup.
+- [ ] Windows/PC export validation.
+
+## Later expansion — More islands
+
+Only begin after the first island is stable. New islands must be optional content that reuses the same character, inventory, economy and save systems.

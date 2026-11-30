@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "animals": [
+    {"id": "cat", "name": "Cat", "role": "companion", "habitat": "village", "can_adopt": true},
+    {"id": "dog", "name": "Dog", "role": "companion", "habitat": "village", "can_adopt": true},
+    {"id": "rabbit", "name": "Rabbit", "role": "companion", "habitat": "meadow", "can_adopt": true},
+    {"id": "chicken", "name": "Chicken", "role": "farm", "habitat": "farm", "can_adopt": false},
+    {"id": "deer", "name": "Deer", "role": "wildlife", "habitat": "forest", "can_adopt": false},
+    {"id": "fox", "name": "Fox", "role": "wildlife", "habitat": "forest", "can_adopt": false},
+    {"id": "squirrel", "name": "Squirrel", "role": "wildlife", "habitat": "forest", "can_adopt": false},
+    {"id": "butterfly", "name": "Butterfly", "role": "wildlife", "habitat": "meadow", "can_adopt": false}
+  ]
+}

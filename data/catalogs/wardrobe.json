@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "category": "wardrobe",
+  "items": [
+    {
+      "id": "starter_field_outfit",
+      "name": "Field Day Outfit",
+      "slot": "outfit",
+      "currency": null,
+      "price": 0,
+      "unlocked_by_default": true
+    },
+    {
+      "id": "sunny_cap",
+      "name": "Sunny Cap",
+      "slot": "hat",
+      "currency": "coin",
+      "price": 80,
+      "unlocked_by_default": false
+    },
+    {
+      "id": "garden_boots",
+      "name": "Garden Boots",
+      "slot": "shoes",
+      "currency": "coin",
+      "price": 120,
+      "unlocked_by_default": false
+    },
+    {
+      "id": "flower_crown",
+      "name": "Flower Crown",
+      "slot": "accessory",
+      "currency": "diamond",
+      "price": 5,
+      "unlocked_by_default": false
+    },
+    {
+      "id": "blue_raincoat",
+      "name": "Blue Raincoat",
+      "slot": "top",
+      "currency": "coin",
+      "price": 180,
+      "unlocked_by_default": false
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+# Little World — Game Design
+
+## High concept
+
+Little World is a gentle 3D island-life adventure. Players create a character, explore a welcoming island, meet its residents, care for animals, grow plants, decorate a home and complete optional activities at their own pace.
+
+The game should be approachable for players under 10 without feeling like a school exercise or a game made only for very young children. Its tone should remain enjoyable for older siblings, parents and other family members.
+
+## First release boundary
+
+The first playable milestone contains **one large island**. It is divided into themed areas that can be opened and developed over time:
+
+- Sunny Beach
+- Meadow
+- Forest
+- Village
+- Farm
+- Lake and hidden discovery spots
+
+The first release must not depend on additional islands. The world and save formats should allow new islands to be added in a later update without replacing the original island.
+
+## Player character
+
+Players will be able to create and customize their own character. Planned options include:
+
+- Skin tone, face and hairstyle.
+- Hair colour.
+- Tops, bottoms, shoes and hats.
+- Bags and friendly accessories.
+- Saved outfit presets.
+
+The initial prototype uses a temporary capsule character. Character creation is not implemented yet.
+
+## Animals
+
+Animals have two roles:
+
+1. **Wildlife:** Animals live in suitable habitats and can be observed or discovered while exploring.
+2. **Companions and farm animals:** These can be adopted or cared for, fed and given a suitable place to live.
+
+Animal interactions should be gentle. The game will not use frightening or graphic animal harm.
+
+## Plants and home life
+
+Planned activities include planting seeds, watering crops, harvesting produce, crafting simple decorations and arranging a personal home or garden.
+
+## Store and currencies
+
+The in-game Store will use two earn-only currencies:
+
+- **Coin:** Common currency earned from activities such as harvesting, helping residents and completing quests.
+- **Diamond:** Special currency earned through milestones, discoveries and selected challenges.
+
+Currency is earned through play; there are no real-money top-ups, loot boxes, gambling mechanics, paid random rewards or purchase pressure. Store prices and item availability are controlled by local game data.
+
+The Store, inventory and purchase flow are planned systems. The current prototype only establishes a local save foundation and starter catalog data.
+
+## Child-friendly design principles
+
+- No public chat or contact with strangers.
+- No ads, external purchase prompts or manipulative timers.
+- No gambling, loot boxes or paid currency.
+- No graphic violence, sexual content or frightening monetization.
+- Clear controls, readable text and forgiving early activities.
+- Optional goals; players are not punished for taking a break.
+- Audio and screen effects should be comfortable and adjustable.
+
+## Offline-first rule
+
+The core game must remain playable with the device in airplane mode. Player profile, wallet, inventory, discoveries and world progress are stored locally. No account, external hosting, backend or cloud service is required for the planned single-player experience.
+
+This means cloud sync, online multiplayer and remote content delivery are outside the first release scope. New content will be delivered through normal game updates.

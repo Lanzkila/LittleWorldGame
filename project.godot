@@ -1,0 +1,49 @@
+; Little World - Godot project configuration
+; Project version: 0.1.0-dev.1
+
+config_version=5
+
+[application]
+
+config/name="Little World"
+config/description="A cozy offline island adventure for the whole family."
+config/version="0.1.0-dev.1"
+run/main_scene="res://scenes/world/main.tscn"
+
+[autoload]
+
+SaveManager="*res://scripts/autoload/save_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+
+[input]
+
+move_forward={
+"deadzone": 0.2,
+"events": [Object(InputEventKey, "physical_keycode": 87)]
+}
+move_back={
+"deadzone": 0.2,
+"events": [Object(InputEventKey, "physical_keycode": 83)]
+}
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey, "physical_keycode": 65)]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey, "physical_keycode": 68)]
+}
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.52, 0.78, 0.96, 1)
+textures/default_filters/use_nearest_mipmap_filter=false
