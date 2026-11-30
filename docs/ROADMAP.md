@@ -85,7 +85,7 @@ Validation note: This art pass uses eight selected Gobkit CC0 GLBs. Headless imp
 - [x] Apply appearance changes to the live player model.
 - [x] Save and restore character appearance and character name locally.
 - [ ] Validate all appearance combinations and the creator UI in Godot.
-- [ ] Add proper final character models, animations and a dedicated preview camera.
+- [ ] Replace only the customizable player avatar with a rigged base model after confirming all existing skin, hair, outfit, colour and accessory options can still be applied; add a dedicated preview camera.
 - [ ] Add unlockable wardrobe pieces and connect them to character equipment.
 
 ## Phase 3 — Animals
@@ -156,7 +156,7 @@ Validation note: This art pass uses eight selected Gobkit CC0 GLBs. Headless imp
 
 - [x] Add first-pass Little World logo artwork, a Press to Play splash screen and a main menu with New Game, Continue, Settings and Exit.
 - [x] Set the cozy stylized 3D art direction and integrate a hash-pinned CC0 nature-model subset.
-- [ ] Finish rigged humanoid player/NPC models and full character animation sets.
+- [ ] Finish a rigged player base model and connect its animation set to the current character creator without losing appearance customization.
 - [ ] Finish final models for remaining cat, rabbit, chicken, squirrel and butterfly species.
 - [ ] Review the new island art on Android and adjust model density, texture memory and frame time.
 - [ ] Accessibility, localization and audio settings.
