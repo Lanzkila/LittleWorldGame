@@ -56,15 +56,22 @@ The order below prioritizes a small, testable offline game before expanding its 
 
 ## Phase 4 — Farming and crafting
 
-- [ ] Add seeds, soil plots, watering and growth stages.
-- [ ] Add harvesting and simple crafting recipes.
-- [ ] Persist plant and farm progress locally.
+- [x] Add data-driven seed and crop definitions for carrots, tomatoes, strawberries, sunflowers and daisies.
+- [x] Replace the decorative starter beds with four interactive garden plots.
+- [x] Add seed selection, planting and local seed consumption.
+- [x] Add watering-based growth stages and harvesting without real-time deadlines or crop decay.
+- [x] Store harvested produce in the local inventory.
+- [x] Add the first crafting recipe: Veggie Basket.
+- [x] Add a Garden & Inventory pause-menu screen for seed selection, produce and crafting.
+- [x] Upgrade local save data to schema version 4 while preserving older character, wallet, animal and world data.
+- [ ] Validate planting, watering, harvest, crafting and save migration in Godot.
+- [ ] Add more recipes, tools, crop models and visual growth effects.
 
 ## Phase 5 — Inventory, Coin, Diamond and Store
 
-- [ ] Build inventory categories and item previews.
+- [ ] Build a full inventory grid with item previews and categories.
 - [ ] Connect catalog data to the Store UI.
-- [ ] Implement local Coin and Diamond earning and spending.
+- [ ] Implement local Coin and Diamond earning and spending through activities.
 - [ ] Add clear purchase confirmation and insufficient-funds feedback.
 - [ ] Verify purchases remain correct after closing and reopening the game.
 
@@ -85,7 +92,6 @@ The order below prioritizes a small, testable offline game before expanding its 
 ## Later expansion — More islands
 
 Only begin after the first island is stable. New islands must be optional content that reuses the same character, inventory, economy and save systems.
-
 
 ## Later expansion — Island 02 preview
 
