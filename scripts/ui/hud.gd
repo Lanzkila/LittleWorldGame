@@ -457,7 +457,12 @@ func _format_inventory_counts(counts: Dictionary) -> String:
             entries.append("%s × %d" % [str(item_id).replace("_", " ").capitalize(), quantity])
     if entries.is_empty():
         return "None yet"
-    return ", ".join(entries)
+    var joined := ""
+    for entry in entries:
+        if not joined.is_empty():
+            joined += ", "
+        joined += entry
+    return joined
 
 func _show_settings_menu() -> void:
     _clear_pause_content()
