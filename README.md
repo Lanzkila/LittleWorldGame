@@ -16,11 +16,12 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 
 ## Open the project
 
-1. Install a stable Godot 4.x editor.
-2. Import this repository by selecting its `project.godot` file.
-3. Press **F6** to run the current scene, or **F5** to run the project.
+1. Install Godot 4.7.2 and Git.
+2. From Git Bash (Windows) or a terminal in the repository, run `bash scripts/assets/fetch_quaternius_nature.sh` to fetch the pinned, hash-verified environment models.
+3. Import this repository by selecting its `project.godot` file and let Godot finish importing the models.
+4. Press **F6** to run the current scene, or **F5** to run the project.
 
-On launch, Little World opens its illustrated Press to Play screen. Continue to the main menu to choose New Game, Continue, Settings or Exit; New Game confirms before replacing an existing save. The playable scene remains an early blockout prototype with a sandy shoreline, grassy center, solid trees and rocks, a path to the starter cabin and four interactive garden plots. Mira and Kai are stationary friendly NPCs who offer optional island quests. The island, animal and crop visuals use generated 3D shapes, not final art assets.
+On launch, Little World opens its illustrated Press to Play screen. Continue to the main menu to choose New Game, Continue, Settings or Exit; New Game confirms before replacing an existing save. The first island now has a stylized grass-and-sand shoreline, textured trees, flowered bushes, ferns, flowers, rocks, mushrooms and a stepping-stone path around the starter cottage and four garden plots. Water, daylight and the distant locked island have also received a first visual pass. Mira and Kai use rounded procedural character meshes with subtle idle movement. The player, residents and animals still need final rigged models and full animation sets; this is an art foundation, not a claim that every model is final.
 
 ## Prototype controls
 
@@ -40,6 +41,9 @@ On launch, Little World opens its illustrated Press to Play screen. Continue to 
 ## Repository map
 
 - `assets/branding/` — Little World logo and title-screen artwork.
+- `assets/external/` — downloaded CC0 art cache (Git-ignored and recreated by the asset fetch script).
+- `scripts/assets/fetch_quaternius_nature.sh` — pinned, hash-verified environment art download.
+- `docs/ASSET_CREDITS.md` — creator, source and license notes for third-party art.
 - `scenes/` — Godot scenes, including the launch intro and main menu.
 - `scripts/` — gameplay and UI scripts.
 - `data/catalogs/` — data definitions for wardrobe, animals, plants, the shared six-tier catalog, recipes, items, quests, achievements and the Store.
@@ -48,13 +52,14 @@ On launch, Little World opens its illustrated Press to Play screen. Continue to 
 - `CHANGELOG.md` — automatically generated recent commit history, separate from versioned release notes.
 - `builtsrc/version.kt` — the single source for app version numbers.
 - `scripts/build/version.rb` — synchronizes the version across Godot, Android exports and README.
+- `docs/ASSET_CREDITS.md` — credits and license details for the environment asset pack.
 - `fastlane/` — Android validation, signed APK build and verification lanes.
 
 ## Current status
 
-Early development. The project includes the first island blockout, local character creator, companion and wildlife prototype, four locally saved garden plots, a first crafting recipe, category-filtered inventory, offline Store, two friendly NPCs, optional quests and persistent achievements. Quest progress, achievement unlocks, inventory, balances and world progress are stored locally. Island 02 remains a distant locked visual preview only.
+Early development. The first island's primitive blockout has been replaced with a first-pass stylized environment using textured CC0 nature models, a custom grass surface, animated water and a detailed starter cottage. The project also includes a local character creator, companion and wildlife prototype, four locally saved garden plots, a first crafting recipe, category-filtered inventory, offline Store, two friendly NPCs, optional quests and persistent achievements. Quest progress, achievement unlocks, inventory, balances and world progress are stored locally. Island 02 remains a distant locked visual preview only.
 
-Wardrobe pieces, animal species and crops now carry a shared collection tier (Common through Mythic); the rarity label is descriptive and does not change the offline, earn-only economy. The project has **not yet been opened or run in the Godot editor** in the current development environment. Runtime parsing, Android device testing and APK export are still pending. NPCs, crop and animal models remain procedural placeholders; dialogue is linear, and NPC schedules, character equipment visuals and furniture placement are future work.
+Wardrobe pieces, animal species and crops now carry a shared collection tier (Common through Mythic); the rarity label is descriptive and does not change the offline, earn-only economy. The project has **not yet been opened or run in the Godot editor** in the current development environment. Runtime parsing, Android device testing and APK export are still pending. The player/NPC models remain rounded procedural first-pass avatars, and animal meshes still need final art and animations. Dialogue is linear; NPC schedules, character equipment visuals and furniture placement are future work.
 
 See [Roadmap Part 1](docs/ROADMAP.md) for the current scope and its completion gate. [Roadmap Part 2](docs/ROADMAP_PART_2.md) records future gameplay logic and remains blocked until Part 1 is validated.
 
