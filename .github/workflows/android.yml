@@ -1,0 +1,222 @@
+name: Little World Android Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/triggers/android-build.trigger"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: little-world-android-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validate, sign and publish Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: |
+            platform-tools
+            build-tools;36.1.0
+            platforms;android-36
+            cmdline-tools;latest
+            ndk;29.0.14206865
+            cmake;3.22.1
+
+      - name: Set up Ruby and Fastlane
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Install Godot 4.7.2 and Android export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VERSION="4.7.2"
+          GODOT_TAG="${GODOT_VERSION}-stable"
+          GODOT_DIR="$RUNNER_TEMP/godot"
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          TEMPLATE_ARCHIVE="$RUNNER_TEMP/godot-export-templates.tpz"
+
+          mkdir -p "$GODOT_DIR" "$TEMPLATE_DIR"
+          curl --fail --location --retry 3 \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_linux.x86_64.zip" \
+            --output "$RUNNER_TEMP/godot-editor.zip"
+          unzip -q "$RUNNER_TEMP/godot-editor.zip" -d "$GODOT_DIR"
+          GODOT_BIN="$GODOT_DIR/Godot_v${GODOT_TAG}_linux.x86_64"
+          test -x "$GODOT_BIN"
+
+          curl --fail --location --retry 3 \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_export_templates.tpz" \
+            --output "$TEMPLATE_ARCHIVE"
+          mkdir -p "$RUNNER_TEMP/godot-template-extract"
+          unzip -q "$TEMPLATE_ARCHIVE" -d "$RUNNER_TEMP/godot-template-extract"
+          if [[ -d "$RUNNER_TEMP/godot-template-extract/templates" ]]; then
+            cp -a "$RUNNER_TEMP/godot-template-extract/templates/." "$TEMPLATE_DIR/"
+          else
+            cp -a "$RUNNER_TEMP/godot-template-extract/." "$TEMPLATE_DIR/"
+          fi
+          printf '%s\n' "${GODOT_VERSION}.stable" > "$TEMPLATE_DIR/version.txt"
+
+          echo "$GODOT_DIR" >> "$GITHUB_PATH"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+          "$GODOT_BIN" --version
+          test -s "$TEMPLATE_DIR/android_release.apk"
+
+      - name: Configure Android SDK paths for Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOF
+
+      - name: Synchronize version and validate release notes
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby scripts/build/version.rb --sync --github-output "$GITHUB_OUTPUT"
+          VERSION="$(ruby scripts/build/version.rb --print)"
+          NOTES="release notes/${VERSION}.md"
+
+          [[ -s "$NOTES" ]] || {
+            echo "::error::Release notes must be committed before an APK build: $NOTES"
+            exit 1
+          }
+          grep -Fq "# Little World — $VERSION" "$NOTES" || {
+            echo "::error::Release notes heading does not match $VERSION"
+            exit 1
+          }
+          echo "Release notes validated: $NOTES"
+
+      - name: Prepare release keystore (two secrets only)
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.LITTLEWORLD_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.LITTLEWORLD_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [[ -n "${KEYSTORE_BASE64:-}" ]] || {
+            echo "::error::Missing GitHub secret LITTLEWORLD_KEYSTORE_BASE64"
+            exit 1
+          }
+          [[ -n "${KEYSTORE_PASSWORD:-}" ]] || {
+            echo "::error::Missing GitHub secret LITTLEWORLD_KEYSTORE_PASSWORD"
+            exit 1
+          }
+
+          KEYSTORE_PATH="$RUNNER_TEMP/littleworld-release.keystore"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          chmod 600 "$KEYSTORE_PATH"
+          [[ -s "$KEYSTORE_PATH" ]] || {
+            echo "::error::The Base64 keystore decoded to an empty file"
+            exit 1
+          }
+
+          # The Android export preset needs an alias. Discover the first private-key entry
+          # from the keystore instead of asking for a third secret.
+          KEYSTORE_ALIAS="$(
+            keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null |
+              awk -F': ' '/Alias name:/{alias=$2} /Entry type: PrivateKeyEntry/{print alias; exit}'
+          )"
+          [[ -n "$KEYSTORE_ALIAS" ]] || {
+            echo "::error::No PrivateKeyEntry alias was found in the supplied keystore"
+            exit 1
+          }
+
+          keytool -list -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" -alias "$KEYSTORE_ALIAS" >/dev/null
+          echo "::add-mask::$KEYSTORE_PASSWORD"
+          {
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$KEYSTORE_PATH"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=$KEYSTORE_ALIAS"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$KEYSTORE_PASSWORD"
+            echo "LITTLEWORLD_KEYSTORE_PATH=$KEYSTORE_PATH"
+          } >> "$GITHUB_ENV"
+          echo "Release keystore decoded and alias discovered."
+
+      - name: Validate Godot project
+        run: bundle exec fastlane android validate
+
+      - name: Build signed Android APK
+        run: bundle exec fastlane android build
+
+      - name: Verify APK and create checksum
+        id: assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.version.outputs.version }}"
+          APK="build/android/LittleWorld-${VERSION}.apk"
+
+          [[ -s "$APK" ]] || {
+            echo "::error::Signed APK was not created: $APK"
+            exit 1
+          }
+          bundle exec fastlane android verify
+
+          (
+            cd build/android
+            sha256sum "LittleWorld-${VERSION}.apk" > SHA256SUMS.txt
+            cat SHA256SUMS.txt
+          )
+          echo "apk_path=$APK" >> "$GITHUB_OUTPUT"
+          echo "checksum_path=build/android/SHA256SUMS.txt" >> "$GITHUB_OUTPUT"
+
+      - name: Upload signed APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LittleWorld-Android-${{ steps.version.outputs.version }}-${{ github.run_number }}
+          path: |
+            ${{ steps.assets.outputs.apk_path }}
+            ${{ steps.assets.outputs.checksum_path }}
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish or update the versioned GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: Little World v${{ steps.version.outputs.version }}
+          body_path: ${{ steps.version.outputs.release_notes_path }}
+          prerelease: ${{ steps.version.outputs.prerelease }}
+          make_latest: ${{ steps.version.outputs.prerelease == 'true' && 'false' || 'true' }}
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: |
+            ${{ steps.assets.outputs.apk_path }}
+            ${{ steps.assets.outputs.checksum_path }}
+
+      - name: Remove signing material
+        if: always()
+        shell: bash
+        run: |
+          rm -f "${RUNNER_TEMP}/littleworld-release.keystore"
