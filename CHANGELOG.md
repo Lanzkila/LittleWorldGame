@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **test(android): run gameplay world performance smoke test** ([38387c9](https://github.com/Lanzkila/LittleWorldGame/commit/38387c92a0d5683c9d176d14e47515978b42dea0)) — By **Lanz Magick**
+  - ✏️ Updated: fastlane/Fastfile
+
 - **test(world): verify batched scenery and lightweight terrain collision** ([69cff54](https://github.com/Lanzkila/LittleWorldGame/commit/69cff5400077ab7209175810e575752ec96a5ace)) — By **Lanz Magick**
   - ➕ Added: scripts/tests/world_perf_smoke_test.gd
 
@@ -53,9 +56,6 @@
   - ✏️ Updated: scripts/player/character_visual.gd
 
 - **fix(world): keep cottage and footpath aligned to terrain** ([3020837](https://github.com/Lanzkila/LittleWorldGame/commit/3020837b26b0a2e6e7d9fff1853ebab803eef29b)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
-
-- **feat(world): replace flat island disc with rolling coastal terrain** ([d9fad72](https://github.com/Lanzkila/LittleWorldGame/commit/d9fad72f842e8e319834138db11dc4f409139a62)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
