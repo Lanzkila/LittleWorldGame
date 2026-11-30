@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Replace island blockout with stylized nature assets and organic scenery** ([431ad49](https://github.com/Lanzkila/LittleWorldGame/commit/431ad49507551536dc4fb38eb685a3195ed3dcf8)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
 - **Fetch verified CC0 nature assets before Godot import** ([17e155e](https://github.com/Lanzkila/LittleWorldGame/commit/17e155ebd38afe97c99e3f92fd8b79ddc0965c8b)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
 
@@ -50,9 +53,6 @@
 
 - **fix(fastlane): resolve project files from repository root** ([643c5b9](https://github.com/Lanzkila/LittleWorldGame/commit/643c5b979daacfa4a04f1985b1716ff6abdb0833)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
-
-- **docs(android): update compatible Ruby build version** ([66fe513](https://github.com/Lanzkila/LittleWorldGame/commit/66fe5133c31b3113c0c1fcec4eb1526e4673e126)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
