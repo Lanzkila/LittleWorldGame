@@ -1,6 +1,7 @@
 extends Node
 
 signal wallet_changed(coin: int, diamond: int)
+signal activity_notification(message: String)
 
 const SAVE_PATH: String = "user://little_world_save.json"
 const PLANTS_CATALOG_PATH: String = "res://data/catalogs/plants.json"
@@ -801,20 +802,25 @@ func record_game_event(event_id: String, target_id: String = "", amount: int = 1
     for achievement_id in _achievement_definitions:
         if unlocked.has(achievement_id):
             continue
-        var definition: Dictionary = _achievement_definitions[achievement_id]
-        if str(definition.get("event", "")) != event_id:
+        var achievement_definition: Dictionary = _achievement_definitions[achievement_id]
+        if str(achievement_definition.get("event", "")) != event_id:
             continue
-        var required_target := str(definition.get("target_id", ""))
-        if not required_target.is_empty() and required_target != target_id:
+        var achievement_target := str(achievement_definition.get("target_id", ""))
+        if not achievement_target.is_empty() and achievement_target != target_id:
             continue
 
-        var target_count := max(1, int(definition.get("target_count", 1)))
-        var progress := min(target_count, int(achievement_progress.get(achievement_id, 0)) + amount)
-        achievement_progress[achievement_id] = progress
+        var achievement_target_count := max(1, int(achievement_definition.get("target_count", 1)))
+        var achievement_value := min(
+            achievement_target_count,
+            int(achievement_progress.get(achievement_id, 0)) + amount
+        )
+        achievement_progress[achievement_id] = achievement_value
         changed = true
-        if progress >= target_count:
+        if achievement_value >= achievement_target_count:
             unlocked.append(achievement_id)
-            activity_notification.emit("Achievement unlocked: " + str(definition.get("name", achievement_id)) + "!")
+            activity_notification.emit(
+                "Achievement unlocked: " + str(achievement_definition.get("name", achievement_id)) + "!"
+            )
 
     achievement_data["unlocked"] = unlocked
     achievement_data["progress"] = achievement_progress
