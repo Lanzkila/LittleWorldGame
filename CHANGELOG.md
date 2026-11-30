@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **docs: mark dev.18 CI model and compile checks passed** ([726616c](https://github.com/Lanzkila/LittleWorldGame/commit/726616cb06a64a47b1d4bfc759ed909e19a166b3)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
 - **docs: record dev.18 CI validation results** ([c018472](https://github.com/Lanzkila/LittleWorldGame/commit/c018472ab534d9c1e51cc671e24409a63248b262)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -50,9 +53,6 @@
 
 - **test: verify Gobkit rigs and idle walk animation clips** ([8138fa8](https://github.com/Lanzkila/LittleWorldGame/commit/8138fa8de8f8b9d23d024fde243d5558d9055c4c)) — By **Lanz Magick**
   - ✏️ Updated: scripts/tests/animal_asset_smoke_test.gd
-
-- **assets: add CC0 Gobkit rigged character and animal downloader** ([2d55088](https://github.com/Lanzkila/LittleWorldGame/commit/2d550883e3e4957382f40fb53cd012eca74bbc4d)) — By **Lanz Magick**
-  - ➕ Added: scripts/assets/fetch_gobkit_assets.sh
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
