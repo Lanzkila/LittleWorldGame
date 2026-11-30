@@ -1,5 +1,5 @@
 Little World Android artifact-only test build.
-Version: 0.1.0-dev.11
-Purpose: Retry first signed APK validation and Android runtime testing after fixing Android SDK package installation and pinning Ruby 3.4.13 for Ubuntu 26.04. Fastlane now resolves scripts and Godot from the repository root. SaveManager GDScript typing and Android ETC2/ASTC import settings are fixed.
+Version: 0.1.0-dev.12
+Purpose: Validate the stylized 3D environment update. Fetch and hash-verify the pinned Quaternius CC0 tree, foliage, flower, grass, rock and path models before Godot import; validate the updated island/NPC/player art scripts; export and verify the signed Android APK.
 Channel: Pre-release source; Actions artifact only.
 Publishing: Do not create or update a GitHub Release.
