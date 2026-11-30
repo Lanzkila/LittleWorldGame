@@ -205,6 +205,8 @@ These device checks remain open until the APK has been installed and measured on
 These visual checks remain open until reviewed in an installed Android build.
 
 
+- [x] Run full visual polish build `0.1.0-dev.17`: [Actions run 46519447998](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46519447998) passed Godot import, all 14 gameplay/UI GDScript compile checks, Deer/Fox/Shiba animation smoke tests, main-island startup with 10 MultiMesh batches / 166 static instances / ConcavePolygonShape3D terrain collision, signed APK export and package/version/signature verification. APK and checksum were published directly to [GitHub Pre-release v0.1.0-dev.17](https://github.com/Lanzkila/LittleWorldGame/releases/tag/v0.1.0-dev.17); Actions artifact upload was skipped and zero artifacts were created.
+
 ## Android CI and release pipeline — dev.13
 
 - [x] Run the first signed Android build in GitHub Actions: Godot headless validation, APK export, package/version/signature verification and SHA-256 checksum passed in [run 46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960).
