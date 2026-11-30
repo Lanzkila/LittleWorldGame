@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **Fetch verified CC0 nature assets before Godot import** ([17e155e](https://github.com/Lanzkila/LittleWorldGame/commit/17e155ebd38afe97c99e3f92fd8b79ddc0965c8b)) — By **Lanz Magick**
+  - ✏️ Updated: fastlane/Fastfile
+
+- **Ignore fetched third-party 3D asset cache** ([84fddbe](https://github.com/Lanzkila/LittleWorldGame/commit/84fddbeede6050f1f1c3fcbd3cc105a46a52b1d4)) — By **Lanz Magick**
+  - ✏️ Updated: .gitignore
+
 - **Add pinned Quaternius stylized nature asset fetcher** ([87a86d1](https://github.com/Lanzkila/LittleWorldGame/commit/87a86d10bd62df37c5a10ec53256a50a1cb76940)) — By **Lanz Magick**
   - ➕ Added: scripts/assets/fetch_quaternius_nature.sh
 
@@ -47,12 +53,6 @@
 
 - **docs(android): update compatible Ruby build version** ([66fe513](https://github.com/Lanzkila/LittleWorldGame/commit/66fe5133c31b3113c0c1fcec4eb1526e4673e126)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **fix(ci): use Ruby patch available on Ubuntu 26.04 runners** ([0e9cab2](https://github.com/Lanzkila/LittleWorldGame/commit/0e9cab281bd26bea77197844a30ed77b87808ff0)) — By **Lanz Magick**
-  - ✏️ Updated: .ruby-version
-
-- **fix(ci): install Android SDK packages as separate arguments** ([a5c674d](https://github.com/Lanzkila/LittleWorldGame/commit/a5c674d98248d24fc9270a415276b6765d4c0630)) — By **Lanz Magick**
-  - ✏️ Updated: .github/workflows/android.yml
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
