@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **chore(version): bump Little World to 0.1.0-dev.17** ([a3941a6](https://github.com/Lanzkila/LittleWorldGame/commit/a3941a61f062ae2bf5ce2abe452db5d7ab9f760c)) — By **Lanz Magick**
+  - ✏️ Updated: builtsrc/version.kt
+
 - **docs(release): prepare dev17 full visual polish notes** ([b27a9c4](https://github.com/Lanzkila/LittleWorldGame/commit/b27a9c469231f653c6b45e078a7322cfb562ce7a)) — By **Lanz Magick**
   - ➕ Added: release notes/0.1.0-dev.17.md
 
@@ -50,9 +53,6 @@
 
 - **docs(roadmap): track dev16 mobile rendering optimization** ([2005aef](https://github.com/Lanzkila/LittleWorldGame/commit/2005aefb1f3dca53ad0b141e4e381aa424423358)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
-
-- **docs(testing): add dev16 mobile performance checklist** ([2f84c91](https://github.com/Lanzkila/LittleWorldGame/commit/2f84c912397763ec7f67fdd6a7ffc15eaa781810)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
