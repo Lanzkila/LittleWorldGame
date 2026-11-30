@@ -6,6 +6,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 
 - **First target:** Android, with the project structured for a later Windows/PC build.
 - **Engine:** Godot 4.x.
+- **Current development version:** `0.1.0-dev.8` (source prototype; runtime validation pending).
 - **World plan:** Build and stabilize one large island first. Additional islands are a later expansion, not part of the first milestone. A distant, locked Island 02 landmark is visible from the main island but cannot be reached.
 - **Play style:** Single-player, exploration, gentle quests, collecting, gardening, crafting, decorating and caring for animals.
 - **Player:** Create and customize your own character.
