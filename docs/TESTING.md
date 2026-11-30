@@ -119,6 +119,7 @@ NPCs are stationary and use procedural low-poly placeholders. Dialogue is short 
 
 ## Collection tiers — dev.10
 - [ ] Confirm `tiers.json` contains Common, Uncommon, Rare, Epic, Legendary and Mythic in ascending order.
+- [ ] Confirm My Animals, Garden, Inventory and Store each show the complete six-tier colour guide.
 - [ ] Confirm every wardrobe entry has a valid tier and the tier appears on its Inventory and Store cards.
 - [ ] Confirm all eight animal species have a valid tier and the full species list shows each tier in My Animals.
 - [ ] Adopt a companion and discover wildlife; confirm their tier appears in My Animals and Inventory.
