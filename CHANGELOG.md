@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Record verified dev12 import and signed Android artifact status** ([f42a59a](https://github.com/Lanzkila/LittleWorldGame/commit/f42a59a08dab32e64d7f19bfc65855defbdabe74)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
 - **Record successful dev12 headless import and artifact-only APK validation** ([2fe56a1](https://github.com/Lanzkila/LittleWorldGame/commit/2fe56a1d574565e51cd24c8715eb41d034d63e03)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
 
@@ -50,9 +53,6 @@
 
 - **Write visual rework release notes before Android build** ([ae2f8b3](https://github.com/Lanzkila/LittleWorldGame/commit/ae2f8b33f99819bf8c73260cdbec2d87a010635d)) — By **Lanz Magick**
   - ➕ Added: release notes/0.1.0-dev.12.md
-
-- **Correct ellipsoid dimensions on distant island scenery** ([4385e37](https://github.com/Lanzkila/LittleWorldGame/commit/4385e374a71a287d1553dbbb1181806757818fa8)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/locked_island_preview.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
