@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **Bump Little World to 0.1.0-dev.12** ([15be6a5](https://github.com/Lanzkila/LittleWorldGame/commit/15be6a5fdc50eecf431fad0a4bf0a9bc92abd3aa)) — By **Lanz Magick**
+  - ✏️ Updated: export_presets.cfg
+
+- **Bump Little World to 0.1.0-dev.12** ([cc4bc4d](https://github.com/Lanzkila/LittleWorldGame/commit/cc4bc4dc8899b9f39482fe3c83a3e48d5e04c52d)) — By **Lanz Magick**
+  - ✏️ Updated: project.godot
+
+- **Bump Little World to 0.1.0-dev.12** ([09be6e3](https://github.com/Lanzkila/LittleWorldGame/commit/09be6e36dcd4caad44fe7732fa53d5b847d006ce)) — By **Lanz Magick**
+  - ✏️ Updated: builtsrc/version.kt
+
 - **Write visual rework release notes before Android build** ([ae2f8b3](https://github.com/Lanzkila/LittleWorldGame/commit/ae2f8b33f99819bf8c73260cdbec2d87a010635d)) — By **Lanz Magick**
   - ➕ Added: release notes/0.1.0-dev.12.md
 
@@ -44,15 +53,6 @@
 
 - **docs(roadmap): record successful Android APK build** ([b423996](https://github.com/Lanzkila/LittleWorldGame/commit/b423996ac285281c210207fcf339bafa48fd514f)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
-
-- **docs(testing): record first Android build verification** ([1c5e9be](https://github.com/Lanzkila/LittleWorldGame/commit/1c5e9bed0117211f91d2fdbb89de28478edfeb70)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
-
-- **docs(android): clarify artifact-only trigger release guard** ([f544081](https://github.com/Lanzkila/LittleWorldGame/commit/f5440814250ba5c2ee3d465f82c7b18f37530877)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **docs(release): record successful first signed Android build** ([ef9359d](https://github.com/Lanzkila/LittleWorldGame/commit/ef9359d9c4479d0fe8da5c0e4bf18a7b02fa5763)) — By **Lanz Magick**
-  - ✏️ Updated: release notes/0.1.0-dev.11.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
