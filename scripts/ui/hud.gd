@@ -284,6 +284,7 @@ func _show_animals_menu() -> void:
     var collection_label := Label.new()
     collection_label.text = "Companions: %d / 12" % companions.size()
     pause_content.add_child(collection_label)
+    _add_tier_legend(pause_content)
 
     if companions.is_empty():
         var empty_label := Label.new()
@@ -404,6 +405,7 @@ func _show_garden_menu() -> void:
     description.text = "Choose a seed, then interact with an empty garden plot. Water crops twice to grow them; nothing wilts while you are away."
     description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     pause_content.add_child(description)
+    _add_tier_legend(pause_content)
 
     var seed_title := Label.new()
     seed_title.text = "Seeds"
@@ -523,6 +525,7 @@ func _show_inventory_menu(category_filter: String = "All") -> void:
         _show_inventory_menu(str(category_selector.get_item_metadata(index)))
     )
     pause_content.add_child(category_selector)
+    _add_tier_legend(pause_content)
 
     var items: Array = SaveManager.get_inventory_items(category_filter)
     if items.is_empty():
@@ -613,6 +616,7 @@ func _show_store_menu(category_filter: String = "All", feedback_message: String 
         _show_store_menu(str(category_selector.get_item_metadata(index)))
     )
     pause_content.add_child(category_selector)
+    _add_tier_legend(pause_content)
 
     var store_items: Array = SaveManager.get_store_items(category_filter)
     if store_items.is_empty():
@@ -1050,3 +1054,23 @@ func _add_tier_badge(parent: Control, tier_id: String) -> void:
     badge.add_theme_font_size_override("font_size", 13)
     badge.add_theme_color_override("font_color", SaveManager.get_tier_color(tier_id))
     parent.add_child(badge)
+
+
+func _add_tier_legend(parent: Control) -> void:
+    var caption := Label.new()
+    caption.text = "Tier guide"
+    caption.add_theme_font_size_override("font_size", 12)
+    parent.add_child(caption)
+
+    var grid := GridContainer.new()
+    grid.columns = 3
+    grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    grid.add_theme_constant_override("h_separation", 10)
+    grid.add_theme_constant_override("v_separation", 3)
+    for tier_id in SaveManager.get_tier_ids():
+        var tier_label := Label.new()
+        tier_label.text = SaveManager.get_tier_name(str(tier_id))
+        tier_label.add_theme_font_size_override("font_size", 12)
+        tier_label.add_theme_color_override("font_color", SaveManager.get_tier_color(str(tier_id)))
+        grid.add_child(tier_label)
+    parent.add_child(grid)
