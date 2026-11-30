@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Document animal GLB asset fetch in Android workflow** ([a02b775](https://github.com/Lanzkila/LittleWorldGame/commit/a02b77592156794fe99e33ecc42eaadbaa2984cd)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ANDROID_BUILD.md
+
 - **Document the rigged animal model pack and fetch script** ([0be379d](https://github.com/Lanzkila/LittleWorldGame/commit/0be379d8bf8d7141819874baba02d316134d146b)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -50,9 +53,6 @@
 
 - **Set cozy stylized 3D art direction and model quality bar** ([ed03583](https://github.com/Lanzkila/LittleWorldGame/commit/ed0358338b94b516ee67617d6558f93e3b2b3e00)) — By **Lanz Magick**
   - ✏️ Updated: docs/GAME_DESIGN.md
-
-- **Document pinned 3D asset setup in Android build** ([aa5e13d](https://github.com/Lanzkila/LittleWorldGame/commit/aa5e13de74b7ae294c7983ff540e63bf1b970153)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
