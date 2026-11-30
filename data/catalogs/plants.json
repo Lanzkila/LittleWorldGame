@@ -1,10 +1,51 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "growth_rule": "Crops grow through two watering interactions. There are no real-time deadlines or crop decay.",
   "plants": [
-    {"id": "carrot", "name": "Carrot", "category": "vegetable", "growth_days": 1},
-    {"id": "tomato", "name": "Tomato", "category": "vegetable", "growth_days": 2},
-    {"id": "strawberry", "name": "Strawberry", "category": "fruit", "growth_days": 3},
-    {"id": "sunflower", "name": "Sunflower", "category": "flower", "growth_days": 2},
-    {"id": "daisy", "name": "Daisy", "category": "flower", "growth_days": 1}
+    {
+      "id": "carrot",
+      "name": "Carrot",
+      "category": "vegetable",
+      "seed_id": "carrot_seed",
+      "produce_id": "carrot",
+      "produce_yield": 2,
+      "waterings_to_harvest": 2
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "category": "vegetable",
+      "seed_id": "tomato_seed",
+      "produce_id": "tomato",
+      "produce_yield": 2,
+      "waterings_to_harvest": 2
+    },
+    {
+      "id": "strawberry",
+      "name": "Strawberry",
+      "category": "fruit",
+      "seed_id": "strawberry_seed",
+      "produce_id": "strawberry",
+      "produce_yield": 2,
+      "waterings_to_harvest": 2
+    },
+    {
+      "id": "sunflower",
+      "name": "Sunflower",
+      "category": "flower",
+      "seed_id": "sunflower_seed",
+      "produce_id": "sunflower",
+      "produce_yield": 2,
+      "waterings_to_harvest": 2
+    },
+    {
+      "id": "daisy",
+      "name": "Daisy",
+      "category": "flower",
+      "seed_id": "daisy_seed",
+      "produce_id": "daisy",
+      "produce_yield": 2,
+      "waterings_to_harvest": 2
+    }
   ]
 }
