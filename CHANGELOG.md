@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **fix(ci): keep artifact-only Android trigger from publishing releases** ([b3e8e92](https://github.com/Lanzkila/LittleWorldGame/commit/b3e8e9280c14ae343f46949a94f2c5d87c831f28)) — By **Lanz Magick**
+  - ✏️ Updated: .github/workflows/android.yml
+
 - **docs(android): document Android texture import requirement** ([7d380e3](https://github.com/Lanzkila/LittleWorldGame/commit/7d380e38ad7f764fd508f52bc0db7a227dab8519)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
 
@@ -50,9 +53,6 @@
 
 - **docs: record Little World release signing identity** ([f827e63](https://github.com/Lanzkila/LittleWorldGame/commit/f827e6346ea8fa668ec09819c0973588b22b11a1)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **fix: detect build trigger across the full push range** ([25f3dae](https://github.com/Lanzkila/LittleWorldGame/commit/25f3dae5be2419f6f6fed5d55c2f6d9535e743e5)) — By **Lanz Magick**
-  - ✏️ Updated: .github/workflows/android.yml
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
