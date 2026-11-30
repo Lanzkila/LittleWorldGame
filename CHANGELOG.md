@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Document the rigged animal model pack and fetch script** ([0be379d](https://github.com/Lanzkila/LittleWorldGame/commit/0be379d8bf8d7141819874baba02d316134d146b)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
 - **Credit Quaternius animated animal models and CC0 source** ([1974331](https://github.com/Lanzkila/LittleWorldGame/commit/19743315b73d15080d864caeadc096eefa28959d)) — By **Lanz Magick**
   - ✏️ Updated: docs/ASSET_CREDITS.md
 
@@ -50,9 +53,6 @@
 
 - **Document pinned 3D asset setup in Android build** ([aa5e13d](https://github.com/Lanzkila/LittleWorldGame/commit/aa5e13de74b7ae294c7983ff540e63bf1b970153)) — By **Lanz Magick**
   - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **Document the stylized environment art foundation** ([e601d07](https://github.com/Lanzkila/LittleWorldGame/commit/e601d078c895c4c7406b3a7747487165321acc34)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
