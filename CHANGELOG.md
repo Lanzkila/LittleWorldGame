@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **docs(android): document Android texture import requirement** ([7d380e3](https://github.com/Lanzkila/LittleWorldGame/commit/7d380e38ad7f764fd508f52bc0db7a227dab8519)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ANDROID_BUILD.md
+
 - **docs(release): record Godot Android export fixes** ([2dffd12](https://github.com/Lanzkila/LittleWorldGame/commit/2dffd12f4dbde6ad421bc2e48416acff66701645)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.11.md
 
@@ -50,9 +53,6 @@
 
 - **fix: detect build trigger across the full push range** ([25f3dae](https://github.com/Lanzkila/LittleWorldGame/commit/25f3dae5be2419f6f6fed5d55c2f6d9535e743e5)) — By **Lanz Magick**
   - ✏️ Updated: .github/workflows/android.yml
-
-- **docs: record changelog and channel build triggers** ([c480812](https://github.com/Lanzkila/LittleWorldGame/commit/c480812c63d9ca7f2d4b7e9930e4c0c251eb593c)) — By **Lanz Magick**
-  - ✏️ Updated: release notes/0.1.0-dev.11.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
