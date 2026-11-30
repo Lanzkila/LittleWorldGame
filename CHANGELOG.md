@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Record dev13 rigged animal imports and full script compilation** ([beb594c](https://github.com/Lanzkila/LittleWorldGame/commit/beb594c668546c4c686651c807e8f7ca6aec426d)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ROADMAP.md
+
 - **Record final dev13 strict artifact-only validation** ([9a0f23c](https://github.com/Lanzkila/LittleWorldGame/commit/9a0f23c3ec557ad3c166dcab94457d3704c5a5cb)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
 
@@ -50,9 +53,6 @@
 
 - **Fail Android validation on Godot script errors and smoke test animal rigs** ([15151fe](https://github.com/Lanzkila/LittleWorldGame/commit/15151fe31bed46de2e6144d9e70b5e479f7d5781)) — By **Lanz Magick**
   - ✏️ Updated: fastlane/Fastfile
-
-- **Fix Godot parser errors revealed by dev13 validation** ([6fa1c09](https://github.com/Lanzkila/LittleWorldGame/commit/6fa1c098bfe3cd196de7874a7d5ab61ccd707b7d)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
