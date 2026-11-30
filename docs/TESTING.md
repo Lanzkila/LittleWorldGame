@@ -95,5 +95,23 @@ No item above is marked as device-tested until it has actually been run in Godot
 - [ ] Load a dev.7/schema-4 save and confirm character, wallet, animal, garden and crafting progress remain after schema-5 migration.
 - [ ] Confirm Store purchases work offline and never request real money.
 
+## NPCs, Quests and Achievements
+- [ ] Find Mira near the starter garden and confirm the prompt says Talk to Mira.
+- [ ] Talk to Mira and confirm the optional "A Fresh Start" quest appears in Quest Journal.
+- [ ] Harvest two produce items after starting the quest and confirm progress updates.
+- [ ] Complete the harvest task and confirm the one-time Coin reward is granted.
+- [ ] Talk to Mira again and confirm the next available task, "A Basket to Share", starts.
+- [ ] Craft a Veggie Basket and confirm the crafting quest completes once.
+- [ ] Find Kai near the exploration area and talk to him to start "Little Nature Walk".
+- [ ] Discover two different wildlife species after starting the quest and confirm the Diamond quest reward.
+- [ ] Talk to Kai again and confirm "A New Friend" can be started.
+- [ ] Adopt an animal and confirm the adoption quest completes.
+- [ ] Open Achievements and check progress for First Harvest, Garden Helper, Wildlife Watcher, Kind Companion and Little Maker.
+- [ ] Confirm an unlocked achievement remains unlocked after closing and relaunching the game.
+- [ ] Confirm completed quests cannot be restarted for repeated rewards.
+- [ ] Leave a quest unfinished, close the game and relaunch; confirm its active state and progress remain.
+- [ ] Confirm there are no daily resets, expiry timers or penalties for leaving a quest unfinished.
+- [ ] Load a dev.8/schema-5 save and confirm prior character, wallet, animal, garden, inventory and Store progress remains after schema-6 migration.
+
 ## Known prototype limitations
-Crop and animal models are generated from primitive meshes. Growth currently advances through watering interactions, not a day/night clock. Inventory previews are colour swatches and text; wardrobe equipment and 3D furniture placement are not implemented yet. The Store is a fixed offline catalog with no online rotations. Godot editor/runtime and Android device testing are still pending.
+NPCs are stationary and use procedural low-poly placeholders. Dialogue is short and linear; there are no schedules, voice acting or relationship systems. Quests are one-time local objectives, not daily challenges. Achievement and quest feedback is text-based. Godot editor/runtime and Android device testing are still pending.
