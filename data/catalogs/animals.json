@@ -1,13 +1,69 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "animals": [
-    {"id": "cat", "name": "Cat", "role": "companion", "habitat": "village", "can_adopt": true},
-    {"id": "dog", "name": "Dog", "role": "companion", "habitat": "village", "can_adopt": true},
-    {"id": "rabbit", "name": "Rabbit", "role": "companion", "habitat": "meadow", "can_adopt": true},
-    {"id": "chicken", "name": "Chicken", "role": "farm", "habitat": "farm", "can_adopt": false},
-    {"id": "deer", "name": "Deer", "role": "wildlife", "habitat": "forest", "can_adopt": false},
-    {"id": "fox", "name": "Fox", "role": "wildlife", "habitat": "forest", "can_adopt": false},
-    {"id": "squirrel", "name": "Squirrel", "role": "wildlife", "habitat": "forest", "can_adopt": false},
-    {"id": "butterfly", "name": "Butterfly", "role": "wildlife", "habitat": "meadow", "can_adopt": false}
+    {
+      "id": "cat",
+      "name": "Cat",
+      "role": "companion",
+      "habitat": "village",
+      "can_adopt": true,
+      "tier": "common"
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "role": "companion",
+      "habitat": "village",
+      "can_adopt": true,
+      "tier": "common"
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit",
+      "role": "companion",
+      "habitat": "meadow",
+      "can_adopt": true,
+      "tier": "uncommon"
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "role": "farm",
+      "habitat": "farm",
+      "can_adopt": false,
+      "tier": "common"
+    },
+    {
+      "id": "deer",
+      "name": "Deer",
+      "role": "wildlife",
+      "habitat": "forest",
+      "can_adopt": false,
+      "tier": "rare"
+    },
+    {
+      "id": "fox",
+      "name": "Fox",
+      "role": "wildlife",
+      "habitat": "forest",
+      "can_adopt": false,
+      "tier": "epic"
+    },
+    {
+      "id": "squirrel",
+      "name": "Squirrel",
+      "role": "wildlife",
+      "habitat": "forest",
+      "can_adopt": false,
+      "tier": "uncommon"
+    },
+    {
+      "id": "butterfly",
+      "name": "Butterfly",
+      "role": "wildlife",
+      "habitat": "meadow",
+      "can_adopt": false,
+      "tier": "legendary"
+    }
   ]
 }
