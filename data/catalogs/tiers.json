@@ -51,5 +51,10 @@
       "color": "#E26BA8",
       "description": "The highest tier, reserved for extraordinary entries."
     }
+  ],
+  "applies_to": [
+    "wardrobe",
+    "animals",
+    "plants"
   ]
 }
