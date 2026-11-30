@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Add stylized 3D world and Android dev12 test coverage** ([1068729](https://github.com/Lanzkila/LittleWorldGame/commit/1068729d54f4d97cee358ce15720893db5c8487d)) — By **Lanz Magick**
+  - ✏️ Updated: docs/TESTING.md
+
 - **Track stylized environment art and remaining character work** ([3bbcfd4](https://github.com/Lanzkila/LittleWorldGame/commit/3bbcfd41cf4216eda982f75c07fdd7d0eaf74202)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
 
@@ -50,9 +53,6 @@
 
 - **Remove remaining box-like avatar accessories and shoes** ([c238e4d](https://github.com/Lanzkila/LittleWorldGame/commit/c238e4d49f9ebffb5f644f34cd13ca5eab9c02f7)) — By **Lanz Magick**
   - ✏️ Updated: scripts/player/character_visual.gd
-
-- **Round NPC silhouettes and add facial details** ([8b79135](https://github.com/Lanzkila/LittleWorldGame/commit/8b79135c2821aad7999f4033967b2509ba9e8901)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/npc_agent.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
