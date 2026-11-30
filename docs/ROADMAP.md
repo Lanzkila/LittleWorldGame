@@ -61,7 +61,7 @@ Validation note: Code and a headless world-performance smoke test are prepared f
 - [ ] Review the complete gameplay presentation on an Android device and check for clipping, missing models or mismatched colours.
 - [ ] Confirm FPS, frame pacing, RAM and heat remain acceptable after the visual polish.
 
-Validation note: The dev.16 headless world startup check passed with 10 MultiMesh draw batches, 152 static nature instances and a ConcavePolygonShape3D terrain collider. The dev.17 visual polish still requires device review.
+Validation note: The dev.16 headless world startup check passed with 10 MultiMesh draw batches, 152 static nature instances and a ConcavePolygonShape3D terrain collider. The dev.17 build passed Godot import, all 14 GDScript compile checks, three rigged-animal animation smoke tests, main-island startup with 10 MultiMesh batches / 166 static nature instances / terrain collider, signed APK export and direct Pre-release publication in run [46519447998](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46519447998). Physical-device review and performance measurements remain open.
 
 ## Phase 2 — Character creator
 
