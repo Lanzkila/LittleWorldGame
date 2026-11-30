@@ -1,0 +1,56 @@
+require "shellwords"
+
+default_platform(:android)
+
+platform :android do
+  desc "Validate the version source and import/parse the Godot project"
+  lane :validate do
+    sh("ruby scripts/build/version.rb --check")
+    sh("godot --headless --editor --path . --quit")
+  end
+
+  desc "Build a signed Android APK with the configured Godot export preset"
+  lane :build do
+    version = sh("ruby scripts/build/version.rb --print").strip
+    apk_path = "build/android/LittleWorld-#{version}.apk"
+
+    sh("mkdir -p build/android")
+    sh("godot --headless --path . --export-release Android #{Shellwords.escape(apk_path)}")
+
+    UI.user_error!("Godot did not produce #{apk_path}") unless File.file?(apk_path) && File.size(apk_path).positive?
+    UI.success("Built #{apk_path}")
+  end
+
+  desc "Verify APK package identity, version and release signature"
+  lane :verify do
+    version = sh("ruby scripts/build/version.rb --print").strip
+    apk_path = "build/android/LittleWorld-#{version}.apk"
+    sdk_root = ENV["ANDROID_HOME"] || ENV["ANDROID_SDK_ROOT"]
+    UI.user_error!("ANDROID_HOME/ANDROID_SDK_ROOT is not configured") if sdk_root.to_s.empty?
+
+    build_tools_root = File.join(sdk_root, "build-tools")
+    build_tools_version = Dir.children(build_tools_root).select { |entry| entry.match?(/\\A\\d+(?:\\.\\d+)+\\z/) }.max_by { |entry| Gem::Version.new(entry) }
+    UI.user_error!("Android build-tools are missing") if build_tools_version.nil?
+
+    tools_dir = File.join(build_tools_root, build_tools_version)
+    aapt = File.join(tools_dir, "aapt")
+    apksigner = File.join(tools_dir, "apksigner")
+    badging = sh("#{Shellwords.escape(aapt)} dump badging #{Shellwords.escape(apk_path)}", log: false)
+
+    package_name = badging[/package: name='([^']+)'/, 1]
+    version_name = badging[/versionName='([^']+)'/, 1]
+    UI.user_error!("Unexpected package name: #{package_name.inspect}") unless package_name == "com.lanzkila.littleworld"
+    UI.user_error!("Unexpected APK version: #{version_name.inspect}") unless version_name == version
+
+    sh("#{Shellwords.escape(apksigner)} verify --verbose --print-certs #{Shellwords.escape(apk_path)}")
+    sh("sha256sum #{Shellwords.escape(apk_path)}")
+    UI.success("APK identity, version and signature are valid")
+  end
+
+  desc "Run the full local Android build sequence"
+  lane :release do
+    validate
+    build
+    verify
+  end
+end
