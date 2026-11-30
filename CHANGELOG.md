@@ -9,6 +9,15 @@
 
 ### ✦ Recent changes
 
+- **Fix Godot parser errors revealed by dev13 validation** ([6fa1c09](https://github.com/Lanzkila/LittleWorldGame/commit/6fa1c098bfe3cd196de7874a7d5ab61ccd707b7d)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
+- **Fix Godot parser errors revealed by dev13 validation** ([15c92c6](https://github.com/Lanzkila/LittleWorldGame/commit/15c92c6909473977dad3ba95c4bcb499272a0445)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/ui/hud.gd
+
+- **Fix Godot parser errors revealed by dev13 validation** ([67447e9](https://github.com/Lanzkila/LittleWorldGame/commit/67447e991a8b3931135843c6d116364f7c6c6f9f)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/autoload/save_manager.gd
+
 - **Bump Little World to 0.1.0-dev.13** ([7084a11](https://github.com/Lanzkila/LittleWorldGame/commit/7084a11df09fc623f1593043c8fe6229dc0126dd)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -44,15 +53,6 @@
 
 - **Use rigged animated GLB animals for dog fox and deer** ([2318507](https://github.com/Lanzkila/LittleWorldGame/commit/23185074223fb36e3567e143977257700c6a6985)) — By **Lanz Magick**
   - ✏️ Updated: scripts/animals/animal_agent.gd
-
-- **Fetch pinned animated animals before Godot model import** ([222e9b4](https://github.com/Lanzkila/LittleWorldGame/commit/222e9b40164b4b33bb75152a21af69a375c2b3f2)) — By **Lanz Magick**
-  - ✏️ Updated: fastlane/Fastfile
-
-- **Add pinned animated animal GLB asset fetcher** ([27be94c](https://github.com/Lanzkila/LittleWorldGame/commit/27be94c134cfbafc3259aa2f09a893477bcbf4e0)) — By **Lanz Magick**
-  - ➕ Added: scripts/assets/fetch_quaternius_animals.sh
-
-- **Write dev13 animated animal model release notes before build** ([d5795db](https://github.com/Lanzkila/LittleWorldGame/commit/d5795dbf42ced9e5245ebbb3bdee99af20941314)) — By **Lanz Magick**
-  - ➕ Added: release notes/0.1.0-dev.13.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
