@@ -101,6 +101,7 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 
 ## Phase 7 — Polish and release preparation
 
+- [x] Add first-pass Little World logo artwork and an illustrated title intro that opens the existing island on key, click, controller or touch input.
 - [ ] Accessibility, localization and audio settings.
 - [ ] Save migration and backup/export checks.
 - [ ] Device compatibility, performance and memory testing.

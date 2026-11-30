@@ -2,6 +2,13 @@
 
 Use this checklist after opening the project in a compatible Godot 4 editor.
 
+## Intro and launch screen
+- [ ] Confirm the illustrated Little World title screen appears before the island.
+- [ ] Press a keyboard key and confirm the main island opens exactly once.
+- [ ] Click or press a controller button and confirm the main island opens.
+- [ ] Tap the screen on Android and confirm the main island opens without requiring a keyboard.
+- [ ] Confirm the intro artwork fills both phone and desktop aspect ratios without exposing empty borders.
+
 ## Project startup
 - [ ] Import the repository using `project.godot`.
 - [ ] Confirm there are no script parse errors or missing resources.

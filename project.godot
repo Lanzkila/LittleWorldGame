@@ -8,7 +8,7 @@ config_version=5
 config/name="Little World"
 config/description="A cozy offline island adventure for the whole family."
 config/version="0.1.0-dev.11"
-run/main_scene="res://scenes/world/main.tscn"
+run/main_scene="res://scenes/ui/intro.tscn"
 
 [autoload]
 

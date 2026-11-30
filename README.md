@@ -20,7 +20,7 @@ A cozy, offline-friendly 3D island adventure designed to be welcoming to childre
 2. Import this repository by selecting its `project.godot` file.
 3. Press **F6** to run the current scene, or **F5** to run the project.
 
-The current scene is an early blockout prototype with a sandy shoreline, grassy center, solid trees and rocks, a path to the starter cabin and four interactive garden plots. Mira and Kai are stationary friendly NPCs who offer optional island quests. The island, animal and crop visuals use generated 3D shapes, not final art assets.
+On launch, Little World opens its illustrated title screen; press any key, click, controller button or touch the screen to enter the island. The playable scene remains an early blockout prototype with a sandy shoreline, grassy center, solid trees and rocks, a path to the starter cabin and four interactive garden plots. Mira and Kai are stationary friendly NPCs who offer optional island quests. The island, animal and crop visuals use generated 3D shapes, not final art assets.
 
 ## Prototype controls
 
@@ -39,7 +39,8 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 
 ## Repository map
 
-- `scenes/` — Godot scenes.
+- `assets/branding/` — Little World logo and title-screen artwork.
+- `scenes/` — Godot scenes, including the launch intro.
 - `scripts/` — gameplay and UI scripts.
 - `data/catalogs/` — data definitions for wardrobe, animals, plants, the shared six-tier catalog, recipes, items, quests, achievements and the Store.
 - `docs/` — design, architecture, roadmap and [Android APK build instructions](docs/ANDROID_BUILD.md).
