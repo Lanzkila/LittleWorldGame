@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **test(world): report terrain collision creation in startup smoke log** ([7e8a450](https://github.com/Lanzkila/LittleWorldGame/commit/7e8a45089cba706c082e59293454280a609c70b6)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
 - **test(world): remove isolated SceneTree smoke harness** ([152d3f9](https://github.com/Lanzkila/LittleWorldGame/commit/152d3f9099627ae102c9081cf67a7dba89bb8177)) — By **Lanz Magick**
   - ➖ Deleted: scripts/tests/world_perf_smoke_test.gd
 
@@ -49,13 +52,6 @@
   - ✏️ Updated: scripts/world/island_world.gd
 
 - **perf(world): batch static nature and reduce mobile physics load** ([79f9801](https://github.com/Lanzkila/LittleWorldGame/commit/79f98015838bb70e3c34b9c869fb6128728895b8)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/island_world.gd
-
-## 2026-11-30
-
-### ✦ Recent changes
-
-- **fix(water): calculate shoreline foam from local plane coordinates** ([fadedf3](https://github.com/Lanzkila/LittleWorldGame/commit/fadedf30a6a63d2267875b0bc3294b6fac1934a3)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
