@@ -60,7 +60,7 @@ func _describe_active_quest(quest_id: String) -> String:
         return greeting
     var records := SaveManager.get_quest_records()
     var progress := 0
-    var target_count := max(1, int(definition.get("target_count", 1)))
+    var target_count: int = maxi(1, int(definition.get("target_count", 1)))
     for record in records:
         if str(record.get("id", "")) == quest_id:
             progress = int(record.get("progress", 0))
