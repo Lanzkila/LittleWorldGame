@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **docs: record prepared Android signing key** ([20be625](https://github.com/Lanzkila/LittleWorldGame/commit/20be62551e19c5db90dc9308c95a485782946a34)) — By **Lanz Magick**
+  - ✏️ Updated: release notes/0.1.0-dev.11.md
+
+- **docs: record Little World release signing identity** ([f827e63](https://github.com/Lanzkila/LittleWorldGame/commit/f827e6346ea8fa668ec09819c0973588b22b11a1)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ANDROID_BUILD.md
+
 - **fix: detect build trigger across the full push range** ([25f3dae](https://github.com/Lanzkila/LittleWorldGame/commit/25f3dae5be2419f6f6fed5d55c2f6d9535e743e5)) — By **Lanz Magick**
   - ✏️ Updated: .github/workflows/android.yml
 
@@ -59,18 +65,6 @@
 - **assets: add Little World logo and title screen artwork** ([850cb4c](https://github.com/Lanzkila/LittleWorldGame/commit/850cb4c29ebac03ecd21416b5d5626237e00b6e3)) — By **Lanz Magick**
   - ➕ Added: assets/branding/little_world_logo.webp
   - ➕ Added: assets/branding/little_world_title_screen.webp
-
-- **feat: add Little World title intro scene** ([ab9c370](https://github.com/Lanzkila/LittleWorldGame/commit/ab9c37029b4340015c2bd0224cc5dfdf72150849)) — By **Lanz Magick**
-  - ✏️ Updated: README.md
-  - ➕ Added: assets/branding/README.md
-  - ✏️ Updated: docs/ROADMAP.md
-  - ✏️ Updated: docs/TESTING.md
-  - ✏️ Updated: project.godot
-  - ➕ Added: scenes/ui/intro.tscn
-  - ➕ Added: scripts/ui/intro.gd
-
-- **docs: record Little World logo and intro artwork** ([d414977](https://github.com/Lanzkila/LittleWorldGame/commit/d41497730544b12f82735221bf64d790b81d8ab8)) — By **Lanz Magick**
-  - ✏️ Updated: release notes/0.1.0-dev.11.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
