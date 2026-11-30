@@ -32,7 +32,7 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 - [ ] Open the project in Godot and validate the scene, scripts and collisions.
 - [ ] Test on a modest Android device and profile performance.
 
-**Validation note:** The first stylized environment-art pass is now present in source, alongside the interaction and pause systems. The pinned model importer still needs a clean Godot headless import, followed by in-editor visual review and an Android device test.
+**Validation note:** The first stylized environment-art pass and pinned model importer passed a clean Godot 4.7.2 headless import in Actions run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892). In-editor visual review, actual gameplay and Android device tests remain open.
 
 ## Phase 2 — Character creator
 
@@ -114,11 +114,12 @@ Part 1 covers the first playable island, its core offline gameplay systems and r
 - [ ] Save migration and backup/export checks.
 - [ ] Device compatibility, performance and memory testing.
 - [x] Add the versioned Android export preset, two-secret keystore workflow, Fastlane lanes and Ruby/Kotlin version synchronization.
-- [x] Run the GitHub Actions Android build and verify its APK artifact/signature.
+- [x] Run the first GitHub Actions Android build and verify its APK artifact/signature.
+- [x] Re-run the stylized-art dev.12 build, verify the pinned assets and APK signature, and confirm artifact-only publishing does not create a GitHub Release.
 - [ ] Install and test the signed APK on a real Android device.
 - [ ] Windows/PC export validation.
 
-**Build pipeline note:** The first signed Android APK for `0.1.0-dev.11` was exported and verified successfully by GitHub Actions run [46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960). The stylized-art update is version `0.1.0-dev.12`; its clean asset import and Android build validation are pending. Device installation, interactive gameplay and performance checks remain open; Part 2 stays blocked.
+**Build pipeline note:** The first signed Android APK for `0.1.0-dev.11` was exported and verified in run [46440148960](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46440148960). The stylized-art update `0.1.0-dev.12` also passed pinned asset hash checks, Godot 4.7.2 headless import, signed APK export, package/version/signature verification and artifact upload in run [46446644892](https://github.com/Lanzkila/LittleWorldGame/actions/runs/46446644892). The artifact-only guard skipped GitHub Release publishing. Physical-device visuals, interactive gameplay and performance checks remain open; Part 2 stays blocked.
 
 ## Part 1 completion gate
 
