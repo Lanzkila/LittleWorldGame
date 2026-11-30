@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **Credit Quaternius animated animal models and CC0 source** ([1974331](https://github.com/Lanzkila/LittleWorldGame/commit/19743315b73d15080d864caeadc096eefa28959d)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ASSET_CREDITS.md
+
 - **Use rigged animated GLB animals for dog fox and deer** ([2318507](https://github.com/Lanzkila/LittleWorldGame/commit/23185074223fb36e3567e143977257700c6a6985)) — By **Lanz Magick**
   - ✏️ Updated: scripts/animals/animal_agent.gd
 
@@ -50,9 +53,6 @@
 
 - **Document the stylized environment art foundation** ([e601d07](https://github.com/Lanzkila/LittleWorldGame/commit/e601d078c895c4c7406b3a7747487165321acc34)) — By **Lanz Magick**
   - ✏️ Updated: README.md
-
-- **Document Quaternius CC0 environment asset credits** ([3726574](https://github.com/Lanzkila/LittleWorldGame/commit/3726574dcc85495044f3e665015624b9f7c62a7c)) — By **Lanz Magick**
-  - ➕ Added: docs/ASSET_CREDITS.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
