@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **chore(version): bump Little World to 0.1.0-dev.14** ([1136825](https://github.com/Lanzkila/LittleWorldGame/commit/11368251ba6bdde4640147e1be423e9630f7b03c)) — By **Lanz Magick**
+  - ✏️ Updated: builtsrc/version.kt
+
+- **docs(release): prepare Little World dev14 notes** ([62f5646](https://github.com/Lanzkila/LittleWorldGame/commit/62f5646c06f8124880a009ffefd0b4e50c10a573)) — By **Lanz Magick**
+  - ➕ Added: release notes/0.1.0-dev.14.md
+
 - **Document release assets as the normal APK distribution path** ([4b671d9](https://github.com/Lanzkila/LittleWorldGame/commit/4b671d9999b5419daa40b301f869a08f83e1009c)) — By **Lanz Magick**
   - ✏️ Updated: README.md
 
@@ -47,12 +53,6 @@
 
 - **Fix remaining GDScript types and match imported animal animation names** ([e70c4d2](https://github.com/Lanzkila/LittleWorldGame/commit/e70c4d2498399dfc08d8b91ca26c1510844df5d5)) — By **Lanz Magick**
   - ✏️ Updated: scripts/animals/animal_agent.gd
-
-- **Fix remaining GDScript types and match imported animal animation names** ([732a868](https://github.com/Lanzkila/LittleWorldGame/commit/732a8688280ad9bfcb567c150ee3c9685ba40db5)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/npc_agent.gd
-
-- **Fix remaining GDScript types and match imported animal animation names** ([a8564bd](https://github.com/Lanzkila/LittleWorldGame/commit/a8564bd639e8823f2d42ff5830923335fd4f51a8)) — By **Lanz Magick**
-  - ✏️ Updated: scripts/world/garden_plot.gd
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
