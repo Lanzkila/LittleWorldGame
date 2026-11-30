@@ -225,8 +225,15 @@ jobs:
               exit 1
             fi
 
-            # Trigger-file pushes publish automatically after validation.
-            PUBLISH_RELEASE=true
+            # Release triggers publish automatically, but the test trigger is artifact-only.
+            if [[ "$TEST_TRIGGER" != "true" ]]; then
+              PUBLISH_RELEASE=true
+            fi
+          fi
+
+          if [[ "$TEST_TRIGGER" == "true" && "$PUBLISH_RELEASE" != "false" ]]; then
+            echo "::error::Artifact-only test trigger must never publish a GitHub Release."
+            exit 1
           fi
 
           if [[ "$SOURCE_PRERELEASE" == "true" ]]; then
