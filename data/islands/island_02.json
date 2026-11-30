@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "island_02",
+  "display_name": "Island 02",
+  "status": "locked_preview",
+  "visible_from": "main_island_north_shore",
+  "playable": false,
+  "collidable": false,
+  "has_interactions": false,
+  "travel_enabled": false,
+  "preview_scene": "res://scenes/world/island_02_preview.tscn",
+  "future_scene": null,
+  "preview_position_relative_to_main_island": [2.0, 0.0, -69.0],
+  "planned_biomes": [
+    "coastal_cliffs",
+    "pinewood",
+    "high_meadow",
+    "hidden_cove"
+  ],
+  "unlock_rule": "Available only after the main island is stable and the expansion is developed.",
+  "notes": [
+    "The current preview is scenery only and must not be reachable by the player.",
+    "Do not add collision, interaction zones, teleporters, boats or travel UI until the island is implemented.",
+    "When activated in a future update, create a separate playable island scene and keep its stable ID as island_02."
+  ]
+}

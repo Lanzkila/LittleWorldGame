@@ -72,3 +72,11 @@ The order below prioritizes a small, testable offline game before expanding its 
 ## Later expansion — More islands
 
 Only begin after the first island is stable. New islands must be optional content that reuses the same character, inventory, economy and save systems.
+
+
+## Later expansion — Island 02 preview
+
+- [x] Define a locked second-island blueprint.
+- [x] Add a distant visual-only island silhouette that can be seen from the main island.
+- [x] Keep Island 02 non-playable, non-collidable and without travel logic.
+- [ ] Replace the preview with a fully designed playable island only after the first island is stable.

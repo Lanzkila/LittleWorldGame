@@ -70,3 +70,10 @@ The Store, inventory and purchase flow are planned systems. The current prototyp
 The core game must remain playable with the device in airplane mode. Player profile, wallet, inventory, discoveries and world progress are stored locally. No account, external hosting, backend or cloud service is required for the planned single-player experience.
 
 This means cloud sync, online multiplayer and remote content delivery are outside the first release scope. New content will be delivered through normal game updates.
+
+
+## Distant island preview
+
+A second island is visible from the north-facing side of the first island as a distant locked landmark. In the first release it is only a visual silhouette with cliffs, a green summit, a few tree shapes and a locked beacon label. It has no collision, interaction, transport or playable terrain. The preview must never replace or distract from the first-island playable boundary.
+
+The blueprint ID is `island_02`. Its future planned biomes are coastal cliffs, pinewood, high meadow and a hidden cove. The second island can only become playable after the main island is stable and the expansion is developed.

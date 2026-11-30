@@ -3,6 +3,7 @@ extends Node3D
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const HUD_SCENE: PackedScene = preload("res://scenes/ui/hud.tscn")
 const INTERACTABLE_SCRIPT: Script = preload("res://scripts/world/interactable.gd")
+const ISLAND_02_PREVIEW_SCENE: PackedScene = preload("res://scenes/world/island_02_preview.tscn")
 const ISLAND_RADIUS: float = 32.0
 
 func _ready() -> void:
@@ -12,6 +13,7 @@ func _ready() -> void:
     _create_scenery()
     _create_path_to_home()
     _create_starter_garden()
+    _add_locked_island_preview()
 
     var player := PLAYER_SCENE.instantiate() as CharacterBody3D
     if player == null:
@@ -24,6 +26,10 @@ func _ready() -> void:
     add_child(hud)
     if hud.has_method("set_player"):
         hud.set_player(player)
+
+func _add_locked_island_preview() -> void:
+    var preview := ISLAND_02_PREVIEW_SCENE.instantiate()
+    add_child(preview)
 
 func _create_environment() -> void:
     var world_environment := WorldEnvironment.new()
