@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **fix(world): keep cottage and footpath aligned to terrain** ([3020837](https://github.com/Lanzkila/LittleWorldGame/commit/3020837b26b0a2e6e7d9fff1853ebab803eef29b)) — By **Lanz Magick**
+  - ✏️ Updated: scripts/world/island_world.gd
+
 - **feat(world): replace flat island disc with rolling coastal terrain** ([d9fad72](https://github.com/Lanzkila/LittleWorldGame/commit/d9fad72f842e8e319834138db11dc4f409139a62)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/island_world.gd
 
@@ -50,9 +53,6 @@
 
 - **Record final strict dev13 build, model smoke tests and APK checksum** ([8ce0ce2](https://github.com/Lanzkila/LittleWorldGame/commit/8ce0ce2ec18e517ca6f010b2383103da839dd0fe)) — By **Lanz Magick**
   - ✏️ Updated: release notes/0.1.0-dev.13.md
-
-- **Document all-script GDScript compile smoke test in Fastlane** ([1ffe655](https://github.com/Lanzkila/LittleWorldGame/commit/1ffe655d9d171b5fafa00100bc9d3c2f413cba95)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
