@@ -567,7 +567,7 @@ func _create_rock(origin: Vector3) -> void:
 
 func _create_small_cabin() -> void:
     var cabin_body := StaticBody3D.new()
-    cabin_body.position = Vector3(-8.0, _terrain_height(-8.0, -6.0), -6.0)
+    cabin_body.position = Vector3(0.0, _terrain_height(-8.0, -6.0), 0.0)
     add_child(cabin_body)
 
     var wall_material := _make_material(Color(0.90, 0.78, 0.60), 0.92)
@@ -671,7 +671,7 @@ func _create_path_to_home() -> void:
         var progress := float(index) / 12.0
         var position := Vector3(
             lerpf(0.0, -7.0, progress),
-            _terrain_height(lerpf(0.0, -7.0, progress), lerpf(4.0, -4.4, progress)) + 0.04,
+            0.04,
             lerpf(4.0, -4.4, progress)
         )
         var stone_scale := 0.72 + float(index % 3) * 0.12
