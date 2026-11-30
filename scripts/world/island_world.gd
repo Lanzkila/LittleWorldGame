@@ -204,7 +204,9 @@ render_mode specular_schlick_ggx;
 uniform vec3 deep_water : source_color = vec3(0.035, 0.26, 0.43);
 uniform vec3 shallow_water : source_color = vec3(0.15, 0.52, 0.63);
 uniform vec3 foam_color : source_color = vec3(0.70, 0.88, 0.84);
+varying vec2 water_local_position;
 void vertex() {
+    water_local_position = VERTEX.xz;
     float wave_a = sin(VERTEX.x * 0.12 + TIME * 0.48) * 0.055;
     float wave_b = cos(VERTEX.z * 0.15 - TIME * 0.37) * 0.042;
     float wave_c = sin((VERTEX.x + VERTEX.z) * 0.22 + TIME * 0.29) * 0.018;
@@ -215,7 +217,7 @@ void fragment() {
     float fine = sin(UV.x * 78.0 + UV.y * 61.0 + TIME * 0.55) * 0.035;
     float blend_value = clamp(0.48 + broad * 0.16 + fine, 0.0, 1.0);
     vec3 water_color = mix(deep_water, shallow_water, blend_value);
-    float shore_distance = abs(length(VERTEX.xz) - 31.7);
+    float shore_distance = abs(length(water_local_position) - 31.7);
     float shore_foam = (1.0 - smoothstep(0.0, 1.7, shore_distance)) * (0.16 + 0.08 * sin(TIME * 1.1 + UV.x * 45.0));
     ALBEDO = mix(water_color, foam_color, shore_foam);
     ROUGHNESS = 0.28;
