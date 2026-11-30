@@ -1,0 +1,288 @@
+extends Area3D
+
+@export var species_id: String = "cat"
+@export var display_name: String = "Cat"
+@export var role: String = "wildlife"
+@export var can_adopt: bool = false
+@export var owner_player: Node3D
+@export var wander_radius: float = 4.0
+@export var move_speed: float = 1.25
+
+var _visual_root: Node3D
+var _nameplate: Label3D
+var _origin: Vector3
+var _wander_target: Vector3
+var _wander_timer: float = 0.0
+var _is_companion: bool = false
+var _companion_id: String = ""
+
+func setup_companion(owner: Node3D, record: Dictionary) -> void:
+    owner_player = owner
+    _is_companion = true
+    _companion_id = str(record.get("id", ""))
+    display_name = str(record.get("name", display_name))
+
+func _ready() -> void:
+    add_to_group("interactable")
+    collision_layer = 1
+    collision_mask = 2
+    monitoring = true
+    monitorable = true
+    _origin = global_position
+    _create_interaction_shape()
+    _build_visual()
+    if role == "companion" and not _is_companion:
+        _choose_wander_target()
+
+func _process(delta: float) -> void:
+    if _is_companion:
+        _update_companion_follow(delta)
+    elif role == "wildlife" or role == "farm" or role == "companion":
+        _update_wandering(delta)
+
+func _create_interaction_shape() -> void:
+    var collision := CollisionShape3D.new()
+    var shape := SphereShape3D.new()
+    shape.radius = 1.15
+    collision.shape = shape
+    collision.position = Vector3(0.0, 0.8, 0.0)
+    add_child(collision)
+
+func _build_visual() -> void:
+    _visual_root = Node3D.new()
+    _visual_root.name = "AnimalVisual"
+    add_child(_visual_root)
+
+    match species_id:
+        "cat":
+            _build_cat()
+        "dog":
+            _build_dog()
+        "rabbit":
+            _build_rabbit()
+        "chicken":
+            _build_chicken()
+        "deer":
+            _build_deer()
+        "fox":
+            _build_fox()
+        "squirrel":
+            _build_squirrel()
+        "butterfly":
+            _build_butterfly()
+        _:
+            _add_ellipsoid("Body", Vector3(0.0, 0.55, 0.0), Vector3(0.55, 0.4, 0.72), Color(0.65, 0.64, 0.58))
+
+    if _is_companion:
+        _nameplate = Label3D.new()
+        _nameplate.text = display_name
+        _nameplate.position = Vector3(0.0, 1.75, 0.0)
+        _nameplate.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+        _nameplate.fixed_size = true
+        _nameplate.font_size = 24
+        _nameplate.pixel_size = 0.012
+        _nameplate.outline_size = 8
+        _nameplate.outline_modulate = Color(0.08, 0.12, 0.12, 1.0)
+        _visual_root.add_child(_nameplate)
+
+func _build_cat() -> void:
+    var fur := Color(0.88, 0.76, 0.59)
+    _add_ellipsoid("Body", Vector3(0.0, 0.52, 0.0), Vector3(0.55, 0.42, 0.82), fur)
+    _add_ellipsoid("Head", Vector3(0.0, 0.94, -0.55), Vector3(0.43, 0.42, 0.42), fur)
+    _add_cone("EarLeft", Vector3(-0.25, 1.30, -0.62), 0.16, 0.42, fur)
+    _add_cone("EarRight", Vector3(0.25, 1.30, -0.62), 0.16, 0.42, fur)
+    _add_ellipsoid("Muzzle", Vector3(0.0, 0.80, -0.92), Vector3(0.20, 0.13, 0.16), Color(0.98, 0.86, 0.81))
+    _add_eyes()
+    _add_legs(fur, 0.31, 0.48)
+    _add_ellipsoid("Tail", Vector3(0.0, 0.93, 0.72), Vector3(0.12, 0.13, 0.52), fur, Vector3(0.0, 0.0, 0.8))
+
+func _build_dog() -> void:
+    var fur := Color(0.70, 0.48, 0.29)
+    _add_ellipsoid("Body", Vector3(0.0, 0.52, 0.0), Vector3(0.58, 0.43, 0.88), fur)
+    _add_ellipsoid("Head", Vector3(0.0, 0.95, -0.58), Vector3(0.43, 0.42, 0.43), fur)
+    _add_ellipsoid("EarLeft", Vector3(-0.34, 0.94, -0.54), Vector3(0.16, 0.30, 0.20), fur, Vector3(0.2, 0.0, -0.25))
+    _add_ellipsoid("EarRight", Vector3(0.34, 0.94, -0.54), Vector3(0.16, 0.30, 0.20), fur, Vector3(-0.2, 0.0, 0.25))
+    _add_ellipsoid("Muzzle", Vector3(0.0, 0.78, -0.92), Vector3(0.23, 0.16, 0.18), Color(0.92, 0.84, 0.72))
+    _add_eyes()
+    _add_legs(fur, 0.34, 0.52)
+    _add_ellipsoid("Tail", Vector3(0.0, 0.78, 0.82), Vector3(0.13, 0.13, 0.40), fur, Vector3(0.7, 0.0, 0.0))
+
+func _build_rabbit() -> void:
+    var fur := Color(0.86, 0.84, 0.78)
+    _add_ellipsoid("Body", Vector3(0.0, 0.42, 0.0), Vector3(0.48, 0.38, 0.65), fur)
+    _add_ellipsoid("Head", Vector3(0.0, 0.88, -0.48), Vector3(0.39, 0.38, 0.38), fur)
+    _add_ellipsoid("EarLeft", Vector3(-0.18, 1.32, -0.52), Vector3(0.13, 0.52, 0.15), fur, Vector3(0.0, 0.0, -0.15))
+    _add_ellipsoid("EarRight", Vector3(0.18, 1.32, -0.52), Vector3(0.13, 0.52, 0.15), fur, Vector3(0.0, 0.0, 0.15))
+    _add_ellipsoid("Tail", Vector3(0.0, 0.45, 0.58), Vector3(0.20, 0.20, 0.20), Color(1.0, 0.97, 0.93))
+    _add_eyes()
+    _add_legs(fur, 0.25, 0.34)
+
+func _build_chicken() -> void:
+    var feather := Color(0.96, 0.91, 0.76)
+    _add_ellipsoid("Body", Vector3(0.0, 0.52, 0.0), Vector3(0.48, 0.50, 0.55), feather)
+    _add_ellipsoid("Head", Vector3(0.0, 1.02, -0.28), Vector3(0.28, 0.29, 0.28), feather)
+    _add_cone("Beak", Vector3(0.0, 0.93, -0.57), 0.10, 0.20, Color(0.95, 0.60, 0.16))
+    _add_ellipsoid("Comb", Vector3(0.0, 1.31, -0.25), Vector3(0.12, 0.16, 0.10), Color(0.82, 0.18, 0.18))
+    _add_legs(Color(0.92, 0.55, 0.14), 0.18, 0.26)
+
+func _build_deer() -> void:
+    var fur := Color(0.62, 0.42, 0.26)
+    _add_ellipsoid("Body", Vector3(0.0, 0.84, 0.0), Vector3(0.54, 0.55, 0.90), fur)
+    _add_ellipsoid("Neck", Vector3(0.0, 1.22, -0.48), Vector3(0.28, 0.48, 0.30), fur, Vector3(-0.35, 0.0, 0.0))
+    _add_ellipsoid("Head", Vector3(0.0, 1.48, -0.70), Vector3(0.30, 0.31, 0.34), fur)
+    _add_ellipsoid("Muzzle", Vector3(0.0, 1.34, -0.97), Vector3(0.18, 0.14, 0.18), Color(0.89, 0.78, 0.66))
+    _add_legs(fur, 0.36, 0.57)
+    _add_cone("AntlerLeft", Vector3(-0.20, 1.85, -0.65), 0.08, 0.56, Color(0.76, 0.65, 0.48))
+    _add_cone("AntlerRight", Vector3(0.20, 1.85, -0.65), 0.08, 0.56, Color(0.76, 0.65, 0.48))
+    _add_eyes()
+
+func _build_fox() -> void:
+    var fur := Color(0.88, 0.38, 0.16)
+    _add_ellipsoid("Body", Vector3(0.0, 0.48, 0.0), Vector3(0.52, 0.40, 0.82), fur)
+    _add_ellipsoid("Chest", Vector3(0.0, 0.45, -0.42), Vector3(0.32, 0.32, 0.28), Color(0.97, 0.88, 0.73))
+    _add_ellipsoid("Head", Vector3(0.0, 0.91, -0.57), Vector3(0.38, 0.38, 0.40), fur)
+    _add_cone("EarLeft", Vector3(-0.23, 1.28, -0.58), 0.13, 0.48, fur)
+    _add_cone("EarRight", Vector3(0.23, 1.28, -0.58), 0.13, 0.48, fur)
+    _add_cone("Muzzle", Vector3(0.0, 0.78, -0.92), 0.14, 0.34, Color(0.98, 0.88, 0.72))
+    _add_legs(fur, 0.30, 0.48)
+    _add_ellipsoid("Tail", Vector3(0.0, 0.64, 0.86), Vector3(0.27, 0.28, 0.64), fur)
+    _add_ellipsoid("TailTip", Vector3(0.0, 0.62, 1.20), Vector3(0.20, 0.21, 0.22), Color(0.98, 0.95, 0.88))
+    _add_eyes()
+
+func _build_squirrel() -> void:
+    var fur := Color(0.57, 0.31, 0.16)
+    _add_ellipsoid("Body", Vector3(0.0, 0.52, 0.0), Vector3(0.38, 0.52, 0.42), fur)
+    _add_ellipsoid("Head", Vector3(0.0, 1.02, -0.18), Vector3(0.32, 0.32, 0.30), fur)
+    _add_ellipsoid("Tail", Vector3(0.0, 1.00, 0.48), Vector3(0.34, 0.54, 0.25), fur, Vector3(-0.45, 0.0, 0.0))
+    _add_ellipsoid("Belly", Vector3(0.0, 0.48, -0.25), Vector3(0.22, 0.30, 0.12), Color(0.91, 0.75, 0.56))
+    _add_legs(fur, 0.22, 0.24)
+    _add_eyes()
+
+func _build_butterfly() -> void:
+    var wing := Color(0.62, 0.48, 0.91)
+    _add_ellipsoid("Body", Vector3(0.0, 0.62, 0.0), Vector3(0.09, 0.34, 0.10), Color(0.20, 0.16, 0.30))
+    _add_ellipsoid("LeftWing", Vector3(-0.28, 0.72, 0.0), Vector3(0.32, 0.30, 0.08), wing)
+    _add_ellipsoid("RightWing", Vector3(0.28, 0.72, 0.0), Vector3(0.32, 0.30, 0.08), Color(0.94, 0.52, 0.72))
+    _add_ellipsoid("Head", Vector3(0.0, 0.91, -0.02), Vector3(0.13, 0.13, 0.13), Color(0.20, 0.16, 0.30))
+
+func _add_eyes() -> void:
+    _add_ellipsoid("EyeLeft", Vector3(-0.14, 0.98, -0.88), Vector3(0.055, 0.065, 0.035), Color(0.10, 0.08, 0.07))
+    _add_ellipsoid("EyeRight", Vector3(0.14, 0.98, -0.88), Vector3(0.055, 0.065, 0.035), Color(0.10, 0.08, 0.07))
+
+func _add_legs(color: Color, x_span: float, z_span: float) -> void:
+    for x_side in [-1.0, 1.0]:
+        for z_side in [-1.0, 1.0]:
+            _add_ellipsoid(
+                "Leg",
+                Vector3(x_side * x_span, 0.20, z_side * z_span),
+                Vector3(0.12, 0.28, 0.13),
+                color
+            )
+
+func _add_ellipsoid(part_name: String, position: Vector3, size: Vector3, color: Color, rotation_value: Vector3 = Vector3.ZERO) -> void:
+    var mesh_instance := MeshInstance3D.new()
+    mesh_instance.name = part_name
+    var mesh := SphereMesh.new()
+    mesh.radius = 0.5
+    mesh.height = 1.0
+    mesh_instance.mesh = mesh
+    mesh_instance.position = position
+    mesh_instance.scale = size
+    mesh_instance.rotation = rotation_value
+    mesh_instance.material_override = _make_material(color)
+    _visual_root.add_child(mesh_instance)
+
+func _add_cone(part_name: String, position: Vector3, radius: float, height: float, color: Color) -> void:
+    var mesh_instance := MeshInstance3D.new()
+    mesh_instance.name = part_name
+    var mesh := CylinderMesh.new()
+    mesh.top_radius = 0.0
+    mesh.bottom_radius = radius
+    mesh.height = height
+    mesh.radial_segments = 8
+    mesh_instance.mesh = mesh
+    mesh_instance.position = position
+    mesh_instance.material_override = _make_material(color)
+    _visual_root.add_child(mesh_instance)
+
+func _make_material(color: Color) -> StandardMaterial3D:
+    var material := StandardMaterial3D.new()
+    material.albedo_color = color
+    material.roughness = 0.9
+    return material
+
+func get_interaction_prompt() -> String:
+    if role == "companion":
+        if _is_companion:
+            return "Feed " + display_name if SaveManager.get_pet_food_count() > 0 else "Visit " + display_name
+        return "Adopt " + display_name
+    if role == "farm":
+        return "Feed " + display_name if SaveManager.get_animal_feed_count() > 0 else "Visit " + display_name
+    return "Observe " + display_name
+
+func interact() -> String:
+    if role == "companion":
+        if _is_companion:
+            if SaveManager.feed_companion(_companion_id):
+                return display_name + " enjoyed a snack! Pet food left: " + str(SaveManager.get_pet_food_count())
+            return "You are out of pet snacks. " + display_name + " is happy to see you!"
+        var record: Dictionary = SaveManager.adopt_animal(species_id, display_name)
+        if record.is_empty():
+            return "Your companion collection is full. You can care for up to 12 pets."
+        _is_companion = true
+        _companion_id = str(record.get("id", ""))
+        display_name = str(record.get("name", display_name))
+        if _nameplate != null:
+            _nameplate.text = display_name
+        return "You adopted " + display_name + "! Your new friend will follow you around."
+
+    if role == "farm":
+        if SaveManager.feed_farm_animal(species_id):
+            return display_name + " enjoyed some food! Farm feed left: " + str(SaveManager.get_animal_feed_count())
+        return "You are out of animal feed. You can bring more later."
+
+    var is_new_discovery := SaveManager.discover_animal(species_id)
+    if is_new_discovery:
+        return "New wildlife discovery: " + display_name + "!"
+    return display_name + " is enjoying its natural habitat."
+
+func _choose_wander_target() -> void:
+    var angle := randf_range(0.0, TAU)
+    var distance := randf_range(0.8, maxf(1.0, wander_radius))
+    _wander_target = _origin + Vector3(cos(angle) * distance, 0.0, sin(angle) * distance)
+    _wander_target.y = global_position.y
+    _wander_timer = randf_range(2.0, 4.0)
+
+func _update_wandering(delta: float) -> void:
+    _wander_timer -= delta
+    var distance := Vector2(global_position.x - _wander_target.x, global_position.z - _wander_target.z).length()
+    if _wander_timer <= 0.0 or distance < 0.25:
+        _choose_wander_target()
+        return
+
+    var direction := _wander_target - global_position
+    direction.y = 0.0
+    if direction.length_squared() <= 0.001:
+        return
+    _face_direction(direction, delta)
+    var speed := move_speed * (0.65 if species_id == "butterfly" else 1.0)
+    global_position = global_position.move_toward(_wander_target, speed * delta)
+
+func _update_companion_follow(delta: float) -> void:
+    if not is_instance_valid(owner_player):
+        return
+
+    var offset := Vector3(1.35, 0.0, 1.5)
+    var target := owner_player.global_position + offset
+    target.y = global_position.y
+    var distance := global_position.distance_to(target)
+    if distance > 2.2:
+        var direction := target - global_position
+        _face_direction(direction, delta)
+        global_position = global_position.move_toward(target, 3.1 * delta)
+
+func _face_direction(direction: Vector3, delta: float) -> void:
+    if _visual_root == null or direction.length_squared() <= 0.001:
+        return
+    var target_angle := atan2(-direction.x, -direction.z)
+    _visual_root.rotation.y = lerp_angle(_visual_root.rotation.y, target_angle, delta * 5.0)

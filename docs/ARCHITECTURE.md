@@ -60,3 +60,16 @@ The player scene contains an `AvatarVisual` Node3D that builds its low-poly prot
 SaveManager stores the selected character values in the local save and validates each value against an allowed option list. The Character Creator UI is reachable from the pause menu and applies changes to the in-world avatar immediately.
 
 This is a functional placeholder system, not final character art. Dedicated character meshes, animation, a front-facing preview stage, unlockable wardrobe inventory and store integration remain later tasks.
+
+
+## Animal system
+
+Animal instances use a reusable Area3D scene and `animal_agent.gd`. Each instance is data-configured with a stable species ID, display name, role, habitat radius and optional adoption behaviour.
+
+- Wildlife and farm animals wander within a small local habitat radius.
+- Adoptable companions become saved local records and follow the player.
+- Pet snacks and farm feed are local supplies consumed by care interactions.
+- First-time wildlife observation records the species in the local discovery collection.
+- The pause-menu My Animals screen lists companions, displays care values and allows local renaming.
+
+SaveManager schema version 3 introduces `animal_data` and `supplies`. Existing version 2 saves are upgraded by adding the missing sections while retaining wallet, character, inventory and world data. No network service is used.

@@ -149,6 +149,7 @@ func _show_pause_menu() -> void:
 
     _add_menu_button("Resume", _resume_game)
     _add_menu_button("Character Creator", _show_character_creator)
+    _add_menu_button("My Animals", _show_animals_menu)
     _add_menu_button("Settings", _show_settings_menu)
     _add_menu_button("Save and Exit", _save_and_exit)
 
@@ -254,6 +255,87 @@ func _on_character_option_changed(key: String, value: String) -> void:
     SaveManager.set_character_appearance(appearance)
     if is_instance_valid(player_ref) and player_ref.has_method("apply_character_appearance"):
         player_ref.apply_character_appearance(SaveManager.get_character_appearance())
+
+func _show_animals_menu() -> void:
+    _clear_pause_content()
+
+    var title := Label.new()
+    title.text = "My Animals"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 26)
+    pause_content.add_child(title)
+
+    var companions: Array = SaveManager.get_companions()
+    var supplies := Label.new()
+    supplies.text = "Pet snacks: %d    Farm feed: %d" % [
+        SaveManager.get_pet_food_count(),
+        SaveManager.get_animal_feed_count()
+    ]
+    supplies.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_content.add_child(supplies)
+
+    var collection_label := Label.new()
+    collection_label.text = "Companions: %d / 12" % companions.size()
+    pause_content.add_child(collection_label)
+
+    if companions.is_empty():
+        var empty_label := Label.new()
+        empty_label.text = "No companions yet. Find Milo, Buddy or Clover around the island and interact to adopt one."
+        empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        pause_content.add_child(empty_label)
+    else:
+        for record in companions:
+            var companion_id := str(record.get("id", ""))
+            var species_id := str(record.get("species_id", "Animal"))
+            var pet_title := Label.new()
+            pet_title.text = "%s  •  %s" % [
+                str(record.get("name", "Buddy")),
+                species_id.capitalize()
+            ]
+            pause_content.add_child(pet_title)
+
+            var status := Label.new()
+            status.text = "Hunger: %d%%    Happiness: %d%%" % [
+                int(record.get("hunger", 100)),
+                int(record.get("happiness", 100))
+            ]
+            pause_content.add_child(status)
+
+            var rename_row := HBoxContainer.new()
+            var name_field := LineEdit.new()
+            name_field.placeholder_text = "Give your friend a name"
+            name_field.max_length = 16
+            name_field.text = str(record.get("name", "Buddy"))
+            name_field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            rename_row.add_child(name_field)
+
+            var save_name_button := Button.new()
+            save_name_button.text = "Save"
+            save_name_button.pressed.connect(func():
+                SaveManager.rename_companion(companion_id, name_field.text)
+                _show_animals_menu()
+            )
+            rename_row.add_child(save_name_button)
+            pause_content.add_child(rename_row)
+
+    var discovered: Array = SaveManager.get_discovered_animals()
+    var discovered_text := "Wildlife discovered: "
+    if discovered.is_empty():
+        discovered_text += "none yet"
+    else:
+        var first := true
+        for species in discovered:
+            if not first:
+                discovered_text += ", "
+            discovered_text += str(species).capitalize()
+            first = false
+
+    var discovery_label := Label.new()
+    discovery_label.text = discovered_text
+    discovery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_content.add_child(discovery_label)
+
+    _add_menu_button("Back", _show_pause_menu)
 
 func _show_settings_menu() -> void:
     _clear_pause_content()

@@ -126,3 +126,6 @@ func interact_with_current() -> void:
     var message: Variant = _current_interactable.interact()
     if message is String and not message.is_empty():
         interaction_feedback.emit(message)
+
+    if is_instance_valid(_current_interactable) and _current_interactable.has_method("get_interaction_prompt"):
+        interaction_prompt_changed.emit(_current_interactable.get_interaction_prompt())

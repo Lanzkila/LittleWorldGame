@@ -3,6 +3,7 @@ extends Node3D
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const HUD_SCENE: PackedScene = preload("res://scenes/ui/hud.tscn")
 const INTERACTABLE_SCRIPT: Script = preload("res://scripts/world/interactable.gd")
+const ANIMAL_SCENE: PackedScene = preload("res://scenes/animals/animal.tscn")
 const ISLAND_02_PREVIEW_SCENE: PackedScene = preload("res://scenes/world/island_02_preview.tscn")
 const ISLAND_RADIUS: float = 32.0
 
@@ -21,11 +22,82 @@ func _ready() -> void:
         return
     player.position = Vector3(0.0, 0.05, 4.0)
     add_child(player)
+    _spawn_animals(player)
 
     var hud := HUD_SCENE.instantiate()
     add_child(hud)
     if hud.has_method("set_player"):
         hud.set_player(player)
+
+func _spawn_animals(player: Node3D) -> void:
+    var saved_companions: Array = SaveManager.get_companions()
+    for index in saved_companions.size():
+        var record: Dictionary = saved_companions[index]
+        var species_id := str(record.get("species_id", "cat"))
+        var pet_position := player.global_position + Vector3(1.4 + float(index) * 0.45, 0.0, 1.6 + float(index) * 0.4)
+        _spawn_animal(
+            species_id,
+            str(record.get("name", species_id.capitalize())),
+            "companion",
+            pet_position,
+            player,
+            true,
+            record
+        )
+
+    var adoptable_animals: Array[Dictionary] = [
+        {"id": "cat", "name": "Milo", "position": Vector3(-4.0, 0.05, 1.5), "radius": 3.0},
+        {"id": "dog", "name": "Buddy", "position": Vector3(5.0, 0.05, -10.0), "radius": 3.5},
+        {"id": "rabbit", "name": "Clover", "position": Vector3(14.0, 0.05, 8.0), "radius": 3.0}
+    ]
+    for animal_data in adoptable_animals:
+        var animal_id := str(animal_data["id"])
+        if SaveManager.has_companion_species(animal_id):
+            continue
+        _spawn_animal(
+            animal_id,
+            str(animal_data["name"]),
+            "companion",
+            animal_data["position"],
+            player,
+            true
+        )
+
+    _spawn_animal("chicken", "Pip the Chicken", "farm", Vector3(10.0, 0.05, -9.0), player, false, {}, 2.0)
+    _spawn_animal("deer", "Forest Deer", "wildlife", Vector3(-16.0, 0.05, -12.0), player, false, {}, 4.5)
+    _spawn_animal("fox", "Red Fox", "wildlife", Vector3(-18.0, 0.05, 12.0), player, false, {}, 4.0)
+    _spawn_animal("squirrel", "Squirrel", "wildlife", Vector3(17.0, 0.05, 13.0), player, false, {}, 3.0)
+    _spawn_animal("butterfly", "Butterfly", "wildlife", Vector3(6.0, 0.70, 18.0), player, false, {}, 3.5, 1.0)
+
+func _spawn_animal(
+    animal_id: String,
+    animal_name: String,
+    animal_role: String,
+    spawn_position: Vector3,
+    player: Node3D,
+    adoptable: bool,
+    saved_record: Dictionary = {},
+    habitat_radius: float = 3.5,
+    animal_speed: float = 1.25
+) -> void:
+    var animal := ANIMAL_SCENE.instantiate() as Area3D
+    if animal == null:
+        push_error("An animal scene could not be instantiated.")
+        return
+
+    animal.set("species_id", animal_id)
+    animal.set("display_name", animal_name)
+    animal.set("role", animal_role)
+    animal.set("can_adopt", adoptable)
+    animal.set("owner_player", player)
+    animal.set("wander_radius", habitat_radius)
+    animal.set("move_speed", animal_speed)
+    animal.position = spawn_position
+
+    if not saved_record.is_empty():
+        animal.call("setup_companion", player, saved_record)
+
+    add_child(animal)
 
 func _add_locked_island_preview() -> void:
     var preview := ISLAND_02_PREVIEW_SCENE.instantiate()

@@ -40,6 +40,8 @@ Animals have two roles:
 
 Animal interactions should be gentle. The game will not use frightening or graphic animal harm.
 
+The first animal prototype includes adoptable cats, dogs and rabbits; a farm chicken; and wildlife such as deer, foxes, squirrels and butterflies. Wildlife can be discovered and observed, pets can be adopted and followed, and farm animals can be fed. Pet snacks and farm feed are earned/managed locally for the prototype; there are no purchases or timers in this care loop.
+
 ## Plants and home life
 
 Planned activities include planting seeds, watering crops, harvesting produce, crafting simple decorations and arranging a personal home or garden.

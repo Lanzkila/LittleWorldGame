@@ -4,7 +4,7 @@ signal wallet_changed(coin: int, diamond: int)
 
 const SAVE_PATH: String = "user://little_world_save.json"
 const DEFAULT_DATA: Dictionary = {
-    "schema_version": 2,
+    "schema_version": 3,
     "profile": {"display_name": "Island Friend"},
     "character": {
         "display_name": "Island Friend",
@@ -22,6 +22,16 @@ const DEFAULT_DATA: Dictionary = {
         "animals": [],
         "seeds": ["carrot_seed"],
         "furniture": []
+    },
+    "animal_data": {
+        "companions": [],
+        "discovered_species": [],
+        "farm_care_counts": {},
+        "next_companion_id": 1
+    },
+    "supplies": {
+        "pet_food": 5,
+        "animal_feed": 8
     },
     "world": {
         "unlocked_islands": ["main_island"],
@@ -45,6 +55,8 @@ const CHARACTER_OPTIONS: Dictionary = {
     "bottom_color": ["navy", "denim", "sand", "plum"],
     "accessory": ["none", "cap", "flower_crown"]
 }
+
+const MAX_COMPANIONS: int = 12
 
 var data: Dictionary = {}
 
@@ -80,7 +92,6 @@ func _ensure_required_sections() -> void:
     var wallet_value: Variant = data.get("wallet", {})
     if not (wallet_value is Dictionary):
         data["wallet"] = DEFAULT_DATA["wallet"].duplicate(true)
-
     var wallet: Dictionary = data["wallet"]
     wallet["coin"] = max(0, int(wallet.get("coin", 0)))
     wallet["diamond"] = max(0, int(wallet.get("diamond", 0)))
@@ -89,7 +100,6 @@ func _ensure_required_sections() -> void:
     var settings_value: Variant = data.get("settings", {})
     if not (settings_value is Dictionary):
         data["settings"] = DEFAULT_DATA["settings"].duplicate(true)
-
     var settings: Dictionary = data["settings"]
     settings["master_volume"] = clampf(float(settings.get("master_volume", 0.8)), 0.0, 1.0)
     data["settings"] = settings
@@ -97,7 +107,6 @@ func _ensure_required_sections() -> void:
     var character_value: Variant = data.get("character", {})
     if not (character_value is Dictionary):
         data["character"] = DEFAULT_DATA["character"].duplicate(true)
-
     var character: Dictionary = data["character"]
     for key in DEFAULT_DATA["character"]:
         if not character.has(key):
@@ -108,7 +117,28 @@ func _ensure_required_sections() -> void:
             character[key] = DEFAULT_DATA["character"][key]
     character["display_name"] = _sanitize_character_name(str(character.get("display_name", "Island Friend")))
     data["character"] = character
-    data["schema_version"] = 2
+
+    var animal_data_value: Variant = data.get("animal_data", {})
+    if not (animal_data_value is Dictionary):
+        data["animal_data"] = DEFAULT_DATA["animal_data"].duplicate(true)
+    var animal_data: Dictionary = data["animal_data"]
+    if not (animal_data.get("companions", []) is Array):
+        animal_data["companions"] = []
+    if not (animal_data.get("discovered_species", []) is Array):
+        animal_data["discovered_species"] = []
+    if not (animal_data.get("farm_care_counts", {}) is Dictionary):
+        animal_data["farm_care_counts"] = {}
+    animal_data["next_companion_id"] = max(1, int(animal_data.get("next_companion_id", 1)))
+    data["animal_data"] = animal_data
+
+    var supplies_value: Variant = data.get("supplies", {})
+    if not (supplies_value is Dictionary):
+        data["supplies"] = DEFAULT_DATA["supplies"].duplicate(true)
+    var supplies: Dictionary = data["supplies"]
+    supplies["pet_food"] = max(0, int(supplies.get("pet_food", 5)))
+    supplies["animal_feed"] = max(0, int(supplies.get("animal_feed", 8)))
+    data["supplies"] = supplies
+    data["schema_version"] = 3
 
 func get_character_appearance() -> Dictionary:
     var character: Dictionary = data.get("character", {})
@@ -142,6 +172,129 @@ func _sanitize_character_name(value: String) -> String:
     if cleaned.is_empty():
         return "Island Friend"
     return cleaned.substr(0, 18)
+
+func _sanitize_animal_name(value: String) -> String:
+    var cleaned := value.strip_edges()
+    if cleaned.is_empty():
+        return "Buddy"
+    return cleaned.substr(0, 16)
+
+func get_companions() -> Array:
+    var animal_data: Dictionary = data.get("animal_data", {})
+    var companions: Array = animal_data.get("companions", [])
+    return companions.duplicate(true)
+
+func has_companion_species(species_id: String) -> bool:
+    for companion in get_companions():
+        if str(companion.get("species_id", "")) == species_id:
+            return true
+    return false
+
+func adopt_animal(species_id: String, default_name: String) -> Dictionary:
+    if species_id.is_empty():
+        return {}
+    var animal_data: Dictionary = data.get("animal_data", {})
+    var companions: Array = animal_data.get("companions", [])
+    if companions.size() >= MAX_COMPANIONS:
+        return {}
+
+    var next_id := max(1, int(animal_data.get("next_companion_id", 1)))
+    var record: Dictionary = {
+        "id": "companion_%03d" % next_id,
+        "species_id": species_id,
+        "name": _sanitize_animal_name(default_name),
+        "hunger": 100,
+        "happiness": 100
+    }
+    companions.append(record)
+    animal_data["companions"] = companions
+    animal_data["next_companion_id"] = next_id + 1
+    data["animal_data"] = animal_data
+    save_game()
+    return record.duplicate(true)
+
+func rename_companion(companion_id: String, new_name: String) -> bool:
+    var animal_data: Dictionary = data.get("animal_data", {})
+    var companions: Array = animal_data.get("companions", [])
+    for index in companions.size():
+        var record: Dictionary = companions[index]
+        if str(record.get("id", "")) != companion_id:
+            continue
+        record["name"] = _sanitize_animal_name(new_name)
+        companions[index] = record
+        animal_data["companions"] = companions
+        data["animal_data"] = animal_data
+        save_game()
+        return true
+    return false
+
+func feed_companion(companion_id: String) -> bool:
+    var supplies: Dictionary = data.get("supplies", {})
+    var food_count := int(supplies.get("pet_food", 0))
+    if food_count <= 0:
+        return false
+
+    var animal_data: Dictionary = data.get("animal_data", {})
+    var companions: Array = animal_data.get("companions", [])
+    for index in companions.size():
+        var record: Dictionary = companions[index]
+        if str(record.get("id", "")) != companion_id:
+            continue
+        supplies["pet_food"] = food_count - 1
+        record["hunger"] = min(100, int(record.get("hunger", 0)) + 40)
+        record["happiness"] = min(100, int(record.get("happiness", 0)) + 10)
+        companions[index] = record
+        animal_data["companions"] = companions
+        data["animal_data"] = animal_data
+        data["supplies"] = supplies
+        save_game()
+        return true
+    return false
+
+func feed_farm_animal(species_id: String) -> bool:
+    var supplies: Dictionary = data.get("supplies", {})
+    var food_count := int(supplies.get("animal_feed", 0))
+    if food_count <= 0:
+        return false
+
+    var animal_data: Dictionary = data.get("animal_data", {})
+    var care_counts: Dictionary = animal_data.get("farm_care_counts", {})
+    supplies["animal_feed"] = food_count - 1
+    care_counts[species_id] = int(care_counts.get(species_id, 0)) + 1
+    animal_data["farm_care_counts"] = care_counts
+    data["animal_data"] = animal_data
+    data["supplies"] = supplies
+    save_game()
+    return true
+
+func discover_animal(species_id: String) -> bool:
+    if species_id.is_empty():
+        return false
+    var animal_data: Dictionary = data.get("animal_data", {})
+    var discovered: Array = animal_data.get("discovered_species", [])
+    if discovered.has(species_id):
+        return false
+    discovered.append(species_id)
+    animal_data["discovered_species"] = discovered
+    data["animal_data"] = animal_data
+    save_game()
+    return true
+
+func get_discovered_animals() -> Array:
+    var animal_data: Dictionary = data.get("animal_data", {})
+    var discovered: Array = animal_data.get("discovered_species", [])
+    return discovered.duplicate(true)
+
+func get_pet_food_count() -> int:
+    var supplies: Dictionary = data.get("supplies", {})
+    return int(supplies.get("pet_food", 0))
+
+func get_animal_feed_count() -> int:
+    var supplies: Dictionary = data.get("supplies", {})
+    return int(supplies.get("animal_feed", 0))
+
+func get_character_appearance_placeholder() -> void:
+    pass
 
 func save_game() -> void:
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)

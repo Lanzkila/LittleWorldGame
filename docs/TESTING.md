@@ -53,3 +53,20 @@ No item above is marked as device-tested until it has actually been run in Godot
 
 ## Character Creator limitations
 The current avatar is made from primitive meshes for the first playable prototype. This test checks the customization logic, not final art quality or animation.
+
+
+## Animal System
+- [ ] Confirm the cat, dog and rabbit appear as adoptable companions.
+- [ ] Approach a companion and confirm the Adopt prompt appears.
+- [ ] Adopt a companion and confirm it follows the player.
+- [ ] Open Pause → My Animals and confirm the new companion is listed.
+- [ ] Rename a companion and confirm the nameplate and list update after re-entering the world.
+- [ ] Feed a companion and confirm pet-food count decreases and hunger/happiness increase.
+- [ ] Confirm a companion remains adopted after closing and relaunching the game.
+- [ ] Confirm deer, fox, squirrel and butterfly wander within their habitat areas.
+- [ ] Observe a wildlife animal and confirm it appears in the discovery list only once.
+- [ ] Feed the farm chicken and confirm the farm-feed count decreases.
+- [ ] Confirm that no animal feature requires an internet connection.
+
+## Animal System limitations
+Animal bodies are placeholder low-poly meshes generated from primitives. Current wandering is simple and habitat-bounded; it does not yet include navigation around obstacles, animation, breeding, growth stages or advanced pet needs.

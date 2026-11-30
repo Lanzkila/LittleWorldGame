@@ -42,9 +42,17 @@ The order below prioritizes a small, testable offline game before expanding its 
 
 ## Phase 3 — Animals
 
-- [ ] Add wildlife navigation and simple habitat behaviours.
-- [ ] Add companion adoption and care interactions.
-- [ ] Add animal names, states and local persistence.
+- [x] Add a reusable animal agent with low-poly placeholder models.
+- [x] Spawn cat, dog and rabbit as adoptable companions on the first island.
+- [x] Spawn chicken as a farm animal and deer, fox, squirrel and butterfly as wildlife.
+- [x] Add simple habitat-bounded wandering for non-adopted animals.
+- [x] Add adoption and follow behaviour for companion animals.
+- [x] Add pet-food and farm-feed supplies with local consumption.
+- [x] Save adopted companion names, hunger, happiness and IDs offline.
+- [x] Add wildlife discovery collection and local persistence.
+- [x] Add a My Animals pause-menu screen with rename and care-status overview.
+- [ ] Validate animal collisions, wandering, adoption and save restoration in Godot.
+- [ ] Improve animal meshes, add idle/walk animations and richer habitat behaviour.
 
 ## Phase 4 — Farming and crafting
 

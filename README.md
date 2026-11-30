@@ -24,7 +24,7 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 ## Prototype controls
 
 - **PC:** WASD to move, E to interact, Esc to pause.
-- **Settings:** Adjust master volume from the pause menu; the value is saved locally.
+- **Settings:** Adjust master volume from the pause menu; the value is saved locally. Open My Animals to view and rename adopted pets.
 - **Android:** On-screen directional pad, Interact and Pause buttons are shown on mobile builds.
 - The camera follows the player from behind.
 
@@ -38,6 +38,6 @@ The current scene is an early blockout prototype with a sandy shoreline, grassy 
 
 ## Current status
 
-Early development. The first interaction signs, pause menu, local master-volume setting and a distant locked Island 02 visual preview have been added. The project has **not yet been opened or run in the Godot editor**. A first Character Creator now changes the player's low-poly avatar and saves appearance choices locally. Animal behaviour, farming, inventory and the Store are still planned systems.
+Early development. The first interaction signs, pause menu, local master-volume setting and a distant locked Island 02 visual preview have been added. The project has **not yet been opened or run in the Godot editor**. A first Character Creator now changes the player's low-poly avatar and saves appearance choices locally. The first Animal System adds adoptable pets, simple wandering wildlife, farm-animal feeding and a local companion collection. Farming, full inventory and the Store are still planned systems.
 
 See [the roadmap](docs/ROADMAP.md) for the current development order.
