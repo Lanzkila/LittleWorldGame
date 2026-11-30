@@ -9,6 +9,12 @@
 
 ### ✦ Recent changes
 
+- **Document release assets as the normal APK distribution path** ([4b671d9](https://github.com/Lanzkila/LittleWorldGame/commit/4b671d9999b5419daa40b301f869a08f83e1009c)) — By **Lanz Magick**
+  - ✏️ Updated: README.md
+
+- **Document release-only APK distribution without duplicate Actions artifacts** ([f8e7eeb](https://github.com/Lanzkila/LittleWorldGame/commit/f8e7eeb857d39e7d4b6b88acaf96a079d0fed912)) — By **Lanz Magick**
+  - ✏️ Updated: docs/ANDROID_BUILD.md
+
 - **Skip Actions artifact upload when publishing a GitHub Release** ([4e5e55e](https://github.com/Lanzkila/LittleWorldGame/commit/4e5e55eee962c30b70b13cd2634b8817889ccd1e)) — By **Lanz Magick**
   - ✏️ Updated: .github/workflows/android.yml
 
@@ -47,12 +53,6 @@
 
 - **Fix remaining GDScript types and match imported animal animation names** ([a8564bd](https://github.com/Lanzkila/LittleWorldGame/commit/a8564bd639e8823f2d42ff5830923335fd4f51a8)) — By **Lanz Magick**
   - ✏️ Updated: scripts/world/garden_plot.gd
-
-- **Document strict Godot parse validation and animal GLB smoke test** ([a28b412](https://github.com/Lanzkila/LittleWorldGame/commit/a28b4129fc6101e87b0abc64a6afc1a49b149f3b)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ANDROID_BUILD.md
-
-- **Require parser-clean import and animated animal smoke test** ([93608e6](https://github.com/Lanzkila/LittleWorldGame/commit/93608e6a6cb4ebc95d1e6223e060dbc52f618180)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
