@@ -23,3 +23,6 @@ vendor/bundle/
 
 # CC0 3D nature models fetched and hash-verified before Godot import
 assets/external/
+
+# Re-generated from the current OpenStreetMap Sandakan extract during validation/build
+data/world/sandakan_city.json
