@@ -27,7 +27,7 @@ Blender GLB/glTF is the preferred interchange format because it carries mesh, ma
 
 ## Candidate free asset sources
 
-These sources are candidate pools, not an instruction to download every asset. A candidate becomes part of the game only after the exact item page and licence file have been saved in the asset manifest.
+These sources are candidate pools, not an instruction to download every asset. Kenney and Quaternius packs are useful for fast blockout, secondary scenery and prototype vehicles, but their low-poly/stylized look is not the final visual target for close-up hero vehicles, major landmarks or player-facing buildings. A candidate becomes part of the game only after the exact item page and licence file have been saved in the asset manifest.
 
 | Source | Best use in this game | Licence handling |
 |---|---|---|
@@ -42,7 +42,8 @@ Do not use assets merely because a search result labels them “free”. Check t
 
 ## Visual asset tiers
 
-- **Hero landmarks:** custom Blender models or carefully licensed scans, hand-adjusted to the Sandakan reference. Prioritize silhouette, proportions and materials.
+- **Hero landmarks:** custom Blender models or carefully licensed scans, hand-adjusted to verified Sandakan references. Prioritize silhouette, proportions, facade detail and PBR materials.
+- **Close-up city assets:** use higher-detail models with verified commercial-use rights, or create original assets in Blender; do not force a low-poly kit to represent every street-level building.
 - **Street buildings:** OSM-derived footprint/height shells for broad coverage; replace selected visible structures with curated modular building models.
 - **Vehicles:** use a small, coherent set of generic CC0 models. Optimize wheel meshes, materials and collisions; never use real car logos without permission.
 - **Characters:** rigged humanoids with a common skeleton and retargetable animation set. Keep polygon and material counts within the mobile budget.
