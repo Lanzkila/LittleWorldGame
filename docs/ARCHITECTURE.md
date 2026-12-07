@@ -1,122 +1,86 @@
-# Technical Architecture
+# Technical Architecture — Sandakan Simulator
 
-## Engine and targets
+## Engine policy
 
-- Godot 4.x.
-- Android is the first target.
-- Keep input, UI and rendering adaptable for a later Windows/PC export.
-- The current project uses the GL Compatibility renderer as a conservative starting point for broad device support. Performance must still be checked on real target phones.
+- **Runtime:** Godot 4.7.2 is the single game runtime for the Android-first release.
+- **Authoring:** Blender and QGIS are external, free/open-source content tools; they do not ship inside the game.
+- **Interchange:** GLB/glTF for static and animated 3D assets; JSON for normalized geospatial metadata and data-driven content.
+- **Alternative engines:** Unity and Unreal may be evaluated for isolated comparisons, but must not be embedded into the same game build or become parallel runtime implementations without an explicit migration decision.
+- Keep the renderer and scene setup compatible with the Android target; do not move to a more expensive renderer without measured device evidence.
 
-## Offline-first structure
+## Runtime modules
 
-The game is split into local modules:
+- **WorldBootstrap:** loads the selected unlocked region and sets the player's spawn.
+- **RegionManager:** validates region IDs, unlock state and data manifests.
+- **WorldChunkManager:** loads/unloads fixed-size spatial chunks around the player, with hysteresis to avoid rapid reload loops.
+- **MapData:** reads the normalized offline map dataset and exposes roads, building footprints, water and points of interest.
+- **RoadBuilder:** creates road meshes and road collision from normalized polylines.
+- **BuildingBuilder:** creates lightweight blockout shells from building footprints; custom landmark scenes replace generic shells by stable feature ID.
+- **Terrain:** uses prepared elevation/terrain meshes where data is available; do not assume a flat plane represents the full city.
+- **Player:** third-person controller, interaction target and on-foot input profile.
+- **Vehicle:** enter/exit, driving physics, camera, vehicle state and mobile controls.
+- **Traffic:** lane graph, traffic actors, intersections and density budget.
+- **Pedestrians:** simplified navigation and local schedules.
+- **Activities:** jobs, delivery/taxi loops, services, discoveries and unlock requirements.
+- **UI:** HUD, minimap/map screen, district status, route markers and touch controls.
+- **SaveManager:** versioned local save data under user://.
 
-- **World:** island scene, environment, NPCs, areas and world props.
-- **Player:** movement, appearance and character state.
-- **Animals:** wildlife, companions, needs and habitat behaviours.
-- **Farming:** interactive plots, seed selection, crop growth, watering and harvest.
-- **Items:** data-driven definitions for clothing, furniture, seeds, tools, supplies, produce and crafted goods.
-- **Inventory and Store:** owned-item views, category filters, prices, purchase confirmation and ownership validation.
-- **Economy:** local Coin and Diamond balance changes and activity rewards.
-- **Quests and Achievements:** data-defined optional tasks and milestone progress based on in-game events.
-- **SaveManager:** versioned local save data in `user://little_world_save.json`.
+Systems must communicate through stable IDs and typed signals rather than scene-name string checks. Large world features must not depend on a network API during gameplay.
 
-Gameplay systems should not call a remote API. Content definitions should be data-driven so adding an item, quest or achievement does not require rewriting its UI.
+## Geospatial import pipeline
 
-## Local save rules
+1. Fetch a bounded OpenStreetMap data extract for the active city region using the Overpass API or an approved offline extract provider.
+2. Preserve the raw response only as a temporary build input; do not bundle it unnecessarily.
+3. Normalize node and way geometry into a compact project JSON schema.
+4. Convert latitude/longitude to a local metric coordinate system around the region origin. Keep the original OSM element ID and tags for provenance.
+5. Partition roads and buildings into 256–512 metre world chunks.
+6. Validate feature counts, coordinate ranges, geometry closure, duplicate IDs and map metadata.
+7. Build map geometry in the editor/build pipeline or at controlled runtime stages. Do not rebuild every mesh every frame.
+8. Bundle the prepared map dataset with the APK so the first region remains playable offline.
 
-The save is stored in the app's user-data directory. The save format includes a schema version so future updates can migrate old saves safely.
+OSM-derived data is distributed under ODbL 1.0. Preserve attribution and review share-alike obligations for the exact dataset and derived database being distributed. Never bulk-download public OSM raster/vector tiles to create an offline tile pack; use geodata extracts or a provider that explicitly permits offline distribution.
 
-SaveManager persists character appearance and name, wallet balances, companion records, wildlife discoveries, animal-care supplies, seed/produce/crafted-item counts, garden plot states, selected seed, owned wardrobe items, furniture, tools, quest states, achievement progress and unlocked achievements. Schema version 6 adds quest and achievement data while retaining earlier profile, character, wallet, animal, supply, garden, inventory, world and settings fields. Older saves receive missing defaults instead of being replaced wholesale.
+## World streaming and memory safety
 
-Coin rewards are local: harvesting adds two Coins for each produce unit collected. A first-time wildlife discovery adds one Diamond. Repeated observations do not grant repeat Diamond rewards. Store purchases subtract the listed earned currency and add the owned item or stack quantity in the same local transaction.
+- Chunk coordinates use integer grid keys derived from world-space metres.
+- Load within a near radius and unload outside a larger far radius (hysteresis).
+- Async loading work must be cancellable and must not add duplicate chunks.
+- Keep a bounded queue for chunk generation and release references when unloading.
+- Reuse shared materials and meshes; batch repeated static props.
+- Keep vehicle and NPC physics active only in the near simulation bubble.
+- Persist player/vehicle position only after validating that the destination region is unlocked and the coordinates are inside its bounds.
+- Provide a deterministic fallback spawn if a saved coordinate points to missing or invalid map data.
 
-The offline-only game has no authoritative server-side anti-cheat. This is acceptable for the intended single-player experience.
+## Region manifest
 
-## Content catalog conventions
+Each playable region has a stable ID and manifest with:
+- display name and country/region.
+- geographic bounds and local origin.
+- map data schema version, source date and checksum.
+- chunk size and available chunk list.
+- spawn points and safe zones.
+- road/building/landmark asset references.
+- unlock requirement and prerequisite region IDs.
 
-Catalog entries use stable IDs, not display names, as their identifiers. Prices identify a currency and a non-negative integer amount. A catalog definition is data only; a feature is not considered implemented until it is connected to its runtime system and tested in-game.
+The first region uses sandakan_downtown. Later regions are separate manifests and chunks; they do not enlarge one monolithic scene.
 
-Catalog files live in `data/catalogs/`:
+## Local save and migration
 
-- `wardrobe.json`
-- `animals.json`
-- `plants.json`
-- `store.json`
-- `recipes.json`
-- `items.json`
-- `quests.json`
-- `achievements.json`
-- `tiers.json` — shared tier names, order, ranks and display colours for collection entries.
+Preserve the existing SaveManager until the new save model is designed and migration-tested. The city-save schema should store:
+- schema version and selected region ID.
+- player profile and appearance.
+- player transform and last safe spawn.
+- unlocked regions and completed activities.
+- owned/selected vehicles and safe parked transforms.
+- currency/inventory only where it supports actual simulator gameplay.
+- settings such as graphics profile, camera sensitivity, control layout and audio.
 
-`items.json` defines display names, categories, preview colours, descriptions and the save-data source used to count owned items. `store.json` lists fixed, local Store offers with stable offer IDs, target item IDs, currency, price and quantity. Quest definitions declare their source event, optional target ID, objective count and one-time reward. Achievement definitions declare a source event and unlock threshold. The Store does not use random offers, network services or real-money purchases.
+Never delete the current save format or overwrite an older save during the world pivot. Add explicit migration code and backup/restore tests before switching the default save path.
 
-## Future island expansion
+## Scene migration
 
-Each island should eventually be a separate scene with a stable island ID. The save should store unlocked island IDs and the player's last location. The first milestone deliberately contains only one island and does not implement travel between islands.
+The cozy island scenes and systems are legacy prototype material. They remain in the repository until a city-scene replacement passes CI and gameplay review. Do not remove character customization, save utilities or reusable UI code until the replacement has equivalent tested functionality.
 
-## Island preview architecture
+## Validation boundaries
 
-The distant second-island landmark is an independent scene at `scenes/world/island_02_preview.tscn`, driven by `scripts/world/locked_island_preview.gd`. It is instantiated by the main island scene but deliberately has no physics bodies, colliders, interactable groups, player spawn or travel logic.
-
-Its metadata lives in `data/islands/island_02.json`. When the expansion is ready, the preview can be replaced by a separate playable scene using the stable ID `island_02`. Do not implement travel or unlock behaviour in the first-island milestone.
-
-## Character appearance
-
-The player scene contains an `AvatarVisual` Node3D that builds its low-poly prototype appearance from primitive meshes. Appearance is data-driven and applied through `apply_appearance()`. The current options include skin tone, hairstyle, hair colour, outfit style, top colour, bottom colour and accessory.
-
-SaveManager stores the selected character values in the local save and validates each value against an allowed option list. The Character Creator UI is reachable from the pause menu and applies changes to the in-world avatar immediately.
-
-This is a functional placeholder system, not final character art. Dedicated character meshes, animation, a front-facing preview stage, equipping purchased wardrobe items and furniture placement remain later tasks.
-
-## Animal system
-
-Animal instances use a reusable Area3D scene and `animal_agent.gd`. Each instance is data-configured with a stable species ID, display name, role, habitat radius and optional adoption behaviour.
-
-- Wildlife and farm animals wander within a small local habitat radius.
-- Adoptable companions become saved local records and follow the player.
-- Pet snacks and farm feed are local supplies consumed by care interactions.
-- First-time wildlife observation records the species in the local discovery collection and grants one Diamond.
-- The pause-menu My Animals screen lists companions, displays care values and allows local renaming.
-
-## Farming and crafting
-
-Each starter garden plot is an Area3D interactable using `garden_plot.gd`. Four plots are created in the main island garden without altering the island boundary or the distant Island 02 preview.
-
-Plant definitions in `plants.json` map crop IDs to seed IDs, produce IDs, harvest quantities and required watering interactions. Players select an available seed in Garden & Inventory, then use the in-world plot to plant, water and harvest. Growth is interaction-based rather than real-time: crops do not wilt, decay or impose deadlines while the player is away.
-
-Harvested produce and crafted goods are kept in local inventory dictionaries. `recipes.json` provides the first recipe, Veggie Basket, and crafting validates all ingredient counts before consuming them. Harvesting also grants two Coins per produce unit. SaveManager schema version 4 introduced garden data and preserves older progress.
-
-Crop visuals are low-poly meshes generated at runtime. Final models, animations, more recipes and a complete inventory grid remain future work.
-
-## Inventory and Store
-
-The pause menu exposes Inventory and Store separately from Garden & Inventory. Inventory builds a category-filtered grid from the item catalog and local ownership data. Preview swatches are generated from catalog colours; no remote image requests are required.
-
-Inventory categories include Wardrobe, Furniture, Tools, Seeds, Produce, Crafted, Supplies and Animals. Quantities are read from their corresponding saved arrays or dictionaries; companion and wildlife entries are built from local animal records.
-
-Store offers are loaded from the local `store.json` catalog. Every purchase requires a separate confirmation screen. SaveManager validates the offer ID, target item definition, currency, price, available balance and duplicate ownership before subtracting currency and granting the item. Stackable seed and supply bundles add their listed quantity. Schema version 5 adds the tools inventory section and keeps older saves intact.
-
-The current inventory uses text and colour swatches rather than final item artwork. Drag-and-drop, character equipment visuals, furniture placement in the 3D world and more Store items remain future work.
-
-## NPC, quest and achievement system
-
-NPCs use an Area3D interactable with the `npc_agent.gd` script. Mira stands beside the starter garden and offers harvest and crafting tasks. Kai stands near the island exploration area and offers wildlife and companion tasks. The NPCs are stationary for now and use simple procedural low-poly character placeholders.
-
-Quest definitions are loaded from `quests.json`. Talking to an NPC starts the next available task in that NPC's list; active tasks show their current objective and progress. SaveManager listens for game events from harvesting, crafting, wildlife discovery and companion adoption. Only active quests advance. A completed quest is permanently recorded and pays its configured Coin or Diamond reward once.
-
-Achievements are defined in `achievements.json` and unlock from the same event stream. Their progress and unlocked IDs are saved locally. The pause menu includes separate Quest Journal and Achievements screens, while the HUD displays brief progress and unlock notifications.
-
-There are no daily quests, expiry timers, login streaks or penalties for taking a break. NPC schedules, branching conversations, voice acting, final character models and more residents remain future work. SaveManager schema version 6 adds quest states and achievement progress without replacing earlier save sections.
-
-
-## Collection tier system
-
-The shared catalog at `data/catalogs/tiers.json` defines six ordered tiers: Common, Uncommon, Rare, Epic, Legendary and Mythic. Current wardrobe entries, all animal species and all crop definitions carry a stable `tier` ID. The tier metadata is also surfaced on wardrobe, seed, produce and animal inventory entries, plus Store, My Animals and Garden views.
-
-Tier is descriptive collection metadata. It does not change purchase prices, crop growth, animal behaviour, rewards or discovery odds. Higher tiers do not require paid currency, random draws, timed events or an online service. The SaveManager reads this catalog at startup; player save schema remains version 6 because these values belong to static catalog data, not player progress.
-
-
-## Launch flow and local save selection
-
-The app starts at the illustrated Press to Play splash, then opens a separate main menu. New Game asks for confirmation before replacing an existing local journey and retains audio/language settings. Continue is enabled only when a game has actually been started. The `game_started` marker distinguishes a settings-only save from a real game save; older saves without the marker are treated as existing journeys so progress is preserved. Settings exposes the saved master-volume control, and Exit saves before closing.
+CI can prove script parsing, resource imports, map schema checks, scene startup, Android package identity, signature and checksum. It cannot prove realistic vehicle feel, visual quality, touch usability, FPS, memory or thermal performance on a physical phone. Those require an actual device test and must remain visibly open until performed.
