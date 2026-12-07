@@ -2,23 +2,25 @@
 
 **Project direction: [WIP]** The published 0.1.0-dev.18 APK remains the historical cozy-island prototype. This roadmap governs the new open-world city simulator. No new APK is considered ready until the map, city world, driving slice and Android validation gates pass.
 
-## Phase 0 — Direction and technical foundation [DONE]
+## Phase 0 — Direction and technical foundation [WIP]
 
 - [x] Confirm Sandakan as the first real-world-inspired map.
 - [x] Confirm Godot as the one runtime engine; Blender and QGIS are content tools.
 - [x] Define offline map-data preparation and open geodata licence requirements.
 - [x] Define a progressive region-unlock model instead of loading the whole district at once.
 - [x] Preserve the published island prototype and its existing save code while replacement systems are developed.
-- [ ] Review the complete pivot documentation and approve the first-city coverage boundary.
+- [x] Write the game design, architecture, engine/tool pipeline, asset provenance, region-expansion and testing documents.
+- [x] Add a provisional `sandakan_downtown` region manifest with an explicitly unapproved starter bounding box.
+- [ ] Review the complete pivot documentation and approve the first-city coverage boundary in QGIS.
 
 ## Phase 1 — Sandakan geodata pipeline [WIP]
 
 - [x] Establish a source/licence policy for OpenStreetMap geodata.
-- [ ] Implement a bounded fetcher with retry, timeout, explicit user-agent and a controlled output path.
-- [ ] Normalize OSM nodes/ways into a versioned local-metre JSON schema.
-- [ ] Record source timestamp, source URL, OSM element IDs, attribution, bbox, origin and SHA-256.
-- [ ] Reject empty, malformed, out-of-bounds or duplicate map geometry.
-- [ ] Add a map fixture and automated tests for projection, road width, building height and schema validation.
+- [x] Implement a bounded fetcher with retry, timeout, explicit user-agent, response-size limit and controlled output path.
+- [x] Normalize OSM nodes/ways into a versioned local-metre JSON schema, including roads, building footprints, land/water polygons, open coastline segments and POI nodes.
+- [x] Record source timestamp, source endpoint, OSM element IDs, attribution, bbox, origin and raw-response SHA-256.
+- [x] Reject empty road datasets, malformed road/building geometry and duplicate road/building/coastline/POI IDs.
+- [x] Add an offline map fixture and automated tests for projection, road width, building height, coastline preservation and schema validation; all 8 Python tests passed locally.
 - [ ] Review the first downtown Sandakan bounding box and inspect the generated road/building layout in QGIS.
 - [ ] Decide whether the first dataset will be committed as a pinned snapshot or fetched and checksum-pinned during release preparation.
 
