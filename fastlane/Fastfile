@@ -30,6 +30,12 @@ platform :android do
     UI.user_error!("Sandakan city data was not generated") unless File.file?(map_json) && File.size(map_json).positive?
 
     godot_log_dir = File.join(PROJECT_ROOT, "build", "validation")
+    sh("mkdir -p #{Shellwords.escape(godot_log_dir)}")
+    qgis_exporter = File.join(PROJECT_ROOT, "tools", "sandakan_map", "export_qgis_geojson.py")
+    qgis_inspection_file = File.join(godot_log_dir, "sandakan-inspection.geojson")
+    sh("python3 #{Shellwords.escape(qgis_exporter)} #{Shellwords.escape(map_json)} #{Shellwords.escape(qgis_inspection_file)}")
+    UI.user_error!("QGIS inspection GeoJSON was not generated") unless File.file?(qgis_inspection_file) && File.size(qgis_inspection_file).positive?
+
     godot_log = File.join(godot_log_dir, "godot-import.log")
     sh("mkdir -p #{Shellwords.escape(godot_log_dir)}")
     sh("#{godot_project_command("--headless --editor --quit")} > #{Shellwords.escape(godot_log)} 2>&1")
