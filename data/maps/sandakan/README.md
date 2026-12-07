@@ -23,7 +23,7 @@ Schema version 1 contains:
 - local metric X/Z coordinates (X east, negative Z north);
 - roads with OSM way ID, name, road type, width, surface, one-way flag and chunk keys;
 - closed building footprints with OSM way ID, building type, estimated height and chunk keys;
-- selected land/water polygons and named point-of-interest nodes;
+- selected land/water polygons, open coastline lines and named point-of-interest nodes;
 - source timestamp, OSM URL, ODbL licence, attribution and raw response SHA-256.
 
 Building heights estimated from tags or defaults are placeholders for blockout generation, not surveyed building heights. Missing tags must not be interpreted as real dimensions. Important landmarks require manual reference/model review.
