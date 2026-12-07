@@ -1,11 +1,11 @@
 extends Control
 
-const MAIN_ISLAND_SCENE: String = "res://scenes/world/main.tscn"
+const MAIN_CITY_SCENE: String = "res://scenes/world/main.tscn"
 
 var _panel: PanelContainer
 var _content: VBoxContainer
 var _new_game_dialog: ConfirmationDialog
-var _opening_island: bool = false
+var _opening_city: bool = false
 
 
 func _ready() -> void:
@@ -123,7 +123,7 @@ func _add_menu_button(label_text: String, callback: Callable, disabled: bool = f
 
 func _show_main_menu() -> void:
     _clear_content()
-    _add_title("Little World", "A cozy island adventure awaits.")
+    _add_title("Little World", "Explore the 3D streets of Sandakan.")
     _add_menu_button("New Game", _on_new_game_pressed, false, true)
     _add_menu_button("Continue", _continue_game, not SaveManager.has_existing_save)
     if not SaveManager.has_existing_save:
@@ -152,23 +152,23 @@ func _on_new_game_pressed() -> void:
 
 func _start_new_game() -> void:
     SaveManager.start_new_game()
-    _open_island()
+    _open_city()
 
 
 func _continue_game() -> void:
     if not SaveManager.has_existing_save:
         return
-    _open_island()
+    _open_city()
 
 
-func _open_island() -> void:
-    if _opening_island:
+func _open_city() -> void:
+    if _opening_city:
         return
-    _opening_island = true
-    var result: Error = get_tree().change_scene_to_file(MAIN_ISLAND_SCENE)
+    _opening_city = true
+    var result: Error = get_tree().change_scene_to_file(MAIN_CITY_SCENE)
     if result != OK:
-        _opening_island = false
-        push_error("Little World could not open the island. Error: %s" % result)
+        _opening_city = false
+        push_error("Little World could not open Sandakan. Error: %s" % result)
 
 
 func _show_settings() -> void:
