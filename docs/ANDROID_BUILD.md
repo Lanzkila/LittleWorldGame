@@ -145,3 +145,6 @@ Local preparation on Ubuntu/Debian:
 The output is an offline map-data snapshot. It does not provide live traffic, live satellite imagery, live road closures or automatic runtime map updates. OpenStreetMap-derived data remains subject to ODbL 1.0 and must retain the © OpenStreetMap contributors attribution.
 
 Pull requests run the same validation/build sequence with release publishing disabled. The signed APK is uploaded as an Actions artifact for testing; merging a PR alone does not create a GitHub Release.
+
+
+The Fastlane validation also exports a temporary WGS84 GeoJSON inspection file from the generated city data. This keeps the converter and the QGIS inspection path checked together without requiring QGIS to be installed on the Android CI runner.
