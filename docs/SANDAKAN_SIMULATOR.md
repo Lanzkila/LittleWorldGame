@@ -67,7 +67,7 @@ Then open project.godot with Godot 4.7.2 and run the project. The generated file
 
 ## Data and licensing
 
-OpenStreetMap data is licensed under ODbL 1.0. The game must retain the visible © OpenStreetMap contributors credit and include source/licence information in project documentation and, where required, packaged notices. OSM data is a snapshot at build time. It does not provide live road closures, live traffic, live building changes or live satellite imagery.
+OpenStreetMap data is licensed under ODbL 1.0. The game must retain the visible © OpenStreetMap contributors credit and include source/licence information in project documentation and packaged notices. The repository notice is licenses/OSM_ODbL_1.0.md. OSM data is a snapshot at build time. It does not provide live road closures, live traffic, live building changes or live satellite imagery.
 
 The converter currently uses roads, closed building ways, selected named POI nodes and OSM height/level tags. When OSM has no building height, the converter estimates a plausible massing height. Those estimated heights are visual approximations, not surveyed building measurements. Multipolygon building relations, full elevation and terrain contours are not yet part of the first converter pass.
 
