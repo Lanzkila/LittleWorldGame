@@ -12,7 +12,7 @@ object LittleWorldVersion {
     const val MINOR = 1
     const val PATCH = 0
     const val CHANNEL = "dev"
-    const val BUILD = 11
+    const val BUILD = 19
 }
 ```
 
@@ -106,7 +106,7 @@ bundle exec fastlane android verify
 bundle exec fastlane android release
 ```
 
-The Fastlane validation lane checks the version/release notes, fetches the pinned Quaternius CC0 nature models and animated animal GLBs with Git-blob hash verification, then imports the Godot project. It captures the Godot import log and fails on script parse/load errors, then runs `scripts/tests/animal_asset_smoke_test.gd` to confirm each imported animal GLB exposes an AnimationPlayer with clips and `scripts/tests/gdscript_compile_smoke_test.gd` to load every gameplay/UI GDScript resource and fail on compile errors. The build lane exports the signed APK; the verification lane checks package ID and version, verifies the signature and prints its SHA-256 checksum. Google Play metadata drafts are in `fastlane/metadata/android/`; no Play Store upload or Play API credential is configured by this workflow.
+The Fastlane validation lane checks the version/release notes, runs the fixture tests for the OSM converter, downloads and clips the current Geofabrik extract with osmium-tool, creates the Sandakan city JSON and validates its geometry and ODbL attribution. Godot then imports the project, compiles the GDScript resources and runs the Sandakan city-world smoke test. The build lane exports the signed APK; the verification lane checks package ID and version, verifies the signature and prints its SHA-256 checksum. Google Play metadata drafts are in fastlane/metadata/android/; no Play Store upload or Play API credential is configured by this workflow.
 
 ## Build environment and limits
 
@@ -116,4 +116,17 @@ The Fastlane validation lane checks the version/release notes, fetches the pinne
 - Ruby: 3.4.13 (pinned in `.ruby-version` and available on the current Ubuntu 26.04 Actions runner).
 - Fastlane: 2.242.0, pinned in `Gemfile`.
 
-The first signed APK build for `0.1.0-dev.11` has completed successfully in GitHub Actions, and package/version/signature verification plus SHA-256 checksum generation passed. Physical-device installation and runtime testing are still outstanding.
+Version 0.1.0-dev.18 is the previous signed prerelease. Version 0.1.0-dev.19 begins the Sandakan city-world transition; its new OSM/scene validation and Android build must pass before a new APK is published. Physical-device installation and runtime testing remain mandatory.
+
+
+## Sandakan map data (dev.19 onward)
+
+The workflow installs osmium-tool and retrieves the Geofabrik Malaysia/Singapore/Brunei PBF extract. It clips the bounded Sandakan starter area, converts it to OSM XML and generates data/world/sandakan_city.json before Godot import. The generated JSON is build output and is intentionally Git-ignored; the Android export includes it because it exists in the project when Godot packages resources.
+
+Local preparation on Ubuntu/Debian:
+
+    sudo apt-get update
+    sudo apt-get install --yes osmium-tool python3
+    bash scripts/assets/fetch_sandakan_osm.sh
+
+The output is an offline map-data snapshot. It does not provide live traffic, live satellite imagery, live road closures or automatic runtime map updates. OpenStreetMap-derived data remains subject to ODbL 1.0 and must retain the © OpenStreetMap contributors attribution.
