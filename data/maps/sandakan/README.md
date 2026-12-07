@@ -2,6 +2,10 @@
 
 The first region ID is sandakan_downtown. The initial fetch bounds are deliberately limited to the Sandakan city-centre/waterfront starter area; they are not the full administrative district.
 
+## Region manifest
+
+`region.json` defines the provisional region ID, bounds, coordinate origin, chunk size and OSM licence metadata. Its extent is not approved and spawn points intentionally remain empty until the map has been reviewed in QGIS.
+
 ## Data preparation
 
 Run from the repository root:
