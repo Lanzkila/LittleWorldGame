@@ -1,13 +1,13 @@
 ; Little World - Godot project configuration
-; Project version: 0.1.0-dev.18
+; Project version: 0.1.0-dev.19
 
 config_version=5
 
 [application]
 
 config/name="Little World"
-config/description="A cozy offline island adventure for the whole family."
-config/version="0.1.0-dev.18"
+config/description="An offline-first 3D open-world city simulator beginning in Sandakan, Sabah."
+config/version="0.1.0-dev.19"
 run/main_scene="res://scenes/ui/intro.tscn"
 
 [autoload]
