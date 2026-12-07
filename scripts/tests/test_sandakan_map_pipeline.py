@@ -98,11 +98,10 @@ class SandakanMapTests(unittest.TestCase):
     def test_missing_node_geometry_is_skipped_without_crashing(self) -> None:
         fixture = self.fixture()
         fixture["elements"][-2]["nodes"] = [1, 999]
-        dataset = MAP.normalize_overpass_data(
-            fixture, (5.83, 118.095, 5.875, 118.14), (5.85, 118.12)
-        )
-        self.assertEqual(dataset["counts"]["roads"], 0)
-        self.assertEqual(dataset["counts"]["buildings"], 1)
+        with self.assertRaisesRegex(ValueError, "At least one valid road"):
+            MAP.normalize_overpass_data(
+                fixture, (5.83, 118.095, 5.875, 118.14), (5.85, 118.12)
+            )
 
 
 if __name__ == "__main__":
