@@ -6,6 +6,8 @@ const CITY_CHUNK_STREAMER_SCRIPT: Script = preload("res://scripts/world/city/cit
 const CITY_DATA_PATH: String = "res://data/world/sandakan_city.json"
 
 var _map_data: Dictionary = {}
+var _player: CharacterBody3D
+var _save_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -20,8 +22,9 @@ func _ready() -> void:
         push_error("The player scene could not be instantiated as CharacterBody3D.")
         return
     player.set("enforce_island_boundary", false)
-    player.position = _find_spawn_position()
+    player.position = _load_saved_city_position()
     player.name = "Player"
+    _player = player
     add_child(player)
 
     var streamer := Node3D.new()
@@ -172,3 +175,53 @@ func _create_environment() -> void:
     sun.shadow_enabled = true
     sun.directional_shadow_max_distance = 140.0
     add_child(sun)
+
+
+func _process(delta: float) -> void:
+    _save_timer += delta
+    if _save_timer >= 8.0:
+        _save_timer = 0.0
+        _save_city_progress()
+
+
+func _exit_tree() -> void:
+    _save_city_progress()
+
+
+func _load_saved_city_position() -> Vector3:
+    if SaveManager.data is Dictionary:
+        var world_value: Variant = SaveManager.data.get("world", {})
+        if world_value is Dictionary:
+            var saved_value: Variant = world_value.get("last_city_position", [])
+            if saved_value is Array and saved_value.size() == 3:
+                var candidate := Vector3(
+                    float(saved_value[0]),
+                    float(saved_value[1]),
+                    float(saved_value[2])
+                )
+                if (
+                    is_finite(candidate.x)
+                    and is_finite(candidate.y)
+                    and is_finite(candidate.z)
+                    and absf(candidate.x) <= 4000.0
+                    and absf(candidate.z) <= 4000.0
+                ):
+                    return candidate
+    return _find_spawn_position()
+
+
+func _save_city_progress() -> void:
+    if not is_instance_valid(_player) or not SaveManager.data is Dictionary:
+        return
+
+    var world_value: Variant = SaveManager.data.get("world", {})
+    var world_data: Dictionary = world_value if world_value is Dictionary else {}
+    var position := _player.global_position
+    world_data["last_city_position"] = [
+        snappedf(position.x, 0.01),
+        snappedf(position.y, 0.01),
+        snappedf(position.z, 0.01)
+    ]
+    world_data["active_region"] = "sandakan_core"
+    SaveManager.data["world"] = world_data
+    SaveManager.save_game()
