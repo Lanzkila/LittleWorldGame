@@ -2,7 +2,9 @@
 """Offline unit tests for the Sandakan OpenStreetMap data pipeline."""
 from __future__ import annotations
 
+import argparse
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 
@@ -43,8 +45,11 @@ class SandakanMapTests(unittest.TestCase):
         )
 
     def test_region_manifest_has_provisional_sandakan_bounds(self) -> None:
-        manifest_path = Path(__file__).resolve().parents[2] / "data" / "maps" / "sandakan" / "region.json"
-        manifest = __import__("json").loads(manifest_path.read_text(encoding="utf-8"))
+        manifest_path = (
+            Path(__file__).resolve().parents[2]
+            / "data" / "maps" / "sandakan" / "region.json"
+        )
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertEqual(manifest["region_id"], "sandakan_downtown")
         self.assertEqual(manifest["map_data"]["licence"], "ODbL-1.0")
         self.assertEqual(manifest["status"], "provisional_map_scope")
@@ -62,7 +67,7 @@ class SandakanMapTests(unittest.TestCase):
         self.assertLess(north[1], 0)
 
     def test_bbox_parser_rejects_invalid_and_oversized_bounds(self) -> None:
-        with self.assertRaises(Exception):
+        with self.assertRaises(argparse.ArgumentTypeError):
             MAP.parse_bbox("5.9,118.1,5.8,118.2")
         with self.assertRaises(Exception):
             MAP.parse_bbox("5.8,118.0,6.2,118.2")
