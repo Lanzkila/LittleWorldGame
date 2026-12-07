@@ -21,8 +21,8 @@ platform :android do
     map_builder_tests = "PYTHONPATH=tools/sandakan_map python3 -m unittest discover -s tools/sandakan_map/tests -p 'test_*.py' -v"
     sh(map_builder_tests)
 
-    osmium_available = sh("command -v osmium", log: false).strip
-    UI.user_error!("osmium-tool is required to prepare Sandakan map data") if osmium_available.empty?
+    UI.user_error!("osmium-tool is required to prepare Sandakan map data") unless system("command -v osmium >/dev/null 2>&1")
+    UI.user_error!("Python 3 is required to prepare Sandakan map data") unless system("python3 --version >/dev/null 2>&1")
 
     map_fetch_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_sandakan_osm.sh")
     sh("bash #{Shellwords.escape(map_fetch_script)}")
@@ -37,7 +37,7 @@ platform :android do
     UI.user_error!("QGIS inspection GeoJSON was not generated") unless File.file?(qgis_inspection_file) && File.size(qgis_inspection_file).positive?
 
     godot_log = File.join(godot_log_dir, "godot-import.log")
-    sh("mkdir -p #{Shellwords.escape(godot_log_dir)}")
+    sh("python3 -m json.tool #{Shellwords.escape(qgis_inspection_file)} > /dev/null")
     sh("#{godot_project_command("--headless --editor --quit")} > #{Shellwords.escape(godot_log)} 2>&1")
     godot_output = File.read(godot_log)
     UI.message(godot_output)
