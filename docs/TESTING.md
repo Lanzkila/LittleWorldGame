@@ -1,5 +1,31 @@
 # Little World — Manual Test Plan
 
+> Current direction: Sandakan 3D city-life and driving simulator. The default game scene remains the dev.18 island until a reviewed Sandakan data snapshot and city runtime pass validation. Sections explicitly marked legacy below are not acceptance tests for the new city direction.
+
+## Sandakan map pipeline — automated checks
+
+- [ ] Run `python3 scripts/tests/test_sandakan_map_pipeline.py`; all fixture tests must pass without network access.
+- [ ] Run `python3 scripts/maps/fetch_sandakan_osm.py --input <saved-overpass-fixture.json> --output /tmp/sandakan-map.json`; confirm the normalized schema and OSM source metadata are valid.
+- [ ] Run the default Overpass fetch only during a deliberate data-refresh task; record endpoint, bbox, retrieval timestamp and raw SHA-256.
+- [ ] Inspect the generated roads, footprints, coastline/land polygons and POIs in QGIS before accepting a map snapshot.
+- [ ] Confirm map features stay inside the approved downtown starter region, with boundary roads handled deliberately.
+- [ ] Confirm the visible game credits include © OpenStreetMap contributors and the OSM copyright URL.
+- [ ] Do not commit generated `downtown_osm.json` until the map extent, source date, data quality and ODbL distribution obligations are reviewed.
+
+## Sandakan city runtime — not implemented yet
+
+- [ ] Load a pinned `sandakan_downtown` map manifest and show a valid player spawn.
+- [ ] Confirm road geometry and intersections align with the inspected OSM data.
+- [ ] Confirm building shells use stable OSM IDs and valid, closed footprints.
+- [ ] Confirm collision prevents walking/driving through building shells and coastline boundaries.
+- [ ] Confirm chunk loading/unloading does not duplicate geometry, leave orphan nodes or grow memory over time.
+- [ ] Confirm the first drivable street loop is connected before enabling free-roam driving.
+- [ ] Test touch controls, camera movement, pedestrian interactions and vehicle driving on a physical Android device.
+- [ ] Measure FPS, frame pacing, RAM, storage, heat and startup time on representative low/mid-range devices.
+
+## Legacy cozy-island prototype — dev.18 regression checklist
+
+
 Use this checklist after opening the project in a compatible Godot 4 editor.
 
 ## Intro and main menu
