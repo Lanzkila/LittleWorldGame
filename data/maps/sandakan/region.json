@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "region_id": "sandakan_downtown",
+  "display_name": "Sandakan City Centre",
+  "country": "Malaysia",
+  "state": "Sabah",
+  "status": "provisional_map_scope",
+  "playable_by_default": true,
+  "bounds_wgs84": {
+    "south": 5.83,
+    "west": 118.095,
+    "north": 5.875,
+    "east": 118.14
+  },
+  "local_origin_wgs84": {
+    "latitude": 5.8525,
+    "longitude": 118.1175
+  },
+  "coordinate_system": "local_equirectangular_metres",
+  "axes": {
+    "x": "east",
+    "z": "south_positive_north_negative",
+    "y": "up"
+  },
+  "chunk_size_metres": 512,
+  "map_data": {
+    "schema_version": 1,
+    "source": "OpenStreetMap",
+    "licence": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "copyright_url": "https://www.openstreetmap.org/copyright",
+    "prepared_dataset": "res://data/maps/sandakan/downtown_osm.json",
+    "snapshot_sha256": null,
+    "snapshot_date_utc": null,
+    "review_status": "not_downloaded"
+  },
+  "spawn_points": [],
+  "unlock": {
+    "initially_unlocked": true,
+    "required_region_ids": []
+  },
+  "notes": [
+    "This bbox is a provisional downtown/waterfront starter boundary, not the full Sandakan district.",
+    "Confirm coverage and shoreline geometry in QGIS before accepting a playable snapshot.",
+    "Spawn points are intentionally empty until verified against the imported street geometry.",
+    "The generated map dataset is ignored by Git until it has been reviewed, pinned and approved for distribution."
+  ]
+}
