@@ -1,54 +1,42 @@
-# Little World Roadmap — Part 2
+# Little World Roadmap — Part 2: Region Expansion
 
-**Status: Planned / blocked.** This roadmap is a queue for new gameplay logic after Roadmap Part 1 is complete. Do not start these implementations until every item in the Part 1 completion gate in [ROADMAP.md](ROADMAP.md) has real Godot, Android and PC validation evidence.
+**Status: [TODO] / blocked.** Part 2 begins only after the first Sandakan city-centre region passes the Part 1 acceptance gate in [ROADMAP.md](ROADMAP.md).
 
-Part 2 continues the offline-first, single-player, child-friendly direction. It does not replace the first island or unlock Island 02 early.
+## Region model
 
-## Part 2.1 — More island activities
+Each area is a separately identified world region with its own map-data snapshot, chunk manifest, spawn points, unlock requirement and validation record. The player sees locked areas on the map but cannot enter unloaded or unavailable geometry.
 
-- [ ] Add a relaxed fishing activity with a simple, skill-based interaction rather than random paid pulls.
-- [ ] Add foraging and gathering spots for shells, driftwood, berries and other island materials.
-- [ ] Add a collection journal for fish, plants, wildlife and gathered materials, with tier labels and discovery notes.
-- [ ] Add more craftable recipes that use gathered materials and garden produce.
+## Expansion order — provisional
 
-## Part 2.2 — Cooking and home life
+1. **Downtown Sandakan** — first playable region; central streets, commercial blocks and selected waterfront connections.
+2. **Harbour and waterfront extension** — harbour-side streets, public spaces and the sea-facing promenade.
+3. **Sim Sim / water village approach** — coastal approach and accessible public areas, subject to reliable geodata and a reviewed playable boundary.
+4. **Residential extension** — selected residential streets and services connected to the existing city road graph.
+5. **Airport / outer road corridor** — only after the central region's streaming, long-distance driving and terrain pipeline are stable.
+6. **Sepilok / nature and tourism area** — a separate region with its own environment assets and gameplay loop, not a seamless full-district promise in the first build.
+7. **Further Sandakan areas** — selected one at a time after map, art, performance and gameplay review.
 
-- [ ] Add a kitchen interaction point and simple cooking recipes.
-- [ ] Add meal inventory entries and optional NPC requests for cooked food.
-- [ ] Add wardrobe equipment so owned clothing can be worn by the player.
-- [ ] Add furniture placement and rearrangement in the starter home without losing owned items.
+This is a development order, not a promise that the complete administrative district will be reproduced. Every region needs a scoped boundary and verified data coverage before work starts.
 
-## Part 2.3 — Deeper animal logic
+## Unlock and continuity system
 
-- [ ] Add more companion interactions and a friendly bond progression based on optional play.
-- [ ] Add additional animal-care activities while preserving the current non-punishing approach.
-- [ ] Add more farm-animal interactions and useful products where appropriate.
-- [ ] Add new adoptable companions and wildlife with tier metadata; do not use paid random draws.
+- Regions unlock through clear mission or exploration milestones; no paid unlocks.
+- Locked regions appear as map silhouettes/markers, not as invisible collision walls across a continuous unbuilt world.
+- On unlock, the game loads the region's signed/versioned local manifest and its required content.
+- A region remains available offline after it is included in the installed game.
+- Player position is saved using region ID plus local transform; entering a region without valid data redirects to its safe spawn.
+- Cross-region roads require matching edge/portal metadata so players do not fall through gaps when crossing a boundary.
 
-## Part 2.4 — Garden progression
+## Content progression
 
-- [ ] Add more crops and flowers across the six tiers.
-- [ ] Add new tools and garden decorations with clear offline unlock conditions.
-- [ ] Add optional garden goals and crop collection milestones.
-- [ ] Keep growth interaction-based or forgiving; crops must not wilt or expire while the player is away.
+Later regions may add more civilian jobs, new vehicles, services, interiors, waterfront activities, tourist sites and local NPCs. These are optional systems and must not block exploration or force daily activity.
 
-## Part 2.5 — Island atmosphere and residents
+## Expansion quality gate
 
-- [ ] Add a local day/night ambience cycle.
-- [ ] Add cosmetic weather that does not block play or damage crops.
-- [ ] Add more residents with optional dialogue and multi-step quest stories.
-- [ ] Add simple NPC friendship milestones without daily streaks, decay or login pressure.
-
-## Part 2.6 — Expansion readiness
-
-- [ ] Review save data and reusable world systems before adding another playable region.
-- [ ] Keep Island 02 as a distant, locked visual landmark until the first island is stable and Part 2 core logic is validated.
-- [ ] Only then design Island 02 as a separate optional playable area using the existing offline character, inventory, economy and save systems.
-
-## Rules carried forward
-
-- The main game remains playable offline; no backend, hosting, public chat or accounts are required.
-- No real-money purchases, paid currency, loot boxes, gacha, paid random rewards or manipulative timers.
-- All quests and collection activities remain optional and non-expiring.
-- Common, Uncommon, Rare, Epic, Legendary and Mythic are descriptive collection tiers, not a monetization system.
-- The first island remains the main development and quality target until it is stable.
+Do not mark a region [DONE] until:
+- its map data and licence are recorded;
+- road, terrain, buildings and collision align;
+- entry/exit links to neighbouring regions are safe;
+- chunk streaming does not leak nodes or memory;
+- target hardware performance is measured;
+- its activity/save state is tested offline.
