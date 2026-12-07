@@ -131,6 +131,7 @@ def build_city_data(
                         if name and category and in_bounds(lat, lon, bounds):
                             x, z = to_world(lat, lon)
                             pois.append({"id": f"node/{node_id}", "name": name, "category": category, "x": x, "z": z})
+                element.clear()
             elif element.tag == "way":
                 tags = {tag.get("k", ""): tag.get("v", "") for tag in element.findall("tag")}
                 refs = [node.get("ref", "") for node in element.findall("nd")]
