@@ -42,6 +42,17 @@ class SandakanMapTests(unittest.TestCase):
             raw_sha256="test-fixture",
         )
 
+    def test_region_manifest_has_provisional_sandakan_bounds(self) -> None:
+        manifest_path = Path(__file__).resolve().parents[2] / "data" / "maps" / "sandakan" / "region.json"
+        manifest = __import__("json").loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(manifest["region_id"], "sandakan_downtown")
+        self.assertEqual(manifest["map_data"]["licence"], "ODbL-1.0")
+        self.assertEqual(manifest["status"], "provisional_map_scope")
+        self.assertEqual(manifest["spawn_points"], [])
+        bounds = manifest["bounds_wgs84"]
+        self.assertLess(bounds["south"], bounds["north"])
+        self.assertLess(bounds["west"], bounds["east"])
+
     def test_projection_uses_metric_coordinates_and_expected_axes(self) -> None:
         origin = (5.85, 118.12)
         self.assertEqual(MAP.project_to_local_m(*origin, origin), [0.0, 0.0])
