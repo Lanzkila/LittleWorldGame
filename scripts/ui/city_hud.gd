@@ -4,6 +4,7 @@ const TITLE_SCENE: String = "res://scenes/ui/intro.tscn"
 
 var _is_mobile: bool = false
 var _pause_overlay: ColorRect
+var _credits_dialog: AcceptDialog
 
 
 func _ready() -> void:
@@ -173,7 +174,14 @@ func _build_pause_overlay(parent: Control) -> void:
     content.add_child(title)
 
     _add_pause_button(content, "Resume", _resume_game)
+    _add_pause_button(content, "Map & Data Credits", _show_map_credits)
     _add_pause_button(content, "Return to Title", _return_to_title)
+
+    _credits_dialog = AcceptDialog.new()
+    _credits_dialog.title = "Map & Data Credits"
+    _credits_dialog.dialog_text = "Map data © OpenStreetMap contributors.\nDatabase licence: Open Database License 1.0 (ODbL 1.0).\nFull licence: https://opendatacommons.org/licenses/odbl/1-0/\n\nThis game uses an offline Sandakan map snapshot generated during the build. It does not provide live traffic or live map updates. Some building heights are estimated where source data has no height/level tags."
+    _credits_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
+    add_child(_credits_dialog)
 
 
 func _add_pause_button(parent: VBoxContainer, label_text: String, callback: Callable) -> void:
@@ -202,3 +210,9 @@ func _return_to_title() -> void:
     var result := get_tree().change_scene_to_file(TITLE_SCENE)
     if result != OK:
         push_error("Could not return to the title screen. Error: %s" % result)
+
+
+func _show_map_credits() -> void:
+    if _credits_dialog == null:
+        return
+    _credits_dialog.popup_centered(Vector2i(560, 320))
