@@ -130,3 +130,18 @@ Local preparation on Ubuntu/Debian:
     bash scripts/assets/fetch_sandakan_osm.sh
 
 The output is an offline map-data snapshot. It does not provide live traffic, live satellite imagery, live road closures or automatic runtime map updates. OpenStreetMap-derived data remains subject to ODbL 1.0 and must retain the © OpenStreetMap contributors attribution.
+
+
+## Sandakan map data (dev.19 onward)
+
+The workflow installs osmium-tool and retrieves the Geofabrik Malaysia/Singapore/Brunei PBF extract. It clips the bounded Sandakan starter area, converts it to OSM XML and generates data/world/sandakan_city.json before Godot import. The generated JSON is build output and is intentionally Git-ignored; the Android export includes it because it exists in the project when Godot packages resources.
+
+Local preparation on Ubuntu/Debian:
+
+    sudo apt-get update
+    sudo apt-get install --yes osmium-tool python3
+    bash scripts/assets/fetch_sandakan_osm.sh
+
+The output is an offline map-data snapshot. It does not provide live traffic, live satellite imagery, live road closures or automatic runtime map updates. OpenStreetMap-derived data remains subject to ODbL 1.0 and must retain the © OpenStreetMap contributors attribution.
+
+Pull requests run the same validation/build sequence with release publishing disabled. The signed APK is uploaded as an Actions artifact for testing; merging a PR alone does not create a GitHub Release.
