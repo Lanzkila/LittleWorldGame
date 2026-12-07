@@ -30,6 +30,21 @@ on:
       - ".github/triggers/release.trigger"
       - ".github/triggers/prerelease.trigger"
       - ".github/triggers/android-test.trigger"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/android.yml"
+      - "builtsrc/version.kt"
+      - "project.godot"
+      - "export_presets.cfg"
+      - "release notes/**"
+      - "scripts/**"
+      - "tools/sandakan_map/**"
+      - "scenes/**"
+      - "fastlane/Fastfile"
+      - "README.md"
+      - "docs/**"
 
 permissions:
   contents: write
@@ -169,6 +184,7 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
+          TEST_TRIGGER=false
 
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
             case "$INPUT_RELEASE_CHANNEL" in
@@ -187,6 +203,9 @@ jobs:
             fi
 
             PUBLISH_RELEASE="$INPUT_PUBLISH_RELEASE"
+          elif [[ "$EVENT_NAME" == "pull_request" ]]; then
+            SELECTED_PRERELEASE="$SOURCE_PRERELEASE"
+            PUBLISH_RELEASE=false
           else
             if [[ -n "$BEFORE_SHA" && "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]]; then
               CHANGED_FILES="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA")"
