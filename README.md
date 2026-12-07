@@ -61,7 +61,7 @@ This is a foundation build, not a finished GTA-scale simulator. Terrain elevatio
 
 ## Free asset and map licences
 
-- OpenStreetMap data: ODbL 1.0; show the required © OpenStreetMap contributors attribution.
+- OpenStreetMap data: ODbL 1.0; show the required © OpenStreetMap contributors attribution. See licenses/OSM_ODbL_1.0.md.
 - Quaternius Downtown City MegaKit: pack page identifies CC0; free Standard download contains a subset of the full pack.
 - Kenney Car Kit: CC0 1.0 Universal.
 - Poly Haven: CC0 for its published models, textures and HDRIs.
