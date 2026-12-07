@@ -27,7 +27,7 @@ class SandakanMapTests(unittest.TestCase):
                  "tags": {"amenity": "cafe", "name": "Fixture Cafe"}},
                 {"type": "way", "id": 100, "nodes": [1, 2],
                  "tags": {"highway": "residential", "width": "6.5", "name": "Fixture Road"}},
-                {"type": "way", "id": 200, "nodes": [1, 2, 3, 4, 5],
+                {"type": "way", "id": 200, "nodes": [1, 2, 3, 4, 1],
                  "tags": {"building": "commercial", "building:levels": "2"}},
             ]
         }
