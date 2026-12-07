@@ -201,24 +201,23 @@ func _load_saved_city_position() -> Vector3:
         var save_data: Variant = save_manager.get("data")
         if save_data is Dictionary:
             var world_value: Variant = save_data.get("world", {})
-        if world_value is Dictionary:
-            var saved_value: Variant = world_value.get("last_city_position", [])
-            if saved_value is Array and saved_value.size() == 3:
-                var candidate := Vector3(
-                    float(saved_value[0]),
-                    float(saved_value[1]),
-                    float(saved_value[2])
-                )
-                if (
-                    is_finite(candidate.x)
-                    and is_finite(candidate.y)
-                    and is_finite(candidate.z)
-                    and absf(candidate.x) <= 4000.0
-                    and absf(candidate.z) <= 4000.0
-                ):
-                    return candidate
+            if world_value is Dictionary:
+                var saved_value: Variant = world_value.get("last_city_position", [])
+                if saved_value is Array and saved_value.size() == 3:
+                    var candidate := Vector3(
+                        float(saved_value[0]),
+                        float(saved_value[1]),
+                        float(saved_value[2])
+                    )
+                    if (
+                        is_finite(candidate.x)
+                        and is_finite(candidate.y)
+                        and is_finite(candidate.z)
+                        and absf(candidate.x) <= 4000.0
+                        and absf(candidate.z) <= 4000.0
+                    ):
+                        return candidate
     return _find_spawn_position()
-
 
 func _save_city_progress() -> void:
     if not is_instance_valid(_player):
