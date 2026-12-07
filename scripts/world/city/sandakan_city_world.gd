@@ -24,9 +24,13 @@ func _ready() -> void:
     player.set("enforce_island_boundary", false)
     player.position = _load_saved_city_position()
     player.name = "Player"
-    var appearance_value: Variant = SaveManager.data.get("character", {})
-    if appearance_value is Dictionary and player.has_method("apply_character_appearance"):
-        player.apply_character_appearance(appearance_value)
+    var save_manager := get_node_or_null("/root/SaveManager")
+    if save_manager != null and player.has_method("apply_character_appearance"):
+        var save_data: Variant = save_manager.get("data")
+        if save_data is Dictionary:
+            var appearance_value: Variant = save_data.get("character", {})
+            if appearance_value is Dictionary:
+                player.apply_character_appearance(appearance_value)
     _player = player
     add_child(player)
 
@@ -192,8 +196,11 @@ func _exit_tree() -> void:
 
 
 func _load_saved_city_position() -> Vector3:
-    if SaveManager.data is Dictionary:
-        var world_value: Variant = SaveManager.data.get("world", {})
+    var save_manager := get_node_or_null("/root/SaveManager")
+    if save_manager != null:
+        var save_data: Variant = save_manager.get("data")
+        if save_data is Dictionary:
+            var world_value: Variant = save_data.get("world", {})
         if world_value is Dictionary:
             var saved_value: Variant = world_value.get("last_city_position", [])
             if saved_value is Array and saved_value.size() == 3:
@@ -214,10 +221,18 @@ func _load_saved_city_position() -> Vector3:
 
 
 func _save_city_progress() -> void:
-    if not is_instance_valid(_player) or not SaveManager.data is Dictionary:
+    if not is_instance_valid(_player):
         return
 
-    var world_value: Variant = SaveManager.data.get("world", {})
+    var save_manager := get_node_or_null("/root/SaveManager")
+    if save_manager == null:
+        return
+    var save_value: Variant = save_manager.get("data")
+    if not save_value is Dictionary:
+        return
+
+    var save_data: Dictionary = save_value
+    var world_value: Variant = save_data.get("world", {})
     var world_data: Dictionary = world_value if world_value is Dictionary else {}
     var position := _player.global_position
     world_data["last_city_position"] = [
@@ -226,5 +241,6 @@ func _save_city_progress() -> void:
         snappedf(position.z, 0.01)
     ]
     world_data["active_region"] = "sandakan_core"
-    SaveManager.data["world"] = world_data
-    SaveManager.save_game()
+    save_data["world"] = world_data
+    save_manager.set("data", save_data)
+    save_manager.call("save_game")
