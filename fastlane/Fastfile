@@ -18,7 +18,9 @@ platform :android do
   lane :validate do
     sh(version_command("--check"))
 
-    map_builder_tests = "PYTHONPATH=tools/sandakan_map python3 -m unittest discover -s tools/sandakan_map/tests -p 'test_*.py' -v"
+    python_source_dir = File.join(PROJECT_ROOT, "tools", "sandakan_map")
+    python_test_dir = File.join(python_source_dir, "tests")
+    map_builder_tests = "PYTHONPATH=#{Shellwords.escape(python_source_dir)} python3 -m unittest discover -s #{Shellwords.escape(python_test_dir)} -p 'test_*.py' -v"
     sh(map_builder_tests)
 
     UI.user_error!("osmium-tool is required to prepare Sandakan map data") unless system("command -v osmium >/dev/null 2>&1")
