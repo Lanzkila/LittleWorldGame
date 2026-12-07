@@ -30,7 +30,7 @@ func _ready() -> void:
         if save_data is Dictionary:
             var appearance_value: Variant = save_data.get("character", {})
             if appearance_value is Dictionary:
-                player.apply_character_appearance(appearance_value)
+                player.call("apply_character_appearance", appearance_value)
     _player = player
     add_child(player)
 
