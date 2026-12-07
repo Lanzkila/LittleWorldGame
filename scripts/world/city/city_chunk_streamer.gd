@@ -222,6 +222,9 @@ func _build_buildings(parent: Node3D, buildings_value: Variant, chunk_origin: Ve
         tool.begin(Mesh.PRIMITIVE_TRIANGLES)
         surfaces.append(tool)
 
+    var collision_surface := SurfaceTool.new()
+    collision_surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+
     for building_value in buildings_value:
         if not building_value is Dictionary:
             continue
@@ -234,7 +237,7 @@ func _build_buildings(parent: Node3D, buildings_value: Variant, chunk_origin: Ve
         var palette_index := posmod(hash(str(building.get("id", ""))), surfaces.size())
         var surface: SurfaceTool = surfaces[palette_index]
         _append_building_mesh(surface, polygon, height)
-        _add_building_collision(parent, polygon, height, str(building.get("id", "Building")))
+        _append_building_collision(collision_surface, polygon, height)
 
     for palette_index in surfaces.size():
         var surface: SurfaceTool = surfaces[palette_index]
@@ -249,6 +252,18 @@ func _build_buildings(parent: Node3D, buildings_value: Variant, chunk_origin: Ve
         building_mesh.mesh = mesh
         building_mesh.material_override = _building_materials[palette_index]
         parent.add_child(building_mesh)
+
+    if collision_surface.get_vertex_count() > 0:
+        var collision_mesh := collision_surface.commit()
+        if collision_mesh != null:
+            var collision_shape := collision_mesh.create_trimesh_shape()
+            if collision_shape != null:
+                var collision_body := StaticBody3D.new()
+                collision_body.name = "BuildingCollisions"
+                var collision := CollisionShape3D.new()
+                collision.shape = collision_shape
+                collision_body.add_child(collision)
+                parent.add_child(collision_body)
 
 
 func _append_building_mesh(surface: SurfaceTool, polygon: PackedVector2Array, height: float) -> void:
@@ -280,28 +295,37 @@ func _append_building_mesh(surface: SurfaceTool, polygon: PackedVector2Array, he
         surface.add_vertex(Vector3(point_c.x, height, point_c.y))
 
 
-func _add_building_collision(
-    parent: Node3D,
+func _append_building_collision(
+    surface: SurfaceTool,
     polygon: PackedVector2Array,
-    height: float,
-    building_name: String
+    height: float
 ) -> void:
-    var collision_points := PackedVector3Array()
-    for point in polygon:
-        collision_points.append(Vector3(point.x, 0.04, point.y))
-        collision_points.append(Vector3(point.x, height, point.y))
+    for index in polygon.size():
+        var next_index := (index + 1) % polygon.size()
+        var first := polygon[index]
+        var second := polygon[next_index]
+        var bottom_a := Vector3(first.x, 0.045, first.y)
+        var bottom_b := Vector3(second.x, 0.045, second.y)
+        var top_a := Vector3(first.x, height, first.y)
+        var top_b := Vector3(second.x, height, second.y)
 
-    if collision_points.size() < 6:
-        return
+        surface.add_vertex(bottom_a)
+        surface.add_vertex(top_a)
+        surface.add_vertex(bottom_b)
+        surface.add_vertex(bottom_b)
+        surface.add_vertex(top_a)
+        surface.add_vertex(top_b)
 
-    var shape := ConvexPolygonShape3D.new()
-    shape.points = collision_points
-    var collision_body := StaticBody3D.new()
-    collision_body.name = "Collision_" + building_name.validate_node_name()
-    var collision := CollisionShape3D.new()
-    collision.shape = shape
-    collision_body.add_child(collision)
-    parent.add_child(collision_body)
+    var triangulation := Geometry2D.triangulate_polygon(polygon)
+    for index in range(0, triangulation.size(), 3):
+        if index + 2 >= triangulation.size():
+            break
+        var point_a := polygon[triangulation[index]]
+        var point_b := polygon[triangulation[index + 1]]
+        var point_c := polygon[triangulation[index + 2]]
+        surface.add_vertex(Vector3(point_a.x, height, point_a.y))
+        surface.add_vertex(Vector3(point_b.x, height, point_b.y))
+        surface.add_vertex(Vector3(point_c.x, height, point_c.y))
 
 
 func _read_polygon(points_value: Variant, chunk_origin: Vector3) -> PackedVector2Array:
