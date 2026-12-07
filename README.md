@@ -19,7 +19,7 @@ A single-player 3D open-world city-life and driving simulator. The first playabl
 
 ## Technical pipeline
 
-1. Obtain OpenStreetMap geodata for a deliberately small first-city bounding box.
+1. Obtain OpenStreetMap geodata for the provisional downtown bounding box using `python3 scripts/maps/fetch_sandakan_osm.py`.
 2. Convert latitude/longitude into a local metric coordinate system and normalize roads, building footprints and useful land/water features.
 3. Prepare terrain, road surfaces, building shells and landmark references with QGIS and Blender.
 4. Import optimized GLB/glTF models into Godot.
@@ -39,7 +39,7 @@ See:
 
 - assets/branding/ — original Little World branding.
 - assets/external/ — downloaded third-party asset cache; excluded from Git and rebuilt from pinned manifests.
-- data/maps/sandakan/ — city-map source notes and generated OSM-derived game data.
+- data/maps/sandakan/ — provisional `region.json`, source notes and generated OSM-derived game data.
 - scripts/maps/ — geodata fetch, normalization and map validation utilities.
 - scenes/ — Godot scenes.
 - scripts/ — world, player, UI, save and gameplay systems.
