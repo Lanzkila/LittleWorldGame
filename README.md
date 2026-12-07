@@ -4,6 +4,8 @@ A single-player 3D open-world city-life and driving simulator. The first playabl
 
 ## Project direction
 
+- **Current development version:** `0.1.0-dev.18` (last published APK is the legacy island prototype; Sandakan simulator is under development).
+
 - **Game style:** third-person open-world exploration and civilian life simulation, with free-roam driving, traffic, pedestrians, jobs, deliveries, shops and discoverable locations.
 - **First region:** Sandakan city centre. The road layout and building footprints will be generated from licensed geospatial data; important local landmarks will receive hand-authored 3D treatment.
 - **Expansion:** additional Sandakan districts/areas are separate unlockable world regions. The first release is not the entire Sandakan administrative district.
