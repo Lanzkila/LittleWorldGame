@@ -29,6 +29,8 @@ class SandakanMapTests(unittest.TestCase):
                  "tags": {"highway": "residential", "width": "6.5", "name": "Fixture Road"}},
                 {"type": "way", "id": 200, "nodes": [1, 2, 3, 4, 1],
                  "tags": {"building": "commercial", "building:levels": "2"}},
+                {"type": "way", "id": 300, "nodes": [2, 3],
+                 "tags": {"natural": "coastline"}},
             ]
         }
 
@@ -70,6 +72,8 @@ class SandakanMapTests(unittest.TestCase):
         self.assertEqual(dataset["counts"]["roads"], 1)
         self.assertEqual(dataset["counts"]["buildings"], 1)
         self.assertEqual(dataset["counts"]["points_of_interest"], 1)
+        self.assertEqual(dataset["counts"]["coastlines"], 1)
+        self.assertEqual(dataset["coastlines"][0]["feature_type"], "coastline")
         self.assertEqual(dataset["roads"][0]["width_m"], 6.5)
         self.assertEqual(dataset["buildings"][0]["height_m"], 6.2)
         self.assertEqual(dataset["source"]["licence"], "ODbL-1.0")
