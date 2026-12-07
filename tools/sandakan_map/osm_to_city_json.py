@@ -184,7 +184,7 @@ def build_city_data(
                                     "points": [list(point) for point in polygon],
                                 })
                                 building_count += 1
-            element.clear()
+                element.clear()
     except ET.ParseError as error:
         raise ValueError(f"Invalid OSM XML: {error}") from error
 
