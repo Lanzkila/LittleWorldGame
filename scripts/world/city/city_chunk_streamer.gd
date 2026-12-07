@@ -81,8 +81,12 @@ func get_debug_stats() -> Dictionary:
     for chunk_value in _map_chunks.values():
         if not chunk_value is Dictionary:
             continue
-        road_total += (chunk_value.get("roads", []) as Array).size()
-        building_total += (chunk_value.get("buildings", []) as Array).size()
+        var roads: Variant = chunk_value.get("roads", [])
+        var buildings: Variant = chunk_value.get("buildings", [])
+        if roads is Array:
+            road_total += roads.size()
+        if buildings is Array:
+            building_total += buildings.size()
     return {
         "source_chunks": _map_chunks.size(),
         "loaded_chunks": _loaded_chunks.size(),
