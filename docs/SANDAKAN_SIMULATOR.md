@@ -41,6 +41,8 @@ This is a starter city-core boundary around central Sandakan and the harbour-sid
 6. Godot reads data/world/sandakan_city.json and streams nearby 256 m chunks.
 7. Road segments become road meshes; building footprints become extruded 3D shells with simplified collision.
 
+For geographic inspection, run tools/sandakan_map/export_qgis_geojson.py to convert the generated local-metre data back to WGS84 GeoJSON, then open the result in QGIS.
+
 The generated JSON is deliberately not committed because it is regenerated from the current OSM source for the build. It is included in the Android export after the build pipeline creates it. The PBF and intermediate XML are temporary files and are removed after conversion.
 
 ### Local preparation
