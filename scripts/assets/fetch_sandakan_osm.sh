@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-ROOT="$(cd "$(dirname "\${BASH_SOURCE[0]}")/../.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 OUTPUT_DIR="$ROOT/data/world"
 TOOLS_DIR="$ROOT/tools/sandakan_map"
-WORK_DIR="\${TMPDIR:-/tmp}/littleworld-sandakan-osm"
-PBF_URL="\${SANDAKAN_OSM_PBF_URL:-https://download.geofabrik.de/asia/malaysia-singapore-brunei-latest.osm.pbf}"
+WORK_DIR="${TMPDIR:-/tmp}/littleworld-sandakan-osm"
+PBF_URL="${SANDAKAN_OSM_PBF_URL:-https://download.geofabrik.de/asia/malaysia-singapore-brunei-latest.osm.pbf}"
 WEST="118.0950"; SOUTH="5.8250"; EAST="118.1450"; NORTH="5.8650"
 
 command -v curl >/dev/null 2>&1 || { echo "ERROR: curl is required." >&2; exit 1; }
