@@ -134,9 +134,9 @@ func _build_attribution(parent: Control) -> void:
     var attribution := Label.new()
     attribution.text = "Map data © OpenStreetMap contributors"
     attribution.anchor_left = 0.02
-    attribution.anchor_top = 0.965
+    attribution.anchor_top = 0.135
     attribution.anchor_right = 0.48
-    attribution.anchor_bottom = 0.995
+    attribution.anchor_bottom = 0.17
     attribution.add_theme_font_size_override("font_size", 10)
     attribution.add_theme_color_override("font_color", Color(0.96, 0.94, 0.88, 0.72))
     attribution.mouse_filter = Control.MOUSE_FILTER_IGNORE
