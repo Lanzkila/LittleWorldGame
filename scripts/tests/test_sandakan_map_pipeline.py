@@ -80,8 +80,9 @@ class SandakanMapTests(unittest.TestCase):
 
     def test_area_highway_is_not_misclassified_as_road(self) -> None:
         fixture = self.fixture()
-        fixture["elements"][-1]["tags"] = {"highway": "pedestrian", "area": "yes"}
-        fixture["elements"][-1]["id"] = 300
+        building_way = next(item for item in fixture["elements"] if item.get("id") == 200)
+        building_way["tags"] = {"highway": "pedestrian", "area": "yes"}
+        building_way["id"] = 400
         dataset = MAP.normalize_overpass_data(
             fixture, (5.83, 118.095, 5.875, 118.14), (5.85, 118.12)
         )
@@ -101,7 +102,8 @@ class SandakanMapTests(unittest.TestCase):
 
     def test_missing_node_geometry_is_skipped_without_crashing(self) -> None:
         fixture = self.fixture()
-        fixture["elements"][-2]["nodes"] = [1, 999]
+        road_way = next(item for item in fixture["elements"] if item.get("id") == 100)
+        road_way["nodes"] = [1, 999]
         with self.assertRaisesRegex(ValueError, "At least one valid road"):
             MAP.normalize_overpass_data(
                 fixture, (5.83, 118.095, 5.875, 118.14), (5.85, 118.12)
