@@ -46,3 +46,13 @@ Do not fetch, cache or redistribute bulk raster/vector tile archives from the pu
 ## Snapshot policy
 
 The generated JSON is build input and should not be committed until its schema, source date, source hash, licence decision and region bounds have been reviewed. The first release should use a pinned dataset snapshot so map changes do not happen invisibly between APK builds.
+
+
+## Current schema limitations
+
+- This first importer reads tagged OSM ways and selected tagged nodes. Multipolygon relations and relation-based building footprints are not assembled yet.
+- Open coastlines are retained as lines; a coastline line alone is not yet a watertight sea/terrain mesh.
+- Terrain elevation is not included. The city blockout will need a separately prepared elevation/terrain layer.
+- Buildings without explicit height/levels use type-based estimates. These are only blockout heights, not verified real-world measurements.
+- Ways that touch the query boundary may include nodes just outside the bounding box. Boundary clipping and road-portal stitching must be handled before region streaming.
+- The current normalizer is data preparation only. It does not yet create Godot meshes, collisions, roads, vehicles or a playable city scene.
