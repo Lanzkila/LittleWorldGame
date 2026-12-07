@@ -9,5 +9,5 @@ object LittleWorldVersion {
     const val MINOR = 1
     const val PATCH = 0
     const val CHANNEL = "dev"
-    const val BUILD = 18
+    const val BUILD = 19
 }
