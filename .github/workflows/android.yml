@@ -43,15 +43,16 @@ on:
       - "tools/sandakan_map/**"
       - "scenes/**"
       - "fastlane/Fastfile"
-      - "README.md"
-      - "docs/**"
+      - "assets/**"
+      - "data/**"
+      - "licenses/**"
 
 permissions:
   contents: write
 
 concurrency:
-  group: little-world-android-build
-  cancel-in-progress: false
+  group: little-world-android-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
