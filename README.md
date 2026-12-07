@@ -6,7 +6,7 @@ Little World is transitioning into a third-person 3D open-world city simulator. 
 
 - **First platform:** Android. Windows/PC remains a planned target.
 - **Runtime engine:** Godot 4.7.2.
-- **Current development version:** 0.1.0-dev.19 (Sandakan city-world foundation).
+- **Current development version:** `0.1.0-dev.19` (Sandakan city-world foundation).
 - **Gameplay target:** Third-person exploration, walking, driving, city traffic, pedestrians, jobs, errands and district progression.
 - **World source:** OpenStreetMap vector data, converted into offline 3D roads and building footprints.
 - **Production tools:** Blender for 3D modelling/optimization; QGIS and GDAL/PROJ for map inspection and geospatial preparation.
