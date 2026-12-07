@@ -24,11 +24,11 @@ curl --fail --location --retry 3 --retry-delay 2 --connect-timeout 30 "$PBF_URL"
 test -s "$SOURCE_PBF"
 
 echo "Extracting the Sandakan starter boundary..."
-osmium extract --bbox="$WEST,$SOUTH,$EAST,$NORTH" --strategy=complete_ways --overwrite "$SOURCE_PBF" --output="$CITY_PBF"
+osmium extract --bbox="$WEST,$SOUTH,$EAST,$NORTH" --strategy=complete_ways --overwrite --output="$CITY_PBF" "$SOURCE_PBF"
 test -s "$CITY_PBF"
 
 echo "Converting the bounded PBF extract to OSM XML..."
-osmium cat "$CITY_PBF" --output="$CITY_XML" --overwrite
+osmium cat --overwrite --output="$CITY_XML" "$CITY_PBF"
 test -s "$CITY_XML"
 
 echo "Building optimized 3D city data..."
