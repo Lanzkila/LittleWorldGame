@@ -24,6 +24,9 @@ func _ready() -> void:
     player.set("enforce_island_boundary", false)
     player.position = _load_saved_city_position()
     player.name = "Player"
+    var appearance_value: Variant = SaveManager.data.get("character", {})
+    if appearance_value is Dictionary and player.has_method("apply_character_appearance"):
+        player.apply_character_appearance(appearance_value)
     _player = player
     add_child(player)
 
