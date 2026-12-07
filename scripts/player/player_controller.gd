@@ -32,7 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
         look_delta = event.relative
     elif event is InputEventScreenDrag:
-        var viewport_width := get_viewport_rect().size.x
+        var viewport_width := get_viewport().get_visible_rect().size.x
         if event.position.x >= viewport_width * 0.38:
             look_delta = event.relative
             sensitivity = touch_look_sensitivity
