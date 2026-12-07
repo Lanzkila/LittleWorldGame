@@ -20,7 +20,7 @@
 - [x] Normalize OSM nodes/ways into a versioned local-metre JSON schema, including roads, building footprints, land/water polygons, open coastline segments and POI nodes.
 - [x] Record source timestamp, source endpoint, OSM element IDs, attribution, bbox, origin and raw-response SHA-256.
 - [x] Reject empty road datasets, malformed road/building geometry and duplicate road/building/coastline/POI IDs.
-- [x] Add an offline map fixture and automated tests for projection, road width, building height, coastline preservation and schema validation; all 9 Python tests passed locally, including the CLI fixture export check.
+- [x] Add an offline map fixture and automated tests for projection, road width, building height, coastline preservation and schema validation; all 9 Python unit tests passed locally; the CLI fixture export was also checked separately.
 - [ ] Review the first downtown Sandakan bounding box and inspect the generated road/building layout in QGIS.
 - [ ] Decide whether the first dataset will be committed as a pinned snapshot or fetched and checksum-pinned during release preparation.
 
