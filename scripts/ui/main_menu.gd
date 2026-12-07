@@ -158,16 +158,16 @@ func _start_new_game() -> void:
 func _continue_game() -> void:
     if not SaveManager.has_existing_save:
         return
-    _open_city()
+    _open_island()
 
 
 func _open_city() -> void:
     if _opening_city:
         return
-    _opening_city = true
-    var result: Error = get_tree().change_scene_to_file(MAIN_CITY_SCENE)
+    _opening_island = true
+    var result: Error = get_tree().change_scene_to_file(MAIN_ISLAND_SCENE)
     if result != OK:
-        _opening_city = false
+        _opening_island = false
         push_error("Little World could not open Sandakan. Error: %s" % result)
 
 
