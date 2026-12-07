@@ -13,6 +13,7 @@ The experience takes inspiration from the scale, freedom of movement and third-p
 - The target look is a grounded, modern 3D city simulator, not voxel, Minecraft, Roblox-block or toy-island styling.
 - Use cohesive PBR materials, natural lighting, believable proportions, layered street dressing, traffic infrastructure, varied vegetation and animated residents.
 - Use original or licensed GLB/glTF assets. Every downloaded asset must have a recorded source, licence, file hash and intended role.
+- Low-poly Kenney/Quaternius models are suitable for greybox, distant fill and prototype testing only where their style is visibly acceptable; major landmarks, close-up buildings, main vehicles and characters need a more grounded PBR finish.
 - Large urban vistas may use simplified silhouettes and impostor/HLOD representations; the player-facing street uses higher detail.
 
 ## First playable region — Sandakan city centre
