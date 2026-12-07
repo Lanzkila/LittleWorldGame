@@ -1,45 +1,63 @@
-# Third-party asset credits
+# Third-party asset sources and licence register
 
-## Quaternius — Stylized Nature MegaKit
+This document separates assets used by the published legacy island prototype from candidate sources for the Sandakan simulator. A candidate is not considered integrated until its exact downloaded item, version, licence and SHA-256 are recorded.
 
-Little World uses a selected set of textured environment models from the **Stylized Nature MegaKit** by **Quaternius**: common, birch and cherry-blossom trees; flowered bushes; ferns; flowers; grass; mushrooms; rocks; and stepping-stone path pieces.
+## Existing legacy prototype assets
 
-- Original pack: https://quaternius.com/packs/stylizednaturemegakit
-- License: **CC0 1.0 Universal** (public-domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
-- Source mirror used by the asset fetcher: https://github.com/tilakpatell/tilakverse-assets
-- Pinned source commit: `85064399bbdacc0e8cc50807179490314bc4ff1c`
-- Download script: `scripts/assets/fetch_quaternius_nature.sh`
-- Local cache: `assets/external/quaternius/stylized_nature/` (ignored by Git and fetched again when needed)
+### Quaternius — Stylized Nature MegaKit
+- Pack: https://quaternius.com/packs/stylizednaturemegakit
+- Licence recorded by the legacy project: CC0 1.0 Universal
+- Legacy fetcher: scripts/assets/fetch_quaternius_nature.sh
+- Cache: assets/external/quaternius/stylized_nature/ (Git-ignored)
 
-The script verifies each downloaded file against its Git blob hash. Assets are imported into the Godot project and bundled into the exported APK; they are not downloaded by the game at runtime. The selected Quaternius models remain under their original CC0 license. The rest of Little World is not relicensed by this file.
+### Gobkit — Rigged residents and animals
+- Library: https://gobkit.com/freebies
+- Manifest: https://gobkit.com/api/free
+- Licence recorded by the legacy project: CC0 1.0 Universal
+- Legacy fetcher: scripts/assets/fetch_gobkit_assets.sh
+- Cache: assets/external/gobkit/ (Git-ignored)
 
-The project's own player/NPC prototypes, island layout, gameplay scripts and UI are separate Little World work.
+These remain for the historical island prototype until replacement systems pass validation. They are not automatically considered suitable for the new city game.
 
-## Gobkit — Rigged island residents and animals
+## Candidate sources for the Sandakan simulator
 
-Little World selects eight rigged, animated low-poly GLB models from Gobkit's free model library:
+| Source / pack | Planned role | Licence noted at source | Status |
+|---|---|---|---|
+| Kenney City Kit Commercial | Commercial blocks, skyline silhouettes and street props | CC0 | Candidate; not imported |
+| Kenney City Kit Suburban | Houses, fences and driveways | CC0 | Candidate; not imported |
+| Kenney City Kit Industrial | Warehouses and industrial silhouettes | CC0 | Candidate; not imported |
+| Kenney Car Kit | Generic cars, trucks and vans; includes glTF formats | CC0 1.0 | Candidate; not imported |
+| Quaternius Cars Pack | Additional generic vehicles | CC0 shown on official pack page | Candidate; exact archive pending |
+| Quaternius Buildings Pack | Additional modular buildings | CC0 shown on official pack page | Candidate; exact archive pending |
+| Quaternius Universal Animation Library | Humanoid locomotion/action clips | Verify exact pack licence before use | Candidate; not imported |
+| Poly Haven | PBR surfaces, HDRIs and selected models | CC0 | Candidate; not imported |
+| ambientCG | PBR roads, concrete, metal, roofs and glass | CC0 | Candidate; not imported |
 
-- **Mira:** FarmOwner
-- **Kai:** FarmHand
-- **Dog companion:** Corgi
-- **Wildlife:** Doe (deer), Fox, Hare (rabbit) and Squirrel
-- **Farm animal:** Chick
+Official source pages:
+- https://kenney.nl/assets/city-kit-commercial
+- https://kenney.nl/assets/city-kit-suburban
+- https://kenney.nl/assets/city-kit-industrial
+- https://kenney-assets.itch.io/car-kit
+- https://quaternius.com/packs/cars.html
+- https://quaternius.com/packs/buildings.html
+- https://quaternius.com/license.html
+- https://polyhaven.com/license
+- https://docs.ambientcg.com/license/
 
-- Model library: https://gobkit.com/freebies
-- Machine-readable model/URL/licence manifest: https://gobkit.com/api/free
-- Direct source URLs:
-  - https://gobkit.com/freebies/human017/FarmOwner.glb
-  - https://gobkit.com/freebies/human017/FarmHand.glb
-  - https://gobkit.com/freebies/animal/Corgi.glb
-  - https://gobkit.com/freebies/animal006/Doe.glb
-  - https://gobkit.com/freebies/animal006/Fox.glb
-  - https://gobkit.com/freebies/animal006/Hare.glb
-  - https://gobkit.com/freebies/animal006/Squirrel.glb
-  - https://gobkit.com/freebies/animal007/Chick.glb
-- License: **CC0 1.0 Universal**: https://creativecommons.org/publicdomain/zero/1.0/
-- Download script: `scripts/assets/fetch_gobkit_assets.sh`
-- Local cache: `assets/external/gobkit/` (Git-ignored and fetched before Godot import/build)
+## Map data source
 
-The Gobkit manifest identifies these models as rigged GLB assets under CC0 1.0. Animal models provide lowercase `idle` and `walk` clips; humanoid models provide `Idle` and `Walk` clips. The runtime matches clip names without depending on case or an AnimationLibrary prefix. These models are downloaded during project preparation and bundled into the APK; the game does not need internet access while playing.
+The city layout is prepared from OpenStreetMap vector geodata, licensed under ODbL 1.0. The game must show the attribution **© OpenStreetMap contributors** and link to https://www.openstreetmap.org/copyright. Review share-alike obligations for the exact OSM-derived database distributed with the game.
 
-The CC0 models may be used and adapted without attribution. This document records the source as a courtesy. The rest of Little World, including its custom player-character creator and gameplay code, is not relicensed by this file. The custom player avatar, cat and butterfly remain on their existing procedural implementations for now.
+Use approved geodata extracts or the Overpass API for road/building source data. Do not bulk-download public OSM raster or vector tile servers to create an offline tile cache. The game generates its own road/building geometry from the prepared source data.
+
+## Required record before integrating any asset
+
+For every imported asset, record:
+- Exact asset name, creator and source page.
+- Direct download URL and release/pack version.
+- Licence name and a copy of the included licence text where supplied.
+- Download date and SHA-256 of the downloaded file.
+- Target role, GLB import settings and modifications.
+- Required attribution and redistribution restrictions.
+
+A “free download” label alone is not proof of reuse rights. Do not bundle an asset if the exact licence cannot be checked. Do not repackage or resell raw third-party assets as a standalone asset pack.
