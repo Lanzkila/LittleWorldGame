@@ -33,6 +33,12 @@ On Ubuntu/Debian, install the map extraction dependency and generate the current
 
 The script creates data/world/sandakan_city.json for Godot and removes its temporary PBF/XML work files. The generated JSON is ignored by Git and recreated during Android CI before project import/export.
 
+To inspect the converted street/building geometry in QGIS, export the local-metre runtime data back to WGS84 GeoJSON:
+
+    python3 tools/sandakan_map/export_qgis_geojson.py data/world/sandakan_city.json build/sandakan-inspection.geojson
+
+Open build/sandakan-inspection.geojson in QGIS to review the starter boundary and feature alignment.
+
 Open project.godot with Godot 4.7.2 after map data generation. Press F5 to run the project. The illustrated intro remains the launch screen; the main menu now opens the Sandakan city scene.
 
 ## Controls
