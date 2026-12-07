@@ -28,7 +28,8 @@
 
 ## Phase 2 — First Sandakan city blockout [TODO]
 
-- [ ] Create the sandakan_downtown region manifest and spawn points.
+- [x] Add the provisional `sandakan_downtown` region manifest.
+- [ ] Confirm safe player/vehicle spawn points against inspected roads and terrain.
 - [ ] Replace the circular island world with a city-world scene after the map dataset is ready.
 - [ ] Generate connected road strips and intersections from OSM road geometry.
 - [ ] Generate building footprints and height-based building shells.
