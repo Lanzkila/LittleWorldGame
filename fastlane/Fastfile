@@ -17,6 +17,8 @@ platform :android do
   desc "Validate the version source and import/parse the Godot project"
   lane :validate do
     sh(version_command("--check"))
+    map_pipeline_test = File.join(PROJECT_ROOT, "scripts", "tests", "test_sandakan_map_pipeline.py")
+    sh("python3 #{Shellwords.escape(map_pipeline_test)}")
     nature_assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_quaternius_nature.sh")
     gobkit_assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_gobkit_assets.sh")
     sh("bash #{Shellwords.escape(nature_assets_script)}")
