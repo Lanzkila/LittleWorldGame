@@ -173,6 +173,7 @@ def normalize_overpass_data(
     roads: list[dict[str, Any]] = []
     buildings: list[dict[str, Any]] = []
     land_features: list[dict[str, Any]] = []
+    coastlines: list[dict[str, Any]] = []
     for way in ways:
         try:
             osm_id = int(way["id"])
@@ -214,6 +215,13 @@ def normalize_overpass_data(
                 "oneway": tags.get("oneway", "no").lower() in ("yes", "1", "true"),
             })
             roads.append(record)
+            continue
+
+        natural_type = tags.get("natural", "").lower()
+        if natural_type == "coastline":
+            record = dict(base)
+            record["feature_type"] = "coastline"
+            coastlines.append(record)
             continue
 
         is_closed = len(node_ids) >= 4 and node_ids[0] == node_ids[-1]
@@ -259,7 +267,7 @@ def normalize_overpass_data(
             "chunk_id": chunk_id(point),
         })
 
-    for collection in (roads, buildings, land_features, points_of_interest):
+    for collection in (roads, buildings, land_features, coastlines, points_of_interest):
         collection.sort(key=lambda item: int(item["osm_id"]))
 
     dataset = {
@@ -288,11 +296,13 @@ def normalize_overpass_data(
             "roads": len(roads),
             "buildings": len(buildings),
             "land_features": len(land_features),
+            "coastlines": len(coastlines),
             "points_of_interest": len(points_of_interest),
         },
         "roads": roads,
         "buildings": buildings,
         "land_features": land_features,
+        "coastlines": coastlines,
         "points_of_interest": points_of_interest,
     }
     validate_dataset(dataset)
@@ -350,6 +360,16 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
         height = float(building.get("height_m", 0.0))
         if not math.isfinite(height) or not 3.0 <= height <= 120.0:
             raise ValueError(f"Building {osm_id} has invalid height")
+
+    coastline_ids: set[int] = set()
+    for coastline in dataset.get("coastlines", []):
+        osm_id = int(coastline.get("osm_id", -1))
+        points = coastline.get("points")
+        if osm_id < 0 or osm_id in coastline_ids:
+            raise ValueError(f"Invalid or duplicate coastline OSM ID: {osm_id}")
+        coastline_ids.add(osm_id)
+        if not isinstance(points, list) or len(points) < 2:
+            raise ValueError(f"Coastline {osm_id} has invalid line geometry")
 
     poi_ids = [int(item.get("osm_id", -1)) for item in dataset.get("points_of_interest", [])]
     if any(value < 0 for value in poi_ids) or len(poi_ids) != len(set(poi_ids)):
@@ -474,7 +494,7 @@ def main() -> int:
     print(
         "SANDAKAN_MAP_READY "
         f"roads={counts['roads']} buildings={counts['buildings']} "
-        f"land_features={counts['land_features']} "
+        f"land_features={counts['land_features']} coastlines={counts['coastlines']} "
         f"points_of_interest={counts['points_of_interest']} output={args.output}"
     )
     print(f"OSM raw response SHA-256: {digest}")
