@@ -13,7 +13,7 @@ The Sandakan starter map is derived from OpenStreetMap vector data downloaded th
 - Converter: tools/sandakan_map/osm_to_city_json.py
 - Generated file: data/world/sandakan_city.json (build output; not committed)
 
-The game packages a map-data snapshot during the build. It does not stream public raster tiles or live traffic at runtime. OSM road geometry is source data; building heights may be estimated where OSM height/level tags are absent. The first converter pass does not yet include every OSM relation, elevation or land-use polygon.
+The OSM attribution/licence notice is stored in licenses/OSM_ODbL_1.0.md. The game packages a map-data snapshot during the build. It does not stream public raster tiles or live traffic at runtime. OSM road geometry is source data; building heights may be estimated where OSM height/level tags are absent. The first converter pass does not yet include every OSM relation, elevation or land-use polygon.
 
 ## Quaternius — Downtown City MegaKit (selected; not yet integrated)
 
