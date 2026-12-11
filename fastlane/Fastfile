@@ -14,17 +14,32 @@ def godot_project_command(arguments)
 end
 
 platform :android do
-  desc "Validate the version source and import/parse the Godot project"
+  desc "Prepare real Sandakan map data, validate scripts and import the Godot city project"
   lane :validate do
     sh(version_command("--check"))
-    nature_assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_quaternius_nature.sh")
-    gobkit_assets_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_gobkit_assets.sh")
-    sh("bash #{Shellwords.escape(nature_assets_script)}")
-    sh("bash #{Shellwords.escape(gobkit_assets_script)}")
+
+    python_source_dir = File.join(PROJECT_ROOT, "tools", "sandakan_map")
+    python_test_dir = File.join(python_source_dir, "tests")
+    map_builder_tests = "PYTHONPATH=#{Shellwords.escape(python_source_dir)} python3 -m unittest discover -s #{Shellwords.escape(python_test_dir)} -p 'test_*.py' -v"
+    sh(map_builder_tests)
+
+    UI.user_error!("osmium-tool is required to prepare Sandakan map data") unless system("command -v osmium >/dev/null 2>&1")
+    UI.user_error!("Python 3 is required to prepare Sandakan map data") unless system("python3 --version >/dev/null 2>&1")
+
+    map_fetch_script = File.join(PROJECT_ROOT, "scripts", "assets", "fetch_sandakan_osm.sh")
+    sh("bash #{Shellwords.escape(map_fetch_script)}")
+    map_json = File.join(PROJECT_ROOT, "data", "world", "sandakan_city.json")
+    UI.user_error!("Sandakan city data was not generated") unless File.file?(map_json) && File.size(map_json).positive?
 
     godot_log_dir = File.join(PROJECT_ROOT, "build", "validation")
-    godot_log = File.join(godot_log_dir, "godot-import.log")
     sh("mkdir -p #{Shellwords.escape(godot_log_dir)}")
+    qgis_exporter = File.join(PROJECT_ROOT, "tools", "sandakan_map", "export_qgis_geojson.py")
+    qgis_inspection_file = File.join(godot_log_dir, "sandakan-inspection.geojson")
+    sh("python3 #{Shellwords.escape(qgis_exporter)} #{Shellwords.escape(map_json)} #{Shellwords.escape(qgis_inspection_file)}")
+    UI.user_error!("QGIS inspection GeoJSON was not generated") unless File.file?(qgis_inspection_file) && File.size(qgis_inspection_file).positive?
+
+    godot_log = File.join(godot_log_dir, "godot-import.log")
+    sh("python3 -m json.tool #{Shellwords.escape(qgis_inspection_file)} > /dev/null")
     sh("#{godot_project_command("--headless --editor --quit")} > #{Shellwords.escape(godot_log)} 2>&1")
     godot_output = File.read(godot_log)
     UI.message(godot_output)
@@ -32,24 +47,18 @@ platform :android do
     UI.user_error!("Godot reported script/resource load errors during headless import:
 #{script_errors.join}") unless script_errors.empty?
 
-    animal_smoke_test = File.join(PROJECT_ROOT, "scripts", "tests", "animal_asset_smoke_test.gd")
-    sh(godot_project_command("--headless --script #{Shellwords.escape(animal_smoke_test)}"))
     gdscript_compile_test = File.join(PROJECT_ROOT, "scripts", "tests", "gdscript_compile_smoke_test.gd")
     sh(godot_project_command("--headless --script #{Shellwords.escape(gdscript_compile_test)}"))
-    world_smoke_log = File.join(godot_log_dir, "world-performance.log")
-    world_scene = "res://scenes/world/main.tscn"
-    sh("godot --headless --quit-after 2 --path #{Shellwords.escape(PROJECT_ROOT)} #{Shellwords.escape(world_scene)} > #{Shellwords.escape(world_smoke_log)} 2>&1")
-    world_output = File.read(world_smoke_log)
-    UI.message(world_output)
-    batch_match = world_output.match(/NATURE_BATCH_PASS draw_batches=(\d+) instances=(\d+)/)
-    UI.user_error!("World startup did not report static MultiMesh batches") if batch_match.nil?
-    batch_count = batch_match[1].to_i
-    instance_count = batch_match[2].to_i
-    UI.user_error!("Expected at least 8 MultiMesh batches, got #{batch_count}") if batch_count < 8
-    UI.user_error!("Expected at least 100 batched nature instances, got #{instance_count}") if instance_count < 100
-    UI.user_error!("World startup did not create the lighter terrain collider") unless world_output.include?("TERRAIN_COLLISION_PASS")
-    world_errors = world_output.lines.grep(/SCRIPT ERROR:|Parse Error:|ERROR: Failed to load|WORLD_PERF_SMOKE_FAIL/)
-    UI.user_error!("Godot reported errors while starting the main island scene:\n#{world_errors.join}") unless world_errors.empty?
+
+    city_smoke_test = File.join(PROJECT_ROOT, "scripts", "tests", "sandakan_city_smoke_test.gd")
+    city_smoke_log = File.join(godot_log_dir, "sandakan-city.log")
+    sh("#{godot_project_command("--headless --script #{Shellwords.escape(city_smoke_test)}")} > #{Shellwords.escape(city_smoke_log)} 2>&1")
+    city_output = File.read(city_smoke_log)
+    UI.message(city_output)
+    UI.user_error!("Sandakan city runtime smoke test did not pass") unless city_output.include?("SANDAKAN_CITY_SMOKE_PASS")
+    city_errors = city_output.lines.grep(/SCRIPT ERROR:|Parse Error:|ERROR: Failed to load|SANDAKAN_CITY_SMOKE_FAIL/)
+    UI.user_error!("Godot reported Sandakan city runtime errors:
+#{city_errors.join}") unless city_errors.empty?
   end
 
   desc "Build a signed Android APK with the configured Godot export preset"

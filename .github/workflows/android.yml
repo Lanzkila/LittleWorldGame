@@ -30,13 +30,29 @@ on:
       - ".github/triggers/release.trigger"
       - ".github/triggers/prerelease.trigger"
       - ".github/triggers/android-test.trigger"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/android.yml"
+      - "builtsrc/version.kt"
+      - "project.godot"
+      - "export_presets.cfg"
+      - "release notes/**"
+      - "scripts/**"
+      - "tools/sandakan_map/**"
+      - "scenes/**"
+      - "fastlane/Fastfile"
+      - "assets/**"
+      - "data/**"
+      - "licenses/**"
 
 permissions:
   contents: write
 
 concurrency:
-  group: little-world-android-build
-  cancel-in-progress: false
+  group: little-world-android-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -75,6 +91,14 @@ jobs:
           test -d "$ANDROID_HOME/platforms/android-36"
           test -d "$ANDROID_HOME/ndk/29.0.14206865"
           test -d "$ANDROID_HOME/cmake/3.22.1"
+
+      - name: Install OpenStreetMap extraction tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes osmium-tool
+          osmium --version
 
       - name: Set up Ruby and Fastlane
         uses: ruby/setup-ruby@v1
@@ -161,6 +185,7 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
         run: |
           set -euo pipefail
+          TEST_TRIGGER=false
 
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
             case "$INPUT_RELEASE_CHANNEL" in
@@ -179,6 +204,9 @@ jobs:
             fi
 
             PUBLISH_RELEASE="$INPUT_PUBLISH_RELEASE"
+          elif [[ "$EVENT_NAME" == "pull_request" ]]; then
+            SELECTED_PRERELEASE="$SOURCE_PRERELEASE"
+            PUBLISH_RELEASE=false
           else
             if [[ -n "$BEFORE_SHA" && "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]]; then
               CHANGED_FILES="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA")"

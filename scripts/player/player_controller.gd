@@ -6,18 +6,45 @@ signal interaction_feedback(message: String)
 @export var move_speed: float = 5.5
 @export var acceleration: float = 18.0
 @export var gravity: float = 18.0
+@export var enforce_island_boundary: bool = true
 @export var island_limit_radius: float = 29.2
 @export var fall_recovery_height: float = -8.0
+@export_range(0.0005, 0.02, 0.0005) var mouse_look_sensitivity: float = 0.003
+@export_range(0.0005, 0.02, 0.0005) var touch_look_sensitivity: float = 0.004
 
 @onready var body_visual: Node3D = $AvatarVisual
 @onready var follow_camera: Camera3D = $SpringArm3D/Camera3D
+@onready var camera_pivot: Node3D = $SpringArm3D
 @onready var interaction_area: Area3D = $InteractionArea
 
 var _spawn_position: Vector3
 var _current_interactable: Area3D
 
+
 func _ready() -> void:
     _spawn_position = global_position
+
+
+func _unhandled_input(event: InputEvent) -> void:
+    var look_delta := Vector2.ZERO
+    var sensitivity := mouse_look_sensitivity
+
+    if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+        look_delta = event.relative
+    elif event is InputEventScreenDrag:
+        var viewport_width := get_viewport().get_visible_rect().size.x
+        if event.position.x >= viewport_width * 0.38:
+            look_delta = event.relative
+            sensitivity = touch_look_sensitivity
+
+    if look_delta.length_squared() > 0.0 and camera_pivot != null:
+        camera_pivot.rotation.y -= look_delta.x * sensitivity
+        camera_pivot.rotation.x = clampf(
+            camera_pivot.rotation.x - look_delta.y * sensitivity,
+            deg_to_rad(-72.0),
+            deg_to_rad(-10.0)
+        )
+
 
 func _physics_process(delta: float) -> void:
     var input_vector := Input.get_vector(
@@ -58,12 +85,14 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
     if body_visual != null and body_visual.has_method("set_movement_speed"):
         body_visual.set_movement_speed(Vector2(velocity.x, velocity.z).length())
-    _keep_player_inside_island()
+    if enforce_island_boundary:
+        _keep_player_inside_island()
     _recover_if_fallen()
     _refresh_interaction_target()
 
     if Input.is_action_just_pressed("interact"):
         interact_with_current()
+
 
 func _keep_player_inside_island() -> void:
     var horizontal_position := Vector2(global_position.x, global_position.z)
@@ -81,12 +110,14 @@ func _keep_player_inside_island() -> void:
         velocity.x = 0.0
         velocity.z = 0.0
 
+
 func _recover_if_fallen() -> void:
     if global_position.y >= fall_recovery_height:
         return
 
     global_position = _spawn_position
     velocity = Vector3.ZERO
+
 
 func _refresh_interaction_target() -> void:
     if interaction_area == null:
@@ -115,9 +146,11 @@ func _refresh_interaction_target() -> void:
         prompt = _current_interactable.get_interaction_prompt()
     interaction_prompt_changed.emit(prompt)
 
+
 func apply_character_appearance(appearance: Dictionary) -> void:
     if body_visual != null and body_visual.has_method("apply_appearance"):
         body_visual.apply_appearance(appearance)
+
 
 func interact_with_current() -> void:
     if not is_instance_valid(_current_interactable):
