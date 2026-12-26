@@ -1,0 +1,42 @@
+name: Temporary Actions Artifact Cleanup
+
+on:
+  push:
+    paths:
+      - ".github/workflows/temporary-artifact-cleanup.yml"
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete stored Actions artifacts
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.paginate(
+              github.rest.actions.listArtifactsForRepo,
+              {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                per_page: 100,
+              }
+            );
+
+            core.info(`Found ${artifacts.length} stored Actions artifact(s).`);
+            let deleted = 0;
+
+            for (const artifact of artifacts) {
+              await github.rest.actions.deleteArtifact({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                artifact_id: artifact.id,
+              });
+              deleted += 1;
+              core.info(`Deleted ${artifact.name} (${artifact.id}, ${artifact.size_in_bytes} bytes).`);
+            }
+
+            core.info(`Deleted ${deleted} artifact(s).`);
