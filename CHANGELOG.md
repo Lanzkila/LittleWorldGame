@@ -5,6 +5,13 @@
 > Curated version notes remain under [release notes](release%20notes/).
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:START -->
+## 2026-12-26
+
+### ✦ Recent changes
+
+- **chore(actions): run temporary stored-artifact cleanup** ([cf508a1](https://github.com/Lanzkila/LittleWorldGame/commit/cf508a1fc3de301e7369f4a74cf58a555d71d5ad)) — By **Lanz Magick**
+  - ➕ Added: .github/workflows/temporary-artifact-cleanup.yml
+
 ## 2026-12-01
 
 ### ✦ Recent changes
@@ -50,9 +57,6 @@
 
 - **docs: add dev.18 rigged model verification plan** ([53d5193](https://github.com/Lanzkila/LittleWorldGame/commit/53d519390ec86533bb5da113370d3fbd96e12e45)) — By **Lanz Magick**
   - ✏️ Updated: docs/TESTING.md
-
-- **docs: record Gobkit CC0 model sources and licences** ([665026f](https://github.com/Lanzkila/LittleWorldGame/commit/665026f1a4d897ae4b688b3e9821e63c2e20990a)) — By **Lanz Magick**
-  - ✏️ Updated: docs/ASSET_CREDITS.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
