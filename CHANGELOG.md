@@ -9,6 +9,9 @@
 
 ### ✦ Recent changes
 
+- **chore(actions): remove temporary artifact cleanup workflow** ([6b5bf33](https://github.com/Lanzkila/LittleWorldGame/commit/6b5bf335e78ead43c3d90260d8737ccb42b4d618)) — By **Lanz Magick**
+  - ➖ Deleted: .github/workflows/temporary-artifact-cleanup.yml
+
 - **chore(actions): run temporary stored-artifact cleanup** ([cf508a1](https://github.com/Lanzkila/LittleWorldGame/commit/cf508a1fc3de301e7369f4a74cf58a555d71d5ad)) — By **Lanz Magick**
   - ➕ Added: .github/workflows/temporary-artifact-cleanup.yml
 
@@ -54,9 +57,6 @@
 
 - **docs: add dev.18 rigged model art milestone** ([d2df88b](https://github.com/Lanzkila/LittleWorldGame/commit/d2df88b0cc9c4cb1d27e4552991fc8a868b19b44)) — By **Lanz Magick**
   - ✏️ Updated: docs/ROADMAP.md
-
-- **docs: add dev.18 rigged model verification plan** ([53d5193](https://github.com/Lanzkila/LittleWorldGame/commit/53d519390ec86533bb5da113370d3fbd96e12e45)) — By **Lanz Magick**
-  - ✏️ Updated: docs/TESTING.md
 
 <!-- LITTLEWORLD-AUTO-CHANGELOG:END -->
 
